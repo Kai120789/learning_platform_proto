@@ -2375,7 +2375,7 @@ func (x *UpdatePracticeSettingsResponse) GetPracticeSettings() *PracticeSettings
 type DeleteOnePracticeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PracticeId    int64                  `protobuf:"varint,1,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
-	UserId        int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"` // для проверки доступа
+	TutorId       int64                  `protobuf:"varint,2,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"` // для проверки доступа
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2417,9 +2417,9 @@ func (x *DeleteOnePracticeRequest) GetPracticeId() int64 {
 	return 0
 }
 
-func (x *DeleteOnePracticeRequest) GetUserId() int64 {
+func (x *DeleteOnePracticeRequest) GetTutorId() int64 {
 	if x != nil {
-		return x.UserId
+		return x.TutorId
 	}
 	return 0
 }
@@ -2463,7 +2463,7 @@ func (*DeleteOnePracticeResponse) Descriptor() ([]byte, []int) {
 type DeletePracticesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PracticeIds   []int64                `protobuf:"varint,1,rep,packed,name=practice_ids,json=practiceIds,proto3" json:"practice_ids,omitempty"`
-	UserId        int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"` // для проверки доступа
+	TutorId       int64                  `protobuf:"varint,2,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"` // для проверки доступа
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2505,9 +2505,9 @@ func (x *DeletePracticesRequest) GetPracticeIds() []int64 {
 	return nil
 }
 
-func (x *DeletePracticesRequest) GetUserId() int64 {
+func (x *DeletePracticesRequest) GetTutorId() int64 {
 	if x != nil {
-		return x.UserId
+		return x.TutorId
 	}
 	return 0
 }
@@ -2551,7 +2551,7 @@ func (*DeletePracticesResponse) Descriptor() ([]byte, []int) {
 type DuplicatePracticeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PracticeId    int64                  `protobuf:"varint,1,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
-	UserId        int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	TutorId       int64                  `protobuf:"varint,2,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2593,9 +2593,9 @@ func (x *DuplicatePracticeRequest) GetPracticeId() int64 {
 	return 0
 }
 
-func (x *DuplicatePracticeRequest) GetUserId() int64 {
+func (x *DuplicatePracticeRequest) GetTutorId() int64 {
 	if x != nil {
-		return x.UserId
+		return x.TutorId
 	}
 	return 0
 }
@@ -3215,7 +3215,7 @@ func (*DeletePracticeTemplatesResponse) Descriptor() ([]byte, []int) {
 type DuplicatePracticeTemplateRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	PracticeTemplateId int64                  `protobuf:"varint,1,opt,name=practice_template_id,json=practiceTemplateId,proto3" json:"practice_template_id,omitempty"`
-	UserId             int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	TutorId            int64                  `protobuf:"varint,2,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -3257,9 +3257,9 @@ func (x *DuplicatePracticeTemplateRequest) GetPracticeTemplateId() int64 {
 	return 0
 }
 
-func (x *DuplicatePracticeTemplateRequest) GetUserId() int64 {
+func (x *DuplicatePracticeTemplateRequest) GetTutorId() int64 {
 	if x != nil {
-		return x.UserId
+		return x.TutorId
 	}
 	return 0
 }
@@ -7001,20 +7001,20 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12N\n" +
 	"\x15new_practice_settings\x18\x02 \x01(\v2\x1a.practice.PracticeSettingsR\x13newPracticeSettings\"i\n" +
 	"\x1eUpdatePracticeSettingsResponse\x12G\n" +
-	"\x11practice_settings\x18\x01 \x01(\v2\x1a.practice.PracticeSettingsR\x10practiceSettings\"T\n" +
+	"\x11practice_settings\x18\x01 \x01(\v2\x1a.practice.PracticeSettingsR\x10practiceSettings\"V\n" +
 	"\x18DeleteOnePracticeRequest\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
-	"practiceId\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\x03R\x06userId\"\x1b\n" +
-	"\x19DeleteOnePracticeResponse\"T\n" +
+	"practiceId\x12\x19\n" +
+	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"\x1b\n" +
+	"\x19DeleteOnePracticeResponse\"V\n" +
 	"\x16DeletePracticesRequest\x12!\n" +
-	"\fpractice_ids\x18\x01 \x03(\x03R\vpracticeIds\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\x03R\x06userId\"\x19\n" +
-	"\x17DeletePracticesResponse\"T\n" +
+	"\fpractice_ids\x18\x01 \x03(\x03R\vpracticeIds\x12\x19\n" +
+	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"\x19\n" +
+	"\x17DeletePracticesResponse\"V\n" +
 	"\x18DuplicatePracticeRequest\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
-	"practiceId\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\x03R\x06userId\"N\n" +
+	"practiceId\x12\x19\n" +
+	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"N\n" +
 	"\x19DuplicatePracticeResponse\x121\n" +
 	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\"\x87\x01\n" +
 	"\x1dCreatePracticeTemplateRequest\x12\x14\n" +
@@ -7048,10 +7048,10 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x1eDeletePracticeTemplatesRequest\x122\n" +
 	"\x15practice_template_ids\x18\x01 \x03(\x03R\x13practiceTemplateIds\x12\x19\n" +
 	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"!\n" +
-	"\x1fDeletePracticeTemplatesResponse\"m\n" +
+	"\x1fDeletePracticeTemplatesResponse\"o\n" +
 	" DuplicatePracticeTemplateRequest\x120\n" +
-	"\x14practice_template_id\x18\x01 \x01(\x03R\x12practiceTemplateId\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\x03R\x06userId\"o\n" +
+	"\x14practice_template_id\x18\x01 \x01(\x03R\x12practiceTemplateId\x12\x19\n" +
+	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"o\n" +
 	"!DuplicatePracticeTemplateResponse\x12J\n" +
 	"\x11practice_template\x18\x01 \x01(\v2\x1d.practice.OnePracticeTemplateR\x10practiceTemplate\"p\n" +
 	"!CreatePracticeFromTemplateRequest\x120\n" +
