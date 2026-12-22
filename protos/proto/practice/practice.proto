@@ -1,0 +1,783 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+
+package practice;
+
+option go_package = "github.com/Kai120789/learning_platform/learning_platform_proto/protos/gen/go/practice";
+
+service Practice {
+  // практики
+  rpc CreatePractice (CreatePracticeRequest) returns (CreatePracticeResponse); // создание практики - препод
+  rpc GetPracticeById (GetPracticeByIdRequest) returns (GetPracticeByIdResponse); // получение практики по id - ученик и препод с проверкой доступа
+  rpc GetPracticesByTutorId (GetPracticesByTutorIdRequest) returns (GetPracticesByTutorIdResponse); // получение всех практик созданных репетитором по его id
+  rpc GetPracticesByStudentId (GetPracticesByStudentIdRequest) returns (GetPracticesByStudentIdResponse); // получение всех практик, к которым у ученика есть доступ
+  rpc UpdatePractice (UpdatePracticeRequest) returns (UpdatePracticeResponse); // обновление практик (patch title, description) - препод и проверка что он создал
+  rpc UpdatePracticeTime (UpdatePracticeTimeRequest) returns (UpdatePracticeTimeResponse); // обновление сроков практики (patch start_time, end_time) - препод и проверка что он создал
+  rpc UpdatePracticeSettings (UpdatePracticeSettingsRequest) returns (UpdatePracticeSettingsResponse); // обновление настроек практики (put) - препод и проверка что он создал
+  rpc DeleteOnePractice (DeleteOnePracticeRequest) returns (DeleteOnePracticeResponse); // удаление практики - препод и проверка что он создал
+  rpc DeletePractices (DeletePracticesRequest) returns (DeletePracticesResponse); // удаление выбранных практик - препод и проверка что он создал
+  rpc DuplicatePractice (DuplicatePracticeRequest) returns (DuplicatePracticeResponse);
+
+  // задания практики
+  rpc CreatePracticeItem (CreatePracticeItemRequest) returns (CreatePracticeItemResponse); // создание задания
+  rpc UpdatePracticeItem (UpdatePracticeItemRequest) returns (UpdatePracticeItemResponse); // обновление задания
+  rpc DeletePracticeItem (DeletePracticeItemRequest) returns (DeletePracticeItemResponse); // удаление задания
+  rpc ReorderPracticeItems (ReorderPracticeItemsRequest) returns (ReorderPracticeItemsResponse); // изменение порядка заданий
+  rpc DuplicatePracticeItem (DuplicatePracticeItemRequest) returns (DuplicatePracticeItemResponse); // дублирование задания
+
+  // шаблоны
+  rpc CreatePracticeTemplate (CreatePracticeTemplateRequest) returns (CreatePracticeTemplateResponse); // создание шаблона практики - препод
+  rpc GetPracticeTemplateById (GetPracticeTemplateByIdRequest) returns (GetPracticeTemplateByIdResponse); // получение шаблона практики по id - препод
+  rpc GetPracticeTemplates (GetPracticeTemplatesRequest) returns (GetPracticeTemplatesResponse); // получение всех шаблонов преподавателя - препод
+  rpc UpdatePracticeTemplate (UpdatePracticeTemplateRequest) returns (UpdatePracticeTemplateResponse); // обновление шаблона практики - препод и проверка что он создал
+  rpc DeleteOnePracticeTemplate (DeleteOnePracticeTemplateRequest) returns (DeleteOnePracticeTemplateResponse); // удаление шаблона практики - препод и проверка что он создал
+  rpc DeletePracticeTemplates (DeletePracticeTemplatesRequest) returns (DeletePracticeTemplatesResponse); // удаление выбранных шублонов практик - препод и проверка что он создал
+  rpc DuplicatePracticeTemplate (DuplicatePracticeTemplateRequest) returns (DuplicatePracticeTemplateResponse);
+
+  // задания шаблона практики
+  rpc CreatePracticeTemplateItem (CreatePracticeTemplateItemRequest) returns (CreatePracticeTemplateItemResponse);
+  rpc UpdatePracticeTemplateItem (UpdatePracticeTemplateItemRequest) returns (UpdatePracticeTemplateItemResponse);
+  rpc DeletePracticeTemplateItem (DeletePracticeTemplateItemRequest) returns (DeletePracticeTemplateItemResponse);
+  rpc ReorderPracticeTemplateItems (ReorderPracticeTemplateItemsRequest) returns (ReorderPracticeTemplateItemsResponse);
+  rpc DuplicatePracticeTemplateItem (DuplicatePracticeTemplateItemRequest) returns (DuplicatePracticeTemplateItemResponse);
+
+  // шаблон - практика
+  rpc CreatePracticeFromTemplate (CreatePracticeFromTemplateRequest) returns (CreatePracticeFromTemplateResponse); // создание практики из шаблона - препод и проверка что он создал
+  rpc SavePracticeAsTemplate (SavePracticeAsTemplateRequest) returns (SavePracticeAsTemplateResponse); // сохранение существующей практики как шаблон - препод и проверка что он создал
+
+  // доступ
+  rpc GrantPracticeAccess (GrantPracticeAccessRequest) returns (GrantPracticeAccessResponse); // выдача доступа на практику ученикам или группе (всем ученикам из группы, получение их в гетвее) - препод
+  rpc GetPracticeStudents (GetPracticeStudentsRequest) returns (GetPracticeStudentsResponse); // получение списка учеников, у которых есть доступ к практике - препод
+  rpc RevokePracticeAccess (RevokePracticeAccessRequest) returns (RevokePracticeAccessResponse); // отзыв доступа к практике у выбранных учеников - препод
+  rpc UpdatePracticeUserDeadline (UpdatePracticeUserDeadlineRequest) returns (UpdatePracticeUserDeadlineResponse); // изменение индивидуального дедлайна ученика - препод
+  rpc GrantAdditionalAttempts (GrantAdditionalAttemptsRequest) returns (GrantAdditionalAttemptsResponse); // предоставление дополнительных попыток ученику - препод
+
+  // выполнение практики
+  rpc StartPracticeAttempt (StartPracticeAttemptRequest) returns (StartPracticeAttemptResponse); // начало попытки - ученик
+  rpc GetCurrentPracticeAttempt (GetCurrentPracticeAttemptRequest) returns (GetCurrentPracticeAttemptResponse); // получение текущей попытки - ученик
+  rpc SavePracticeAnswers (SavePracticeAnswersRequest) returns (SavePracticeAnswersResponse); // сохранение ответов на задание (1 ответа по кнопке и мб автосейв можно сделать по крону с фронта) - ученик
+  rpc SubmitPracticeAttempt (SubmitPracticeAttemptRequest) returns (SubmitPracticeAttemptResponse); // завершение попытки (+ надо по дедлайну, чтобы она автоматически завершалась) - ученик
+  rpc GetMyPracticeAttempts (GetMyPracticeAttemptsRequest) returns (GetMyPracticeAttemptsResponse); // получение своих попыток - ученик
+  rpc GetPracticeAttemptResultById (GetPracticeAttemptResultByIdRequest) returns (GetPracticeAttemptResultByIdResponse); // получение конкретной попытки по id - ученик
+
+  // проверка практики
+  rpc GetPendingPracticeAttempts (GetPendingPracticeAttemptsRequest) returns (GetPendingPracticeAttemptsResponse); // получение списка практик, ожидающих проверки - препод
+  rpc GetPracticeAttempts (GetPracticeAttemptsRequest) returns (GetPracticeAttemptsResponse); // получение списка попыток по практике по id - препод
+  rpc GetPracticeAttemptById (GetPracticeAttemptByIdRequest) returns (GetPracticeAttemptByIdResponse); // получение конкретной попытки по id - препод
+  rpc ReviewPracticeAnswers (ReviewPracticeAnswersRequest) returns (ReviewPracticeAnswersResponse); // выставление баллов и комментариев за ответ по всем заданиям практики - препод
+  rpc CompletePracticeReview (CompletePracticeReviewRequest) returns (CompletePracticeReviewResponse); // завершение проверки - препод
+  rpc ReturnPracticeAttempt (ReturnPracticeAttemptRequest) returns (ReturnPracticeAttemptResponse); // отправкаа на повторное выполнение после ревью - препод
+  rpc UpdatePracticeReview (UpdatePracticeReviewRequest) returns (UpdatePracticeReviewResponse); // повторная проверка и обновление результата - препод
+
+  // статистика
+  rpc GetPracticeStatistics (GetPracticeStatisticsRequest) returns (GetPracticeStatisticsResponse); // получение сводной статистики по практике - препод
+  rpc GetPracticeItemStatistics (GetPracticeItemStatisticsRequest) returns (GetPracticeItemStatisticsResponse); // получение статистики по заданиям - препод
+  rpc GetStudentPracticeStatistics (GetStudentPracticeStatisticsRequest) returns (GetStudentPracticeStatisticsResponse); // получение статистики по выполнению практики отдельным учеником - препод
+  rpc GetMyPracticeStatistics (GetMyPracticeStatisticsRequest) returns (GetMyPracticeStatisticsResponse); // получение собственной статистики по практикам - ученик
+}
+
+enum PracticeItemType {
+  PRACTICE_ITEM_TYPE_UNSPECIFIED = 0;
+  THEORY = 1;           // Теоретический блок
+  SELECT_ONE = 2;       // Выбор одного варианта ответа
+  SELECT_MANY = 3;      // Выбор нескольких вариантов ответа
+  TEXT_INPUT = 4;       // Короткий текстовый ответ
+  NUMBER_INPUT = 5;     // Числовой ответ
+  OPEN_ANSWER = 6;      // Развёрнутый ответ с прикреплением файлов
+  MATCHING = 7;         // Сопоставление пар
+  FILL_GAPS_SELECT = 8; // Заполнение пропусков из списка вариантов
+  FILL_GAPS_INPUT = 9;  // Самостоятельное заполнение пропусков
+  ORDERING = 10;        // Расстановка элементов по порядку
+  AUDIO_ANSWER = 11;    // Голосовой ответ
+  RATING = 12;          // Оценка по шкале
+}
+
+enum PracticeAttemptStatus {
+  PRACTICE_ATTEMPT_STATUS_UNSPECIFIED = 0;
+  IN_PROGRESS = 1;
+  SUBMITTED = 2;
+  CHECKED = 3;
+  RETURNED = 4;
+}
+
+enum MediaType {
+  MEDIA_TYPE_UNSPECIFIED = 0;
+  IMAGE = 1;
+  VIDEO = 2;
+  AUDIO = 3;
+  FILE = 4;
+}
+
+enum GradingType {
+  GRADING_TYPE_UNSPECIFIED = 0;
+  AUTO = 1;
+  MANUAL = 2;
+  NONE = 3;
+}
+
+message OnePractice {
+  int64 id = 1;
+  string title = 2;
+  optional string description = 3;
+  int64 tutor_id = 4;
+  optional int64 practice_template_id = 5;
+  PracticeSettings practice_settings = 6;
+  repeated OnePracticeItem practice_items = 7;
+  google.protobuf.Timestamp start_time = 8;
+  google.protobuf.Timestamp end_time = 9;
+}
+
+message PracticeSettings {
+  int64 practice_id = 1;
+  optional int64 max_attempts = 2;
+  optional int64 attempt_duration_min = 3;
+  bool shuffle_questions = 4;
+  bool show_result = 5;
+  bool show_answers = 6;
+}
+
+message OnePracticeItem {
+  int64 id = 1;
+  int64 practice_id = 2;
+  int64 serial_number = 3;
+  PracticeItemType type = 4;
+  GradingType grading_type = 5;
+  optional int64 max_score = 6;
+  google.protobuf.Struct content = 7;
+  repeated OnePracticeItemMedia practice_item_medias = 8;
+}
+
+message OnePracticeItemMedia {
+  int64 id = 1;
+  int64 practice_item_id = 2;
+  string s3_link = 3;
+  optional string s3_preview = 4;
+  MediaType type = 5;
+  string media_object_id = 6;
+}
+
+message OnePracticeTemplate {
+  int64 id = 1;
+  string title = 2;
+  optional string description = 3;
+  int64 tutor_id = 4;
+  repeated OnePracticeTemplateItem practice_template_items = 5;
+}
+
+message OnePracticeTemplateItem {
+  int64 id = 1;
+  int64 practice_template_id = 2;
+  int64 serial_number = 3;
+  PracticeItemType type = 4;
+  GradingType grading_type = 5;
+  optional int64 max_score = 6;
+  google.protobuf.Struct content = 7;
+  repeated OnePracticeTemplateItemMedia practice_template_item_medias = 8;
+}
+
+message OnePracticeTemplateItemMedia {
+  int64 id = 1;
+  int64 practice_template_item_id = 2;
+  string s3_link = 3;
+  optional string s3_preview = 4;
+  MediaType type = 5;
+  string media_object_id = 6;
+}
+
+message OnePracticeStudent {
+  int64 id = 1;
+  int64 practice_id = 2;
+  int64 student_id = 3;
+  int64 additional_attempts_count = 4;
+  google.protobuf.Timestamp access_end_time = 5;
+  int64 used_attempts_count = 6;
+}
+
+message OnePracticeAttempt {
+  int64 id = 1;
+  optional int64 practice_user_id = 2;
+  PracticeAttemptStatus status = 3;
+  optional int64 score = 4;
+  repeated int64 questions_order = 5;
+  google.protobuf.Timestamp submitted_at = 6;
+  google.protobuf.Timestamp started_at = 7;
+  google.protobuf.Timestamp expires_at = 8;
+  google.protobuf.Timestamp checked_at = 9;
+  int64 revision = 10;
+  repeated OnePracticeAnswer answers = 11;
+  optional string comment = 12;
+  int64 attempt_number = 13;
+  optional int64 student_id = 14;
+}
+
+message OnePracticeAnswer {
+  int64 id = 1;
+  int64 practice_item_id = 2;
+  int64 practice_attempt_id = 3;
+  google.protobuf.Struct answer = 4;
+  optional int64 score = 5;
+  optional string review_comment = 6;
+  repeated OnePracticeAttemptAnswerMedia practice_attempt_answer_medias = 7;
+}
+
+message OnePracticeAttemptAnswerMedia {
+  int64 id = 1;
+  int64 practice_attempt_answer_id = 2;
+  string s3_link = 3;
+  optional string s3_preview = 4;
+  MediaType type = 5;
+  string media_object_id = 6;
+}
+
+message PracticeAnswerData {
+  int64 practice_item_id = 1;
+  google.protobuf.Struct answer = 2;
+  repeated string media_object_ids = 3;
+}
+
+message OnePracticeReview {
+  int64 practice_item_id = 1;
+  int64 score = 2;
+  string review_comment = 3;
+}
+
+message PendingPracticeAttempt {
+  int64 practice_attempt_id = 1;
+  int64 practice_id = 2;
+  string practice_title = 3;
+  int64 student_id = 4;
+  int64 attempt_number = 5;
+  google.protobuf.Timestamp submitted_at = 6;
+}
+
+message StudentPracticePreview {
+  int64 practice_id = 1;
+  string title = 2;
+  optional string description = 3;
+  int64 tutor_id = 4;
+  optional int64 max_attempts = 5;
+  int64 additional_attempts = 6;
+  int64 used_attempts = 7;
+  google.protobuf.Timestamp start_time = 8;
+  google.protobuf.Timestamp access_end_time = 9;
+  optional PracticeAttemptStatus last_attempt_status = 10;
+  optional int64 last_attempt_id = 11;
+  optional int64 score = 12;
+}
+
+message CreatePracticeRequest {
+  string title = 1;
+  optional string description = 2;
+  int64 tutor_id = 3;
+  optional int64 practice_template_id = 4;
+  optional int64 max_attempts = 5;
+  optional int64 attempt_duration_min = 6;
+  bool shuffle_questions = 7;
+  bool show_result = 8;
+  bool show_answers = 9;
+}
+
+message CreatePracticeResponse {
+  OnePractice practice = 1;
+}
+
+message GetPracticeByIdRequest {
+  int64 practice_id = 1;
+  int64 user_id = 2; // для проверки доступа
+}
+
+message GetPracticeByIdResponse {
+  OnePractice practice = 1;
+}
+
+message GetPracticesByTutorIdRequest {
+  int64 tutor_id = 1;
+}
+
+message GetPracticesByTutorIdResponse {
+  repeated OnePractice practices = 1;
+}
+
+message GetPracticesByStudentIdRequest {
+  int64 student_id = 1;
+}
+
+message GetPracticesByStudentIdResponse {
+  repeated StudentPracticePreview practices = 1;
+}
+
+message UpdatePracticeRequest {
+  int64 practice_id = 1;
+  int64 tutor_id = 2;
+  optional string title = 3;
+  optional string description = 4;
+}
+
+message UpdatePracticeResponse {
+
+}
+
+message UpdatePracticeTimeRequest {
+  int64 practice_id = 1;
+  int64 tutor_id = 2;
+  google.protobuf.Timestamp start_time = 3;
+  google.protobuf.Timestamp end_time = 4;
+}
+
+message UpdatePracticeTimeResponse {
+
+}
+
+message UpdatePracticeSettingsRequest {
+  int64 tutor_id = 1;
+  PracticeSettings new_practice_settings = 2;
+}
+
+message UpdatePracticeSettingsResponse {
+  PracticeSettings practice_settings = 1;
+}
+
+message DeleteOnePracticeRequest {
+  int64 practice_id = 1;
+  int64 user_id = 2; // для проверки доступа
+}
+
+message DeleteOnePracticeResponse {
+
+}
+
+message DeletePracticesRequest {
+  repeated int64 practice_ids = 1;
+  int64 user_id = 2; // для проверки доступа
+}
+
+message DeletePracticesResponse {
+
+}
+
+message DuplicatePracticeRequest {
+  int64 practice_id = 1;
+  int64 user_id = 2;
+}
+
+message DuplicatePracticeResponse {
+  OnePractice practice = 1;
+}
+
+message CreatePracticeTemplateRequest {
+  string title = 1;
+  optional string description = 2;
+  int64 tutor_id = 3;
+}
+
+message CreatePracticeTemplateResponse {
+  OnePracticeTemplate practice_template = 1;
+}
+
+message GetPracticeTemplateByIdRequest {
+  int64 practice_template_id = 1;
+  int64 tutor_id = 2;
+}
+
+message GetPracticeTemplateByIdResponse {
+  OnePracticeTemplate practice_template = 1;
+}
+
+message GetPracticeTemplatesRequest {
+  int64 tutor_id = 1;
+}
+
+message GetPracticeTemplatesResponse {
+  repeated OnePracticeTemplate practice_templates = 1;
+}
+
+message UpdatePracticeTemplateRequest {
+  int64 practice_template_id = 1;
+  int64 tutor_id = 2;
+  optional string title = 3;
+  optional string description = 4;
+}
+
+message UpdatePracticeTemplateResponse {
+
+}
+
+message DeleteOnePracticeTemplateRequest {
+  int64 practice_template_id = 1;
+  int64 tutor_id = 2;
+}
+
+message DeleteOnePracticeTemplateResponse {
+
+}
+
+message DeletePracticeTemplatesRequest {
+  repeated int64 practice_template_ids = 1;
+  int64 tutor_id = 2;
+}
+
+message DeletePracticeTemplatesResponse {
+
+}
+
+message DuplicatePracticeTemplateRequest {
+  int64 practice_template_id = 1;
+  int64 user_id = 2;
+}
+
+message DuplicatePracticeTemplateResponse {
+  OnePracticeTemplate practice_template = 1;
+}
+
+message CreatePracticeFromTemplateRequest {
+  int64 practice_template_id = 1;
+  int64 tutor_id = 2;
+}
+
+message CreatePracticeFromTemplateResponse {
+  OnePractice practice = 1;
+}
+
+message SavePracticeAsTemplateRequest {
+  int64 practice_id = 1;
+  int64 tutor_id = 2;
+}
+
+message SavePracticeAsTemplateResponse {
+  OnePracticeTemplate practice_template = 1;
+}
+
+message GrantPracticeAccessRequest {
+  int64 practice_id = 1;
+  int64 tutor_id = 2;
+  repeated int64 student_ids = 3;
+}
+
+message GrantPracticeAccessResponse {
+
+}
+
+message GetPracticeStudentsRequest {
+  int64 practice_id = 1;
+  int64 tutor_id = 2;
+}
+
+message GetPracticeStudentsResponse {
+  repeated OnePracticeStudent students = 1;
+}
+
+message RevokePracticeAccessRequest {
+  int64 practice_id = 1;
+  int64 tutor_id = 2;
+  repeated int64 student_ids = 3;
+}
+
+message RevokePracticeAccessResponse {
+
+}
+
+message UpdatePracticeUserDeadlineRequest {
+  int64 practice_id = 1;
+  int64 tutor_id = 2;
+  int64 student_id = 3;
+  google.protobuf.Timestamp new_access_end_time = 4;
+}
+
+message UpdatePracticeUserDeadlineResponse {
+
+}
+
+message GrantAdditionalAttemptsRequest {
+  int64 practice_id = 1;
+  int64 tutor_id = 2;
+  int64 student_id = 3;
+  int64 added_additional_attempts = 4;
+}
+
+message GrantAdditionalAttemptsResponse {
+
+}
+
+message StartPracticeAttemptRequest {
+  int64 practice_id = 1;
+  int64 student_id = 2;
+}
+
+message StartPracticeAttemptResponse {
+  OnePractice practice = 1;
+  OnePracticeAttempt attempt = 2;
+}
+
+message GetCurrentPracticeAttemptRequest {
+  int64 practice_id = 1;
+  int64 student_id = 2;
+}
+
+message GetCurrentPracticeAttemptResponse {
+  OnePractice practice = 1;
+  OnePracticeAttempt attempt = 2;
+}
+
+message SavePracticeAnswersRequest {
+  int64 student_id = 1;
+  int64 practice_id = 2;
+  repeated PracticeAnswerData answers = 3;
+  int64 practice_attempt_id = 4;
+  int64 revision = 5;
+}
+
+message SavePracticeAnswersResponse {
+  int64 revision = 1;
+}
+
+message SubmitPracticeAttemptRequest {
+  int64 student_id = 1;
+  int64 practice_id = 2;
+  int64 practice_attempt_id = 3;
+  int64 revision = 4;
+}
+
+message SubmitPracticeAttemptResponse {
+  OnePracticeAttempt attempt = 1;
+}
+
+message GetMyPracticeAttemptsRequest {
+  int64 student_id = 1;
+  int64 practice_id = 2;
+}
+
+message GetMyPracticeAttemptsResponse {
+  repeated OnePracticeAttempt attempts = 1;
+}
+
+message GetPracticeAttemptResultByIdRequest {
+  int64 student_id = 1;
+  int64 practice_id = 2;
+  int64 practice_attempt_id = 3;
+}
+
+message GetPracticeAttemptResultByIdResponse {
+  OnePracticeAttempt attempt = 1;
+}
+
+message GetPendingPracticeAttemptsRequest {
+  int64 tutor_id = 1;
+}
+
+message GetPendingPracticeAttemptsResponse {
+  repeated PendingPracticeAttempt attempts = 1;
+}
+
+message GetPracticeAttemptsRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+}
+
+message GetPracticeAttemptsResponse {
+  repeated OnePracticeAttempt attempts = 1;
+}
+
+message GetPracticeAttemptByIdRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  int64 practice_attempt_id = 3;
+}
+
+message GetPracticeAttemptByIdResponse {
+  OnePracticeAttempt attempt = 1;
+}
+
+message ReviewPracticeAnswersRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  int64 practice_attempt_id = 3;
+  repeated OnePracticeReview answer_reviews = 4;
+}
+
+message ReviewPracticeAnswersResponse {
+
+}
+
+message CompletePracticeReviewRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  int64 practice_attempt_id = 3;
+}
+
+message CompletePracticeReviewResponse {
+
+}
+
+message ReturnPracticeAttemptRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  int64 practice_attempt_id = 3;
+  optional string comment = 4;
+}
+
+message ReturnPracticeAttemptResponse {
+  OnePracticeAttempt attempt = 1;
+}
+
+message UpdatePracticeReviewRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  int64 practice_attempt_id = 3;
+  repeated OnePracticeReview answer_reviews = 4;
+}
+
+message UpdatePracticeReviewResponse {
+
+}
+
+message CreatePracticeItemRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  PracticeItemType type = 3;
+  GradingType grading_type = 4;
+  optional int64 max_score = 5;
+  google.protobuf.Struct content = 6;
+  repeated string media_object_ids = 7;
+}
+
+message CreatePracticeItemResponse {
+  OnePracticeItem practice_item = 1;
+}
+
+message UpdatePracticeItemRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  int64 practice_item_id = 3;
+  PracticeItemType type = 4;
+  GradingType grading_type = 5;
+  optional int64 max_score = 6;
+  google.protobuf.Struct content = 7;
+  repeated string media_object_ids = 8;
+}
+
+message UpdatePracticeItemResponse {
+  OnePracticeItem practice_item = 1;
+}
+
+message DeletePracticeItemRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  int64 practice_item_id = 3;
+}
+
+message DeletePracticeItemResponse {
+
+}
+
+message ReorderPracticeItemsRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  repeated int64 practice_item_ids = 3;
+}
+
+message ReorderPracticeItemsResponse {
+
+}
+
+message DuplicatePracticeItemRequest {
+  int64 tutor_id = 1;
+  int64 practice_id = 2;
+  int64 practice_item_id = 3;
+}
+
+message DuplicatePracticeItemResponse {
+  OnePracticeItem practice_item = 1;
+}
+
+message CreatePracticeTemplateItemRequest {
+  int64 tutor_id = 1;
+  int64 practice_template_id = 2;
+  PracticeItemType type = 3;
+  GradingType grading_type = 4;
+  optional int64 max_score = 5;
+  google.protobuf.Struct content = 6;
+  repeated string media_object_ids = 7;
+}
+
+message CreatePracticeTemplateItemResponse {
+  OnePracticeTemplateItem practice_template_item = 1;
+}
+
+message UpdatePracticeTemplateItemRequest {
+  int64 tutor_id = 1;
+  int64 practice_template_id = 2;
+  int64 practice_template_item_id = 3;
+  PracticeItemType type = 4;
+  GradingType grading_type = 5;
+  optional int64 max_score = 6;
+  google.protobuf.Struct content = 7;
+  repeated string media_object_ids = 8;
+}
+
+message UpdatePracticeTemplateItemResponse {
+  OnePracticeTemplateItem practice_template_item = 1;
+}
+
+message DeletePracticeTemplateItemRequest {
+  int64 tutor_id = 1;
+  int64 practice_template_id = 2;
+  int64 practice_template_item_id = 3;
+}
+
+message DeletePracticeTemplateItemResponse {
+
+}
+
+message ReorderPracticeTemplateItemsRequest {
+  int64 tutor_id = 1;
+  int64 practice_template_id = 2;
+  repeated int64 practice_template_item_ids = 3;
+}
+
+message ReorderPracticeTemplateItemsResponse {
+
+}
+
+message DuplicatePracticeTemplateItemRequest {
+  int64 tutor_id = 1;
+  int64 practice_template_id = 2;
+  int64 practice_template_item_id = 3;
+}
+
+message DuplicatePracticeTemplateItemResponse {
+  OnePracticeTemplateItem practice_template_item = 1;
+}
+
+message GetPracticeStatisticsRequest {
+
+}
+
+message GetPracticeStatisticsResponse {
+
+}
+
+message GetPracticeItemStatisticsRequest {
+
+}
+
+message GetPracticeItemStatisticsResponse {
+
+}
+
+message GetStudentPracticeStatisticsRequest {
+
+}
+
+message GetStudentPracticeStatisticsResponse {
+
+}
+
+message GetMyPracticeStatisticsRequest {
+
+}
+
+message GetMyPracticeStatisticsResponse {
+
+}
