@@ -560,10 +560,9 @@ type OnePracticeItemMedia struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Id             int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	PracticeItemId int64                  `protobuf:"varint,2,opt,name=practice_item_id,json=practiceItemId,proto3" json:"practice_item_id,omitempty"`
-	S3Link         string                 `protobuf:"bytes,3,opt,name=s3_link,json=s3Link,proto3" json:"s3_link,omitempty"`
-	S3Preview      *string                `protobuf:"bytes,4,opt,name=s3_preview,json=s3Preview,proto3,oneof" json:"s3_preview,omitempty"`
-	Type           MediaType              `protobuf:"varint,5,opt,name=type,proto3,enum=practice.MediaType" json:"type,omitempty"`
-	MediaObjectId  string                 `protobuf:"bytes,6,opt,name=media_object_id,json=mediaObjectId,proto3" json:"media_object_id,omitempty"`
+	S3Preview      *string                `protobuf:"bytes,3,opt,name=s3_preview,json=s3Preview,proto3,oneof" json:"s3_preview,omitempty"`
+	Type           MediaType              `protobuf:"varint,4,opt,name=type,proto3,enum=practice.MediaType" json:"type,omitempty"`
+	MediaObjectId  string                 `protobuf:"bytes,5,opt,name=media_object_id,json=mediaObjectId,proto3" json:"media_object_id,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -610,13 +609,6 @@ func (x *OnePracticeItemMedia) GetPracticeItemId() int64 {
 		return x.PracticeItemId
 	}
 	return 0
-}
-
-func (x *OnePracticeItemMedia) GetS3Link() string {
-	if x != nil {
-		return x.S3Link
-	}
-	return ""
 }
 
 func (x *OnePracticeItemMedia) GetS3Preview() string {
@@ -820,10 +812,9 @@ type OnePracticeTemplateItemMedia struct {
 	state                  protoimpl.MessageState `protogen:"open.v1"`
 	Id                     int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	PracticeTemplateItemId int64                  `protobuf:"varint,2,opt,name=practice_template_item_id,json=practiceTemplateItemId,proto3" json:"practice_template_item_id,omitempty"`
-	S3Link                 string                 `protobuf:"bytes,3,opt,name=s3_link,json=s3Link,proto3" json:"s3_link,omitempty"`
-	S3Preview              *string                `protobuf:"bytes,4,opt,name=s3_preview,json=s3Preview,proto3,oneof" json:"s3_preview,omitempty"`
-	Type                   MediaType              `protobuf:"varint,5,opt,name=type,proto3,enum=practice.MediaType" json:"type,omitempty"`
-	MediaObjectId          string                 `protobuf:"bytes,6,opt,name=media_object_id,json=mediaObjectId,proto3" json:"media_object_id,omitempty"`
+	S3Preview              *string                `protobuf:"bytes,3,opt,name=s3_preview,json=s3Preview,proto3,oneof" json:"s3_preview,omitempty"`
+	Type                   MediaType              `protobuf:"varint,4,opt,name=type,proto3,enum=practice.MediaType" json:"type,omitempty"`
+	MediaObjectId          string                 `protobuf:"bytes,5,opt,name=media_object_id,json=mediaObjectId,proto3" json:"media_object_id,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -870,13 +861,6 @@ func (x *OnePracticeTemplateItemMedia) GetPracticeTemplateItemId() int64 {
 		return x.PracticeTemplateItemId
 	}
 	return 0
-}
-
-func (x *OnePracticeTemplateItemMedia) GetS3Link() string {
-	if x != nil {
-		return x.S3Link
-	}
-	return ""
 }
 
 func (x *OnePracticeTemplateItemMedia) GetS3Preview() string {
@@ -1228,10 +1212,9 @@ type OnePracticeAttemptAnswerMedia struct {
 	state                   protoimpl.MessageState `protogen:"open.v1"`
 	Id                      int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	PracticeAttemptAnswerId int64                  `protobuf:"varint,2,opt,name=practice_attempt_answer_id,json=practiceAttemptAnswerId,proto3" json:"practice_attempt_answer_id,omitempty"`
-	S3Link                  string                 `protobuf:"bytes,3,opt,name=s3_link,json=s3Link,proto3" json:"s3_link,omitempty"`
-	S3Preview               *string                `protobuf:"bytes,4,opt,name=s3_preview,json=s3Preview,proto3,oneof" json:"s3_preview,omitempty"`
-	Type                    MediaType              `protobuf:"varint,5,opt,name=type,proto3,enum=practice.MediaType" json:"type,omitempty"`
-	MediaObjectId           string                 `protobuf:"bytes,6,opt,name=media_object_id,json=mediaObjectId,proto3" json:"media_object_id,omitempty"`
+	S3Preview               *string                `protobuf:"bytes,3,opt,name=s3_preview,json=s3Preview,proto3,oneof" json:"s3_preview,omitempty"`
+	Type                    MediaType              `protobuf:"varint,4,opt,name=type,proto3,enum=practice.MediaType" json:"type,omitempty"`
+	MediaObjectId           string                 `protobuf:"bytes,5,opt,name=media_object_id,json=mediaObjectId,proto3" json:"media_object_id,omitempty"`
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
@@ -1278,13 +1261,6 @@ func (x *OnePracticeAttemptAnswerMedia) GetPracticeAttemptAnswerId() int64 {
 		return x.PracticeAttemptAnswerId
 	}
 	return 0
-}
-
-func (x *OnePracticeAttemptAnswerMedia) GetS3Link() string {
-	if x != nil {
-		return x.S3Link
-	}
-	return ""
 }
 
 func (x *OnePracticeAttemptAnswerMedia) GetS3Preview() string {
@@ -6836,15 +6812,14 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\acontent\x18\a \x01(\v2\x17.google.protobuf.StructR\acontent\x12P\n" +
 	"\x14practice_item_medias\x18\b \x03(\v2\x1e.practice.OnePracticeItemMediaR\x12practiceItemMediasB\f\n" +
 	"\n" +
-	"_max_score\"\xed\x01\n" +
+	"_max_score\"\xd4\x01\n" +
 	"\x14OnePracticeItemMedia\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12(\n" +
-	"\x10practice_item_id\x18\x02 \x01(\x03R\x0epracticeItemId\x12\x17\n" +
-	"\as3_link\x18\x03 \x01(\tR\x06s3Link\x12\"\n" +
+	"\x10practice_item_id\x18\x02 \x01(\x03R\x0epracticeItemId\x12\"\n" +
 	"\n" +
-	"s3_preview\x18\x04 \x01(\tH\x00R\ts3Preview\x88\x01\x01\x12'\n" +
-	"\x04type\x18\x05 \x01(\x0e2\x13.practice.MediaTypeR\x04type\x12&\n" +
-	"\x0fmedia_object_id\x18\x06 \x01(\tR\rmediaObjectIdB\r\n" +
+	"s3_preview\x18\x03 \x01(\tH\x00R\ts3Preview\x88\x01\x01\x12'\n" +
+	"\x04type\x18\x04 \x01(\x0e2\x13.practice.MediaTypeR\x04type\x12&\n" +
+	"\x0fmedia_object_id\x18\x05 \x01(\tR\rmediaObjectIdB\r\n" +
 	"\v_s3_preview\"\xe8\x01\n" +
 	"\x13OnePracticeTemplate\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x14\n" +
@@ -6863,15 +6838,14 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\acontent\x18\a \x01(\v2\x17.google.protobuf.StructR\acontent\x12i\n" +
 	"\x1dpractice_template_item_medias\x18\b \x03(\v2&.practice.OnePracticeTemplateItemMediaR\x1apracticeTemplateItemMediasB\f\n" +
 	"\n" +
-	"_max_score\"\x86\x02\n" +
+	"_max_score\"\xed\x01\n" +
 	"\x1cOnePracticeTemplateItemMedia\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x129\n" +
-	"\x19practice_template_item_id\x18\x02 \x01(\x03R\x16practiceTemplateItemId\x12\x17\n" +
-	"\as3_link\x18\x03 \x01(\tR\x06s3Link\x12\"\n" +
+	"\x19practice_template_item_id\x18\x02 \x01(\x03R\x16practiceTemplateItemId\x12\"\n" +
 	"\n" +
-	"s3_preview\x18\x04 \x01(\tH\x00R\ts3Preview\x88\x01\x01\x12'\n" +
-	"\x04type\x18\x05 \x01(\x0e2\x13.practice.MediaTypeR\x04type\x12&\n" +
-	"\x0fmedia_object_id\x18\x06 \x01(\tR\rmediaObjectIdB\r\n" +
+	"s3_preview\x18\x03 \x01(\tH\x00R\ts3Preview\x88\x01\x01\x12'\n" +
+	"\x04type\x18\x04 \x01(\x0e2\x13.practice.MediaTypeR\x04type\x12&\n" +
+	"\x0fmedia_object_id\x18\x05 \x01(\tR\rmediaObjectIdB\r\n" +
 	"\v_s3_preview\"\x94\x02\n" +
 	"\x12OnePracticeStudent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
@@ -6916,15 +6890,14 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x0ereview_comment\x18\x06 \x01(\tH\x01R\rreviewComment\x88\x01\x01\x12l\n" +
 	"\x1epractice_attempt_answer_medias\x18\a \x03(\v2'.practice.OnePracticeAttemptAnswerMediaR\x1bpracticeAttemptAnswerMediasB\b\n" +
 	"\x06_scoreB\x11\n" +
-	"\x0f_review_comment\"\x89\x02\n" +
+	"\x0f_review_comment\"\xf0\x01\n" +
 	"\x1dOnePracticeAttemptAnswerMedia\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12;\n" +
-	"\x1apractice_attempt_answer_id\x18\x02 \x01(\x03R\x17practiceAttemptAnswerId\x12\x17\n" +
-	"\as3_link\x18\x03 \x01(\tR\x06s3Link\x12\"\n" +
+	"\x1apractice_attempt_answer_id\x18\x02 \x01(\x03R\x17practiceAttemptAnswerId\x12\"\n" +
 	"\n" +
-	"s3_preview\x18\x04 \x01(\tH\x00R\ts3Preview\x88\x01\x01\x12'\n" +
-	"\x04type\x18\x05 \x01(\x0e2\x13.practice.MediaTypeR\x04type\x12&\n" +
-	"\x0fmedia_object_id\x18\x06 \x01(\tR\rmediaObjectIdB\r\n" +
+	"s3_preview\x18\x03 \x01(\tH\x00R\ts3Preview\x88\x01\x01\x12'\n" +
+	"\x04type\x18\x04 \x01(\x0e2\x13.practice.MediaTypeR\x04type\x12&\n" +
+	"\x0fmedia_object_id\x18\x05 \x01(\tR\rmediaObjectIdB\r\n" +
 	"\v_s3_preview\"\x99\x01\n" +
 	"\x12PracticeAnswerData\x12(\n" +
 	"\x10practice_item_id\x18\x01 \x01(\x03R\x0epracticeItemId\x12/\n" +
