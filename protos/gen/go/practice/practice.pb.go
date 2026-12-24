@@ -1526,6 +1526,8 @@ type StudentPracticePreview struct {
 	LastAttemptStatus  *PracticeAttemptStatus `protobuf:"varint,10,opt,name=last_attempt_status,json=lastAttemptStatus,proto3,enum=practice.PracticeAttemptStatus,oneof" json:"last_attempt_status,omitempty"`
 	LastAttemptId      *int64                 `protobuf:"varint,11,opt,name=last_attempt_id,json=lastAttemptId,proto3,oneof" json:"last_attempt_id,omitempty"`
 	Score              *int64                 `protobuf:"varint,12,opt,name=score,proto3,oneof" json:"score,omitempty"`
+	AttemptDurationMin *int64                 `protobuf:"varint,13,opt,name=attempt_duration_min,json=attemptDurationMin,proto3,oneof" json:"attempt_duration_min,omitempty"`
+	ItemsCount         int64                  `protobuf:"varint,14,opt,name=items_count,json=itemsCount,proto3" json:"items_count,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -1640,6 +1642,20 @@ func (x *StudentPracticePreview) GetLastAttemptId() int64 {
 func (x *StudentPracticePreview) GetScore() int64 {
 	if x != nil && x.Score != nil {
 		return *x.Score
+	}
+	return 0
+}
+
+func (x *StudentPracticePreview) GetAttemptDurationMin() int64 {
+	if x != nil && x.AttemptDurationMin != nil {
+		return *x.AttemptDurationMin
+	}
+	return 0
+}
+
+func (x *StudentPracticePreview) GetItemsCount() int64 {
+	if x != nil {
+		return x.ItemsCount
 	}
 	return 0
 }
@@ -1799,7 +1815,7 @@ func (x *CreatePracticeResponse) GetPractice() *OnePractice {
 type GetPracticeByIdRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PracticeId    int64                  `protobuf:"varint,1,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
-	UserId        int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"` // для проверки доступа
+	TutorId       int64                  `protobuf:"varint,2,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1841,9 +1857,9 @@ func (x *GetPracticeByIdRequest) GetPracticeId() int64 {
 	return 0
 }
 
-func (x *GetPracticeByIdRequest) GetUserId() int64 {
+func (x *GetPracticeByIdRequest) GetTutorId() int64 {
 	if x != nil {
-		return x.UserId
+		return x.TutorId
 	}
 	return 0
 }
@@ -6926,7 +6942,7 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\n" +
 	"student_id\x18\x04 \x01(\x03R\tstudentId\x12%\n" +
 	"\x0eattempt_number\x18\x05 \x01(\x03R\rattemptNumber\x12=\n" +
-	"\fsubmitted_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\"\x83\x05\n" +
+	"\fsubmitted_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\"\xf4\x05\n" +
 	"\x16StudentPracticePreview\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
 	"practiceId\x12\x14\n" +
@@ -6942,12 +6958,16 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x13last_attempt_status\x18\n" +
 	" \x01(\x0e2\x1f.practice.PracticeAttemptStatusH\x02R\x11lastAttemptStatus\x88\x01\x01\x12+\n" +
 	"\x0flast_attempt_id\x18\v \x01(\x03H\x03R\rlastAttemptId\x88\x01\x01\x12\x19\n" +
-	"\x05score\x18\f \x01(\x03H\x04R\x05score\x88\x01\x01B\x0e\n" +
+	"\x05score\x18\f \x01(\x03H\x04R\x05score\x88\x01\x01\x125\n" +
+	"\x14attempt_duration_min\x18\r \x01(\x03H\x05R\x12attemptDurationMin\x88\x01\x01\x12\x1f\n" +
+	"\vitems_count\x18\x0e \x01(\x03R\n" +
+	"itemsCountB\x0e\n" +
 	"\f_descriptionB\x0f\n" +
 	"\r_max_attemptsB\x16\n" +
 	"\x14_last_attempt_statusB\x12\n" +
 	"\x10_last_attempt_idB\b\n" +
-	"\x06_score\"\xc9\x03\n" +
+	"\x06_scoreB\x17\n" +
+	"\x15_attempt_duration_min\"\xc9\x03\n" +
 	"\x15CreatePracticeRequest\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12%\n" +
 	"\vdescription\x18\x02 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x19\n" +
@@ -6964,11 +6984,11 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\r_max_attemptsB\x17\n" +
 	"\x15_attempt_duration_min\"K\n" +
 	"\x16CreatePracticeResponse\x121\n" +
-	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\"R\n" +
+	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\"T\n" +
 	"\x16GetPracticeByIdRequest\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
-	"practiceId\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\x03R\x06userId\"L\n" +
+	"practiceId\x12\x19\n" +
+	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"L\n" +
 	"\x17GetPracticeByIdResponse\x121\n" +
 	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\"9\n" +
 	"\x1cGetPracticesByTutorIdRequest\x12\x19\n" +
