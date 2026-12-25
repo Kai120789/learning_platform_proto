@@ -102,14 +102,6 @@ enum PracticeAttemptStatus {
   RETURNED = 4;
 }
 
-enum MediaType {
-  MEDIA_TYPE_UNSPECIFIED = 0;
-  IMAGE = 1;
-  VIDEO = 2;
-  AUDIO = 3;
-  FILE = 4;
-}
-
 enum GradingType {
   GRADING_TYPE_UNSPECIFIED = 0;
   AUTO = 1;
@@ -152,9 +144,7 @@ message OnePracticeItem {
 message OnePracticeItemMedia {
   int64 id = 1;
   int64 practice_item_id = 2;
-  optional string s3_preview = 3;
-  MediaType type = 4;
-  string media_object_id = 5;
+  string media_object_id = 3;
 }
 
 message OnePracticeTemplate {
@@ -179,9 +169,7 @@ message OnePracticeTemplateItem {
 message OnePracticeTemplateItemMedia {
   int64 id = 1;
   int64 practice_template_item_id = 2;
-  optional string s3_preview = 3;
-  MediaType type = 4;
-  string media_object_id = 5;
+  string media_object_id = 3;
 }
 
 message OnePracticeStudent {
@@ -223,9 +211,7 @@ message OnePracticeAnswer {
 message OnePracticeAttemptAnswerMedia {
   int64 id = 1;
   int64 practice_attempt_answer_id = 2;
-  optional string s3_preview = 3;
-  MediaType type = 4;
-  string media_object_id = 5;
+  string media_object_id = 3;
 }
 
 message PracticeAnswerData {
