@@ -256,12 +256,11 @@ message CreatePracticeRequest {
   string title = 1;
   optional string description = 2;
   int64 tutor_id = 3;
-  optional int64 practice_template_id = 4;
-  optional int64 max_attempts = 5;
-  optional int64 attempt_duration_min = 6;
-  bool shuffle_questions = 7;
-  bool show_result = 8;
-  bool show_answers = 9;
+  optional int64 max_attempts = 4;
+  optional int64 attempt_duration_min = 5;
+  bool shuffle_questions = 6;
+  bool show_result = 7;
+  bool show_answers = 8;
 }
 
 message CreatePracticeResponse {

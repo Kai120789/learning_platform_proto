@@ -1538,12 +1538,11 @@ type CreatePracticeRequest struct {
 	Title              string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
 	Description        *string                `protobuf:"bytes,2,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	TutorId            int64                  `protobuf:"varint,3,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
-	PracticeTemplateId *int64                 `protobuf:"varint,4,opt,name=practice_template_id,json=practiceTemplateId,proto3,oneof" json:"practice_template_id,omitempty"`
-	MaxAttempts        *int64                 `protobuf:"varint,5,opt,name=max_attempts,json=maxAttempts,proto3,oneof" json:"max_attempts,omitempty"`
-	AttemptDurationMin *int64                 `protobuf:"varint,6,opt,name=attempt_duration_min,json=attemptDurationMin,proto3,oneof" json:"attempt_duration_min,omitempty"`
-	ShuffleQuestions   bool                   `protobuf:"varint,7,opt,name=shuffle_questions,json=shuffleQuestions,proto3" json:"shuffle_questions,omitempty"`
-	ShowResult         bool                   `protobuf:"varint,8,opt,name=show_result,json=showResult,proto3" json:"show_result,omitempty"`
-	ShowAnswers        bool                   `protobuf:"varint,9,opt,name=show_answers,json=showAnswers,proto3" json:"show_answers,omitempty"`
+	MaxAttempts        *int64                 `protobuf:"varint,4,opt,name=max_attempts,json=maxAttempts,proto3,oneof" json:"max_attempts,omitempty"`
+	AttemptDurationMin *int64                 `protobuf:"varint,5,opt,name=attempt_duration_min,json=attemptDurationMin,proto3,oneof" json:"attempt_duration_min,omitempty"`
+	ShuffleQuestions   bool                   `protobuf:"varint,6,opt,name=shuffle_questions,json=shuffleQuestions,proto3" json:"shuffle_questions,omitempty"`
+	ShowResult         bool                   `protobuf:"varint,7,opt,name=show_result,json=showResult,proto3" json:"show_result,omitempty"`
+	ShowAnswers        bool                   `protobuf:"varint,8,opt,name=show_answers,json=showAnswers,proto3" json:"show_answers,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -1595,13 +1594,6 @@ func (x *CreatePracticeRequest) GetDescription() string {
 func (x *CreatePracticeRequest) GetTutorId() int64 {
 	if x != nil {
 		return x.TutorId
-	}
-	return 0
-}
-
-func (x *CreatePracticeRequest) GetPracticeTemplateId() int64 {
-	if x != nil && x.PracticeTemplateId != nil {
-		return *x.PracticeTemplateId
 	}
 	return 0
 }
@@ -6825,20 +6817,18 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x14_last_attempt_statusB\x12\n" +
 	"\x10_last_attempt_idB\b\n" +
 	"\x06_scoreB\x17\n" +
-	"\x15_attempt_duration_min\"\xc9\x03\n" +
+	"\x15_attempt_duration_min\"\xf9\x02\n" +
 	"\x15CreatePracticeRequest\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12%\n" +
 	"\vdescription\x18\x02 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x19\n" +
-	"\btutor_id\x18\x03 \x01(\x03R\atutorId\x125\n" +
-	"\x14practice_template_id\x18\x04 \x01(\x03H\x01R\x12practiceTemplateId\x88\x01\x01\x12&\n" +
-	"\fmax_attempts\x18\x05 \x01(\x03H\x02R\vmaxAttempts\x88\x01\x01\x125\n" +
-	"\x14attempt_duration_min\x18\x06 \x01(\x03H\x03R\x12attemptDurationMin\x88\x01\x01\x12+\n" +
-	"\x11shuffle_questions\x18\a \x01(\bR\x10shuffleQuestions\x12\x1f\n" +
-	"\vshow_result\x18\b \x01(\bR\n" +
+	"\btutor_id\x18\x03 \x01(\x03R\atutorId\x12&\n" +
+	"\fmax_attempts\x18\x04 \x01(\x03H\x01R\vmaxAttempts\x88\x01\x01\x125\n" +
+	"\x14attempt_duration_min\x18\x05 \x01(\x03H\x02R\x12attemptDurationMin\x88\x01\x01\x12+\n" +
+	"\x11shuffle_questions\x18\x06 \x01(\bR\x10shuffleQuestions\x12\x1f\n" +
+	"\vshow_result\x18\a \x01(\bR\n" +
 	"showResult\x12!\n" +
-	"\fshow_answers\x18\t \x01(\bR\vshowAnswersB\x0e\n" +
-	"\f_descriptionB\x17\n" +
-	"\x15_practice_template_idB\x0f\n" +
+	"\fshow_answers\x18\b \x01(\bR\vshowAnswersB\x0e\n" +
+	"\f_descriptionB\x0f\n" +
 	"\r_max_attemptsB\x17\n" +
 	"\x15_attempt_duration_min\"K\n" +
 	"\x16CreatePracticeResponse\x121\n" +
