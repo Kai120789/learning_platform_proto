@@ -543,7 +543,8 @@ message GetPracticeAttemptResultByIdRequest {
 }
 
 message GetPracticeAttemptResultByIdResponse {
-  OnePracticeAttempt attempt = 1;
+  OnePractice practice = 1;
+  OnePracticeAttempt attempt = 2;
 }
 
 message GetPendingPracticeAttemptsRequest {
