@@ -68,7 +68,7 @@ service Practice {
   rpc GetPracticeAttemptById (GetPracticeAttemptByIdRequest) returns (GetPracticeAttemptByIdResponse); // получение конкретной попытки по id - препод
   rpc ReviewPracticeAnswers (ReviewPracticeAnswersRequest) returns (ReviewPracticeAnswersResponse); // выставление баллов и комментариев за ответ по всем заданиям практики - препод
   rpc CompletePracticeReview (CompletePracticeReviewRequest) returns (CompletePracticeReviewResponse); // завершение проверки - препод
-  rpc ReturnPracticeAttempt (ReturnPracticeAttemptRequest) returns (ReturnPracticeAttemptResponse); // отправкаа на повторное выполнение после ревью - препод
+  rpc ReturnPracticeAttempt (ReturnPracticeAttemptRequest) returns (ReturnPracticeAttemptResponse); // возврат работы на доработку - препод
   rpc UpdatePracticeReview (UpdatePracticeReviewRequest) returns (UpdatePracticeReviewResponse); // повторная проверка и обновление результата - препод
 
   // статистика
@@ -212,6 +212,7 @@ message OnePracticeAttemptAnswerMedia {
   int64 id = 1;
   int64 practice_attempt_answer_id = 2;
   string media_object_id = 3;
+  google.protobuf.Struct annotations = 4;
 }
 
 message PracticeAnswerData {
@@ -224,6 +225,12 @@ message OnePracticeReview {
   int64 practice_item_id = 1;
   int64 score = 2;
   string review_comment = 3;
+  repeated PracticeMediaReview media_reviews = 4;
+}
+
+message PracticeMediaReview {
+  int64 practice_attempt_answer_media_id = 1;
+  google.protobuf.Struct annotations = 2;
 }
 
 message PendingPracticeAttempt {
@@ -589,6 +596,7 @@ message CompletePracticeReviewRequest {
   int64 tutor_id = 1;
   int64 practice_id = 2;
   int64 practice_attempt_id = 3;
+  optional string comment = 4;
 }
 
 message CompletePracticeReviewResponse {
@@ -603,7 +611,7 @@ message ReturnPracticeAttemptRequest {
 }
 
 message ReturnPracticeAttemptResponse {
-  OnePracticeAttempt attempt = 1;
+
 }
 
 message UpdatePracticeReviewRequest {
@@ -611,6 +619,7 @@ message UpdatePracticeReviewRequest {
   int64 practice_id = 2;
   int64 practice_attempt_id = 3;
   repeated OnePracticeReview answer_reviews = 4;
+  optional string comment = 5;
 }
 
 message UpdatePracticeReviewResponse {

@@ -1126,6 +1126,7 @@ type OnePracticeAttemptAnswerMedia struct {
 	Id                      int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	PracticeAttemptAnswerId int64                  `protobuf:"varint,2,opt,name=practice_attempt_answer_id,json=practiceAttemptAnswerId,proto3" json:"practice_attempt_answer_id,omitempty"`
 	MediaObjectId           string                 `protobuf:"bytes,3,opt,name=media_object_id,json=mediaObjectId,proto3" json:"media_object_id,omitempty"`
+	Annotations             *structpb.Struct       `protobuf:"bytes,4,opt,name=annotations,proto3" json:"annotations,omitempty"`
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
@@ -1179,6 +1180,13 @@ func (x *OnePracticeAttemptAnswerMedia) GetMediaObjectId() string {
 		return x.MediaObjectId
 	}
 	return ""
+}
+
+func (x *OnePracticeAttemptAnswerMedia) GetAnnotations() *structpb.Struct {
+	if x != nil {
+		return x.Annotations
+	}
+	return nil
 }
 
 type PracticeAnswerData struct {
@@ -1246,6 +1254,7 @@ type OnePracticeReview struct {
 	PracticeItemId int64                  `protobuf:"varint,1,opt,name=practice_item_id,json=practiceItemId,proto3" json:"practice_item_id,omitempty"`
 	Score          int64                  `protobuf:"varint,2,opt,name=score,proto3" json:"score,omitempty"`
 	ReviewComment  string                 `protobuf:"bytes,3,opt,name=review_comment,json=reviewComment,proto3" json:"review_comment,omitempty"`
+	MediaReviews   []*PracticeMediaReview `protobuf:"bytes,4,rep,name=media_reviews,json=mediaReviews,proto3" json:"media_reviews,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1301,6 +1310,65 @@ func (x *OnePracticeReview) GetReviewComment() string {
 	return ""
 }
 
+func (x *OnePracticeReview) GetMediaReviews() []*PracticeMediaReview {
+	if x != nil {
+		return x.MediaReviews
+	}
+	return nil
+}
+
+type PracticeMediaReview struct {
+	state                        protoimpl.MessageState `protogen:"open.v1"`
+	PracticeAttemptAnswerMediaId int64                  `protobuf:"varint,1,opt,name=practice_attempt_answer_media_id,json=practiceAttemptAnswerMediaId,proto3" json:"practice_attempt_answer_media_id,omitempty"`
+	Annotations                  *structpb.Struct       `protobuf:"bytes,2,opt,name=annotations,proto3" json:"annotations,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *PracticeMediaReview) Reset() {
+	*x = PracticeMediaReview{}
+	mi := &file_practice_practice_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PracticeMediaReview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PracticeMediaReview) ProtoMessage() {}
+
+func (x *PracticeMediaReview) ProtoReflect() protoreflect.Message {
+	mi := &file_practice_practice_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PracticeMediaReview.ProtoReflect.Descriptor instead.
+func (*PracticeMediaReview) Descriptor() ([]byte, []int) {
+	return file_practice_practice_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *PracticeMediaReview) GetPracticeAttemptAnswerMediaId() int64 {
+	if x != nil {
+		return x.PracticeAttemptAnswerMediaId
+	}
+	return 0
+}
+
+func (x *PracticeMediaReview) GetAnnotations() *structpb.Struct {
+	if x != nil {
+		return x.Annotations
+	}
+	return nil
+}
+
 type PendingPracticeAttempt struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	PracticeAttemptId int64                  `protobuf:"varint,1,opt,name=practice_attempt_id,json=practiceAttemptId,proto3" json:"practice_attempt_id,omitempty"`
@@ -1315,7 +1383,7 @@ type PendingPracticeAttempt struct {
 
 func (x *PendingPracticeAttempt) Reset() {
 	*x = PendingPracticeAttempt{}
-	mi := &file_practice_practice_proto_msgTypes[13]
+	mi := &file_practice_practice_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1327,7 +1395,7 @@ func (x *PendingPracticeAttempt) String() string {
 func (*PendingPracticeAttempt) ProtoMessage() {}
 
 func (x *PendingPracticeAttempt) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[13]
+	mi := &file_practice_practice_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1340,7 +1408,7 @@ func (x *PendingPracticeAttempt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PendingPracticeAttempt.ProtoReflect.Descriptor instead.
 func (*PendingPracticeAttempt) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{13}
+	return file_practice_practice_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *PendingPracticeAttempt) GetPracticeAttemptId() int64 {
@@ -1407,7 +1475,7 @@ type StudentPracticePreview struct {
 
 func (x *StudentPracticePreview) Reset() {
 	*x = StudentPracticePreview{}
-	mi := &file_practice_practice_proto_msgTypes[14]
+	mi := &file_practice_practice_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1419,7 +1487,7 @@ func (x *StudentPracticePreview) String() string {
 func (*StudentPracticePreview) ProtoMessage() {}
 
 func (x *StudentPracticePreview) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[14]
+	mi := &file_practice_practice_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1432,7 +1500,7 @@ func (x *StudentPracticePreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudentPracticePreview.ProtoReflect.Descriptor instead.
 func (*StudentPracticePreview) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{14}
+	return file_practice_practice_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *StudentPracticePreview) GetPracticeId() int64 {
@@ -1549,7 +1617,7 @@ type CreatePracticeRequest struct {
 
 func (x *CreatePracticeRequest) Reset() {
 	*x = CreatePracticeRequest{}
-	mi := &file_practice_practice_proto_msgTypes[15]
+	mi := &file_practice_practice_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1561,7 +1629,7 @@ func (x *CreatePracticeRequest) String() string {
 func (*CreatePracticeRequest) ProtoMessage() {}
 
 func (x *CreatePracticeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[15]
+	mi := &file_practice_practice_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1574,7 +1642,7 @@ func (x *CreatePracticeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePracticeRequest.ProtoReflect.Descriptor instead.
 func (*CreatePracticeRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{15}
+	return file_practice_practice_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CreatePracticeRequest) GetTitle() string {
@@ -1642,7 +1710,7 @@ type CreatePracticeResponse struct {
 
 func (x *CreatePracticeResponse) Reset() {
 	*x = CreatePracticeResponse{}
-	mi := &file_practice_practice_proto_msgTypes[16]
+	mi := &file_practice_practice_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1654,7 +1722,7 @@ func (x *CreatePracticeResponse) String() string {
 func (*CreatePracticeResponse) ProtoMessage() {}
 
 func (x *CreatePracticeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[16]
+	mi := &file_practice_practice_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1667,7 +1735,7 @@ func (x *CreatePracticeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePracticeResponse.ProtoReflect.Descriptor instead.
 func (*CreatePracticeResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{16}
+	return file_practice_practice_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CreatePracticeResponse) GetPractice() *OnePractice {
@@ -1687,7 +1755,7 @@ type GetPracticeByIdRequest struct {
 
 func (x *GetPracticeByIdRequest) Reset() {
 	*x = GetPracticeByIdRequest{}
-	mi := &file_practice_practice_proto_msgTypes[17]
+	mi := &file_practice_practice_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1699,7 +1767,7 @@ func (x *GetPracticeByIdRequest) String() string {
 func (*GetPracticeByIdRequest) ProtoMessage() {}
 
 func (x *GetPracticeByIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[17]
+	mi := &file_practice_practice_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1712,7 +1780,7 @@ func (x *GetPracticeByIdRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeByIdRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticeByIdRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{17}
+	return file_practice_practice_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetPracticeByIdRequest) GetPracticeId() int64 {
@@ -1738,7 +1806,7 @@ type GetPracticeByIdResponse struct {
 
 func (x *GetPracticeByIdResponse) Reset() {
 	*x = GetPracticeByIdResponse{}
-	mi := &file_practice_practice_proto_msgTypes[18]
+	mi := &file_practice_practice_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1750,7 +1818,7 @@ func (x *GetPracticeByIdResponse) String() string {
 func (*GetPracticeByIdResponse) ProtoMessage() {}
 
 func (x *GetPracticeByIdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[18]
+	mi := &file_practice_practice_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1763,7 +1831,7 @@ func (x *GetPracticeByIdResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeByIdResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticeByIdResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{18}
+	return file_practice_practice_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetPracticeByIdResponse) GetPractice() *OnePractice {
@@ -1782,7 +1850,7 @@ type GetPracticesByTutorIdRequest struct {
 
 func (x *GetPracticesByTutorIdRequest) Reset() {
 	*x = GetPracticesByTutorIdRequest{}
-	mi := &file_practice_practice_proto_msgTypes[19]
+	mi := &file_practice_practice_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1794,7 +1862,7 @@ func (x *GetPracticesByTutorIdRequest) String() string {
 func (*GetPracticesByTutorIdRequest) ProtoMessage() {}
 
 func (x *GetPracticesByTutorIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[19]
+	mi := &file_practice_practice_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1807,7 +1875,7 @@ func (x *GetPracticesByTutorIdRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticesByTutorIdRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticesByTutorIdRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{19}
+	return file_practice_practice_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GetPracticesByTutorIdRequest) GetTutorId() int64 {
@@ -1826,7 +1894,7 @@ type GetPracticesByTutorIdResponse struct {
 
 func (x *GetPracticesByTutorIdResponse) Reset() {
 	*x = GetPracticesByTutorIdResponse{}
-	mi := &file_practice_practice_proto_msgTypes[20]
+	mi := &file_practice_practice_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1838,7 +1906,7 @@ func (x *GetPracticesByTutorIdResponse) String() string {
 func (*GetPracticesByTutorIdResponse) ProtoMessage() {}
 
 func (x *GetPracticesByTutorIdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[20]
+	mi := &file_practice_practice_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1851,7 +1919,7 @@ func (x *GetPracticesByTutorIdResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticesByTutorIdResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticesByTutorIdResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{20}
+	return file_practice_practice_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GetPracticesByTutorIdResponse) GetPractices() []*OnePractice {
@@ -1870,7 +1938,7 @@ type GetPracticesByStudentIdRequest struct {
 
 func (x *GetPracticesByStudentIdRequest) Reset() {
 	*x = GetPracticesByStudentIdRequest{}
-	mi := &file_practice_practice_proto_msgTypes[21]
+	mi := &file_practice_practice_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1882,7 +1950,7 @@ func (x *GetPracticesByStudentIdRequest) String() string {
 func (*GetPracticesByStudentIdRequest) ProtoMessage() {}
 
 func (x *GetPracticesByStudentIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[21]
+	mi := &file_practice_practice_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1895,7 +1963,7 @@ func (x *GetPracticesByStudentIdRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticesByStudentIdRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticesByStudentIdRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{21}
+	return file_practice_practice_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetPracticesByStudentIdRequest) GetStudentId() int64 {
@@ -1914,7 +1982,7 @@ type GetPracticesByStudentIdResponse struct {
 
 func (x *GetPracticesByStudentIdResponse) Reset() {
 	*x = GetPracticesByStudentIdResponse{}
-	mi := &file_practice_practice_proto_msgTypes[22]
+	mi := &file_practice_practice_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1926,7 +1994,7 @@ func (x *GetPracticesByStudentIdResponse) String() string {
 func (*GetPracticesByStudentIdResponse) ProtoMessage() {}
 
 func (x *GetPracticesByStudentIdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[22]
+	mi := &file_practice_practice_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1939,7 +2007,7 @@ func (x *GetPracticesByStudentIdResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticesByStudentIdResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticesByStudentIdResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{22}
+	return file_practice_practice_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetPracticesByStudentIdResponse) GetPractices() []*StudentPracticePreview {
@@ -1961,7 +2029,7 @@ type UpdatePracticeRequest struct {
 
 func (x *UpdatePracticeRequest) Reset() {
 	*x = UpdatePracticeRequest{}
-	mi := &file_practice_practice_proto_msgTypes[23]
+	mi := &file_practice_practice_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1973,7 +2041,7 @@ func (x *UpdatePracticeRequest) String() string {
 func (*UpdatePracticeRequest) ProtoMessage() {}
 
 func (x *UpdatePracticeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[23]
+	mi := &file_practice_practice_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1986,7 +2054,7 @@ func (x *UpdatePracticeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{23}
+	return file_practice_practice_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *UpdatePracticeRequest) GetPracticeId() int64 {
@@ -2025,7 +2093,7 @@ type UpdatePracticeResponse struct {
 
 func (x *UpdatePracticeResponse) Reset() {
 	*x = UpdatePracticeResponse{}
-	mi := &file_practice_practice_proto_msgTypes[24]
+	mi := &file_practice_practice_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2037,7 +2105,7 @@ func (x *UpdatePracticeResponse) String() string {
 func (*UpdatePracticeResponse) ProtoMessage() {}
 
 func (x *UpdatePracticeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[24]
+	mi := &file_practice_practice_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2050,7 +2118,7 @@ func (x *UpdatePracticeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{24}
+	return file_practice_practice_proto_rawDescGZIP(), []int{25}
 }
 
 type UpdatePracticeTimeRequest struct {
@@ -2065,7 +2133,7 @@ type UpdatePracticeTimeRequest struct {
 
 func (x *UpdatePracticeTimeRequest) Reset() {
 	*x = UpdatePracticeTimeRequest{}
-	mi := &file_practice_practice_proto_msgTypes[25]
+	mi := &file_practice_practice_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2077,7 +2145,7 @@ func (x *UpdatePracticeTimeRequest) String() string {
 func (*UpdatePracticeTimeRequest) ProtoMessage() {}
 
 func (x *UpdatePracticeTimeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[25]
+	mi := &file_practice_practice_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2090,7 +2158,7 @@ func (x *UpdatePracticeTimeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeTimeRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeTimeRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{25}
+	return file_practice_practice_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *UpdatePracticeTimeRequest) GetPracticeId() int64 {
@@ -2129,7 +2197,7 @@ type UpdatePracticeTimeResponse struct {
 
 func (x *UpdatePracticeTimeResponse) Reset() {
 	*x = UpdatePracticeTimeResponse{}
-	mi := &file_practice_practice_proto_msgTypes[26]
+	mi := &file_practice_practice_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2141,7 +2209,7 @@ func (x *UpdatePracticeTimeResponse) String() string {
 func (*UpdatePracticeTimeResponse) ProtoMessage() {}
 
 func (x *UpdatePracticeTimeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[26]
+	mi := &file_practice_practice_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2154,7 +2222,7 @@ func (x *UpdatePracticeTimeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeTimeResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeTimeResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{26}
+	return file_practice_practice_proto_rawDescGZIP(), []int{27}
 }
 
 type UpdatePracticeSettingsRequest struct {
@@ -2167,7 +2235,7 @@ type UpdatePracticeSettingsRequest struct {
 
 func (x *UpdatePracticeSettingsRequest) Reset() {
 	*x = UpdatePracticeSettingsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[27]
+	mi := &file_practice_practice_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2179,7 +2247,7 @@ func (x *UpdatePracticeSettingsRequest) String() string {
 func (*UpdatePracticeSettingsRequest) ProtoMessage() {}
 
 func (x *UpdatePracticeSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[27]
+	mi := &file_practice_practice_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2192,7 +2260,7 @@ func (x *UpdatePracticeSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeSettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{27}
+	return file_practice_practice_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *UpdatePracticeSettingsRequest) GetTutorId() int64 {
@@ -2218,7 +2286,7 @@ type UpdatePracticeSettingsResponse struct {
 
 func (x *UpdatePracticeSettingsResponse) Reset() {
 	*x = UpdatePracticeSettingsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[28]
+	mi := &file_practice_practice_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2230,7 +2298,7 @@ func (x *UpdatePracticeSettingsResponse) String() string {
 func (*UpdatePracticeSettingsResponse) ProtoMessage() {}
 
 func (x *UpdatePracticeSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[28]
+	mi := &file_practice_practice_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2243,7 +2311,7 @@ func (x *UpdatePracticeSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeSettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{28}
+	return file_practice_practice_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *UpdatePracticeSettingsResponse) GetPracticeSettings() *PracticeSettings {
@@ -2263,7 +2331,7 @@ type DeleteOnePracticeRequest struct {
 
 func (x *DeleteOnePracticeRequest) Reset() {
 	*x = DeleteOnePracticeRequest{}
-	mi := &file_practice_practice_proto_msgTypes[29]
+	mi := &file_practice_practice_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2275,7 +2343,7 @@ func (x *DeleteOnePracticeRequest) String() string {
 func (*DeleteOnePracticeRequest) ProtoMessage() {}
 
 func (x *DeleteOnePracticeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[29]
+	mi := &file_practice_practice_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2288,7 +2356,7 @@ func (x *DeleteOnePracticeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOnePracticeRequest.ProtoReflect.Descriptor instead.
 func (*DeleteOnePracticeRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{29}
+	return file_practice_practice_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *DeleteOnePracticeRequest) GetPracticeId() int64 {
@@ -2313,7 +2381,7 @@ type DeleteOnePracticeResponse struct {
 
 func (x *DeleteOnePracticeResponse) Reset() {
 	*x = DeleteOnePracticeResponse{}
-	mi := &file_practice_practice_proto_msgTypes[30]
+	mi := &file_practice_practice_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2325,7 +2393,7 @@ func (x *DeleteOnePracticeResponse) String() string {
 func (*DeleteOnePracticeResponse) ProtoMessage() {}
 
 func (x *DeleteOnePracticeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[30]
+	mi := &file_practice_practice_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2338,7 +2406,7 @@ func (x *DeleteOnePracticeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOnePracticeResponse.ProtoReflect.Descriptor instead.
 func (*DeleteOnePracticeResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{30}
+	return file_practice_practice_proto_rawDescGZIP(), []int{31}
 }
 
 type DeletePracticesRequest struct {
@@ -2351,7 +2419,7 @@ type DeletePracticesRequest struct {
 
 func (x *DeletePracticesRequest) Reset() {
 	*x = DeletePracticesRequest{}
-	mi := &file_practice_practice_proto_msgTypes[31]
+	mi := &file_practice_practice_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2363,7 +2431,7 @@ func (x *DeletePracticesRequest) String() string {
 func (*DeletePracticesRequest) ProtoMessage() {}
 
 func (x *DeletePracticesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[31]
+	mi := &file_practice_practice_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2376,7 +2444,7 @@ func (x *DeletePracticesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePracticesRequest.ProtoReflect.Descriptor instead.
 func (*DeletePracticesRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{31}
+	return file_practice_practice_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *DeletePracticesRequest) GetPracticeIds() []int64 {
@@ -2401,7 +2469,7 @@ type DeletePracticesResponse struct {
 
 func (x *DeletePracticesResponse) Reset() {
 	*x = DeletePracticesResponse{}
-	mi := &file_practice_practice_proto_msgTypes[32]
+	mi := &file_practice_practice_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2413,7 +2481,7 @@ func (x *DeletePracticesResponse) String() string {
 func (*DeletePracticesResponse) ProtoMessage() {}
 
 func (x *DeletePracticesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[32]
+	mi := &file_practice_practice_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2426,7 +2494,7 @@ func (x *DeletePracticesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePracticesResponse.ProtoReflect.Descriptor instead.
 func (*DeletePracticesResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{32}
+	return file_practice_practice_proto_rawDescGZIP(), []int{33}
 }
 
 type DuplicatePracticeRequest struct {
@@ -2439,7 +2507,7 @@ type DuplicatePracticeRequest struct {
 
 func (x *DuplicatePracticeRequest) Reset() {
 	*x = DuplicatePracticeRequest{}
-	mi := &file_practice_practice_proto_msgTypes[33]
+	mi := &file_practice_practice_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2451,7 +2519,7 @@ func (x *DuplicatePracticeRequest) String() string {
 func (*DuplicatePracticeRequest) ProtoMessage() {}
 
 func (x *DuplicatePracticeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[33]
+	mi := &file_practice_practice_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2464,7 +2532,7 @@ func (x *DuplicatePracticeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DuplicatePracticeRequest.ProtoReflect.Descriptor instead.
 func (*DuplicatePracticeRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{33}
+	return file_practice_practice_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *DuplicatePracticeRequest) GetPracticeId() int64 {
@@ -2490,7 +2558,7 @@ type DuplicatePracticeResponse struct {
 
 func (x *DuplicatePracticeResponse) Reset() {
 	*x = DuplicatePracticeResponse{}
-	mi := &file_practice_practice_proto_msgTypes[34]
+	mi := &file_practice_practice_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2502,7 +2570,7 @@ func (x *DuplicatePracticeResponse) String() string {
 func (*DuplicatePracticeResponse) ProtoMessage() {}
 
 func (x *DuplicatePracticeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[34]
+	mi := &file_practice_practice_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2515,7 +2583,7 @@ func (x *DuplicatePracticeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DuplicatePracticeResponse.ProtoReflect.Descriptor instead.
 func (*DuplicatePracticeResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{34}
+	return file_practice_practice_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *DuplicatePracticeResponse) GetPractice() *OnePractice {
@@ -2536,7 +2604,7 @@ type CreatePracticeTemplateRequest struct {
 
 func (x *CreatePracticeTemplateRequest) Reset() {
 	*x = CreatePracticeTemplateRequest{}
-	mi := &file_practice_practice_proto_msgTypes[35]
+	mi := &file_practice_practice_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2548,7 +2616,7 @@ func (x *CreatePracticeTemplateRequest) String() string {
 func (*CreatePracticeTemplateRequest) ProtoMessage() {}
 
 func (x *CreatePracticeTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[35]
+	mi := &file_practice_practice_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2561,7 +2629,7 @@ func (x *CreatePracticeTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePracticeTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreatePracticeTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{35}
+	return file_practice_practice_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *CreatePracticeTemplateRequest) GetTitle() string {
@@ -2594,7 +2662,7 @@ type CreatePracticeTemplateResponse struct {
 
 func (x *CreatePracticeTemplateResponse) Reset() {
 	*x = CreatePracticeTemplateResponse{}
-	mi := &file_practice_practice_proto_msgTypes[36]
+	mi := &file_practice_practice_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2606,7 +2674,7 @@ func (x *CreatePracticeTemplateResponse) String() string {
 func (*CreatePracticeTemplateResponse) ProtoMessage() {}
 
 func (x *CreatePracticeTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[36]
+	mi := &file_practice_practice_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2619,7 +2687,7 @@ func (x *CreatePracticeTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePracticeTemplateResponse.ProtoReflect.Descriptor instead.
 func (*CreatePracticeTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{36}
+	return file_practice_practice_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *CreatePracticeTemplateResponse) GetPracticeTemplate() *OnePracticeTemplate {
@@ -2639,7 +2707,7 @@ type GetPracticeTemplateByIdRequest struct {
 
 func (x *GetPracticeTemplateByIdRequest) Reset() {
 	*x = GetPracticeTemplateByIdRequest{}
-	mi := &file_practice_practice_proto_msgTypes[37]
+	mi := &file_practice_practice_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2651,7 +2719,7 @@ func (x *GetPracticeTemplateByIdRequest) String() string {
 func (*GetPracticeTemplateByIdRequest) ProtoMessage() {}
 
 func (x *GetPracticeTemplateByIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[37]
+	mi := &file_practice_practice_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2664,7 +2732,7 @@ func (x *GetPracticeTemplateByIdRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeTemplateByIdRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticeTemplateByIdRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{37}
+	return file_practice_practice_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *GetPracticeTemplateByIdRequest) GetPracticeTemplateId() int64 {
@@ -2690,7 +2758,7 @@ type GetPracticeTemplateByIdResponse struct {
 
 func (x *GetPracticeTemplateByIdResponse) Reset() {
 	*x = GetPracticeTemplateByIdResponse{}
-	mi := &file_practice_practice_proto_msgTypes[38]
+	mi := &file_practice_practice_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2702,7 +2770,7 @@ func (x *GetPracticeTemplateByIdResponse) String() string {
 func (*GetPracticeTemplateByIdResponse) ProtoMessage() {}
 
 func (x *GetPracticeTemplateByIdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[38]
+	mi := &file_practice_practice_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2715,7 +2783,7 @@ func (x *GetPracticeTemplateByIdResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeTemplateByIdResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticeTemplateByIdResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{38}
+	return file_practice_practice_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *GetPracticeTemplateByIdResponse) GetPracticeTemplate() *OnePracticeTemplate {
@@ -2734,7 +2802,7 @@ type GetPracticeTemplatesRequest struct {
 
 func (x *GetPracticeTemplatesRequest) Reset() {
 	*x = GetPracticeTemplatesRequest{}
-	mi := &file_practice_practice_proto_msgTypes[39]
+	mi := &file_practice_practice_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2746,7 +2814,7 @@ func (x *GetPracticeTemplatesRequest) String() string {
 func (*GetPracticeTemplatesRequest) ProtoMessage() {}
 
 func (x *GetPracticeTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[39]
+	mi := &file_practice_practice_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2759,7 +2827,7 @@ func (x *GetPracticeTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticeTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{39}
+	return file_practice_practice_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *GetPracticeTemplatesRequest) GetTutorId() int64 {
@@ -2778,7 +2846,7 @@ type GetPracticeTemplatesResponse struct {
 
 func (x *GetPracticeTemplatesResponse) Reset() {
 	*x = GetPracticeTemplatesResponse{}
-	mi := &file_practice_practice_proto_msgTypes[40]
+	mi := &file_practice_practice_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2790,7 +2858,7 @@ func (x *GetPracticeTemplatesResponse) String() string {
 func (*GetPracticeTemplatesResponse) ProtoMessage() {}
 
 func (x *GetPracticeTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[40]
+	mi := &file_practice_practice_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2803,7 +2871,7 @@ func (x *GetPracticeTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticeTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{40}
+	return file_practice_practice_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *GetPracticeTemplatesResponse) GetPracticeTemplates() []*OnePracticeTemplate {
@@ -2825,7 +2893,7 @@ type UpdatePracticeTemplateRequest struct {
 
 func (x *UpdatePracticeTemplateRequest) Reset() {
 	*x = UpdatePracticeTemplateRequest{}
-	mi := &file_practice_practice_proto_msgTypes[41]
+	mi := &file_practice_practice_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2837,7 +2905,7 @@ func (x *UpdatePracticeTemplateRequest) String() string {
 func (*UpdatePracticeTemplateRequest) ProtoMessage() {}
 
 func (x *UpdatePracticeTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[41]
+	mi := &file_practice_practice_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2850,7 +2918,7 @@ func (x *UpdatePracticeTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeTemplateRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{41}
+	return file_practice_practice_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *UpdatePracticeTemplateRequest) GetPracticeTemplateId() int64 {
@@ -2889,7 +2957,7 @@ type UpdatePracticeTemplateResponse struct {
 
 func (x *UpdatePracticeTemplateResponse) Reset() {
 	*x = UpdatePracticeTemplateResponse{}
-	mi := &file_practice_practice_proto_msgTypes[42]
+	mi := &file_practice_practice_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2901,7 +2969,7 @@ func (x *UpdatePracticeTemplateResponse) String() string {
 func (*UpdatePracticeTemplateResponse) ProtoMessage() {}
 
 func (x *UpdatePracticeTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[42]
+	mi := &file_practice_practice_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2914,7 +2982,7 @@ func (x *UpdatePracticeTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeTemplateResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{42}
+	return file_practice_practice_proto_rawDescGZIP(), []int{43}
 }
 
 type DeleteOnePracticeTemplateRequest struct {
@@ -2927,7 +2995,7 @@ type DeleteOnePracticeTemplateRequest struct {
 
 func (x *DeleteOnePracticeTemplateRequest) Reset() {
 	*x = DeleteOnePracticeTemplateRequest{}
-	mi := &file_practice_practice_proto_msgTypes[43]
+	mi := &file_practice_practice_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2939,7 +3007,7 @@ func (x *DeleteOnePracticeTemplateRequest) String() string {
 func (*DeleteOnePracticeTemplateRequest) ProtoMessage() {}
 
 func (x *DeleteOnePracticeTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[43]
+	mi := &file_practice_practice_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2952,7 +3020,7 @@ func (x *DeleteOnePracticeTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOnePracticeTemplateRequest.ProtoReflect.Descriptor instead.
 func (*DeleteOnePracticeTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{43}
+	return file_practice_practice_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *DeleteOnePracticeTemplateRequest) GetPracticeTemplateId() int64 {
@@ -2977,7 +3045,7 @@ type DeleteOnePracticeTemplateResponse struct {
 
 func (x *DeleteOnePracticeTemplateResponse) Reset() {
 	*x = DeleteOnePracticeTemplateResponse{}
-	mi := &file_practice_practice_proto_msgTypes[44]
+	mi := &file_practice_practice_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2989,7 +3057,7 @@ func (x *DeleteOnePracticeTemplateResponse) String() string {
 func (*DeleteOnePracticeTemplateResponse) ProtoMessage() {}
 
 func (x *DeleteOnePracticeTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[44]
+	mi := &file_practice_practice_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3002,7 +3070,7 @@ func (x *DeleteOnePracticeTemplateResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DeleteOnePracticeTemplateResponse.ProtoReflect.Descriptor instead.
 func (*DeleteOnePracticeTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{44}
+	return file_practice_practice_proto_rawDescGZIP(), []int{45}
 }
 
 type DeletePracticeTemplatesRequest struct {
@@ -3015,7 +3083,7 @@ type DeletePracticeTemplatesRequest struct {
 
 func (x *DeletePracticeTemplatesRequest) Reset() {
 	*x = DeletePracticeTemplatesRequest{}
-	mi := &file_practice_practice_proto_msgTypes[45]
+	mi := &file_practice_practice_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3027,7 +3095,7 @@ func (x *DeletePracticeTemplatesRequest) String() string {
 func (*DeletePracticeTemplatesRequest) ProtoMessage() {}
 
 func (x *DeletePracticeTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[45]
+	mi := &file_practice_practice_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3040,7 +3108,7 @@ func (x *DeletePracticeTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePracticeTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*DeletePracticeTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{45}
+	return file_practice_practice_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *DeletePracticeTemplatesRequest) GetPracticeTemplateIds() []int64 {
@@ -3065,7 +3133,7 @@ type DeletePracticeTemplatesResponse struct {
 
 func (x *DeletePracticeTemplatesResponse) Reset() {
 	*x = DeletePracticeTemplatesResponse{}
-	mi := &file_practice_practice_proto_msgTypes[46]
+	mi := &file_practice_practice_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3077,7 +3145,7 @@ func (x *DeletePracticeTemplatesResponse) String() string {
 func (*DeletePracticeTemplatesResponse) ProtoMessage() {}
 
 func (x *DeletePracticeTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[46]
+	mi := &file_practice_practice_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3090,7 +3158,7 @@ func (x *DeletePracticeTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePracticeTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*DeletePracticeTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{46}
+	return file_practice_practice_proto_rawDescGZIP(), []int{47}
 }
 
 type DuplicatePracticeTemplateRequest struct {
@@ -3103,7 +3171,7 @@ type DuplicatePracticeTemplateRequest struct {
 
 func (x *DuplicatePracticeTemplateRequest) Reset() {
 	*x = DuplicatePracticeTemplateRequest{}
-	mi := &file_practice_practice_proto_msgTypes[47]
+	mi := &file_practice_practice_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3115,7 +3183,7 @@ func (x *DuplicatePracticeTemplateRequest) String() string {
 func (*DuplicatePracticeTemplateRequest) ProtoMessage() {}
 
 func (x *DuplicatePracticeTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[47]
+	mi := &file_practice_practice_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3128,7 +3196,7 @@ func (x *DuplicatePracticeTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DuplicatePracticeTemplateRequest.ProtoReflect.Descriptor instead.
 func (*DuplicatePracticeTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{47}
+	return file_practice_practice_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *DuplicatePracticeTemplateRequest) GetPracticeTemplateId() int64 {
@@ -3154,7 +3222,7 @@ type DuplicatePracticeTemplateResponse struct {
 
 func (x *DuplicatePracticeTemplateResponse) Reset() {
 	*x = DuplicatePracticeTemplateResponse{}
-	mi := &file_practice_practice_proto_msgTypes[48]
+	mi := &file_practice_practice_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3166,7 +3234,7 @@ func (x *DuplicatePracticeTemplateResponse) String() string {
 func (*DuplicatePracticeTemplateResponse) ProtoMessage() {}
 
 func (x *DuplicatePracticeTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[48]
+	mi := &file_practice_practice_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3179,7 +3247,7 @@ func (x *DuplicatePracticeTemplateResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DuplicatePracticeTemplateResponse.ProtoReflect.Descriptor instead.
 func (*DuplicatePracticeTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{48}
+	return file_practice_practice_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *DuplicatePracticeTemplateResponse) GetPracticeTemplate() *OnePracticeTemplate {
@@ -3199,7 +3267,7 @@ type CreatePracticeFromTemplateRequest struct {
 
 func (x *CreatePracticeFromTemplateRequest) Reset() {
 	*x = CreatePracticeFromTemplateRequest{}
-	mi := &file_practice_practice_proto_msgTypes[49]
+	mi := &file_practice_practice_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3211,7 +3279,7 @@ func (x *CreatePracticeFromTemplateRequest) String() string {
 func (*CreatePracticeFromTemplateRequest) ProtoMessage() {}
 
 func (x *CreatePracticeFromTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[49]
+	mi := &file_practice_practice_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3224,7 +3292,7 @@ func (x *CreatePracticeFromTemplateRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreatePracticeFromTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreatePracticeFromTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{49}
+	return file_practice_practice_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *CreatePracticeFromTemplateRequest) GetPracticeTemplateId() int64 {
@@ -3250,7 +3318,7 @@ type CreatePracticeFromTemplateResponse struct {
 
 func (x *CreatePracticeFromTemplateResponse) Reset() {
 	*x = CreatePracticeFromTemplateResponse{}
-	mi := &file_practice_practice_proto_msgTypes[50]
+	mi := &file_practice_practice_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3262,7 +3330,7 @@ func (x *CreatePracticeFromTemplateResponse) String() string {
 func (*CreatePracticeFromTemplateResponse) ProtoMessage() {}
 
 func (x *CreatePracticeFromTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[50]
+	mi := &file_practice_practice_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3275,7 +3343,7 @@ func (x *CreatePracticeFromTemplateResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CreatePracticeFromTemplateResponse.ProtoReflect.Descriptor instead.
 func (*CreatePracticeFromTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{50}
+	return file_practice_practice_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *CreatePracticeFromTemplateResponse) GetPractice() *OnePractice {
@@ -3295,7 +3363,7 @@ type SavePracticeAsTemplateRequest struct {
 
 func (x *SavePracticeAsTemplateRequest) Reset() {
 	*x = SavePracticeAsTemplateRequest{}
-	mi := &file_practice_practice_proto_msgTypes[51]
+	mi := &file_practice_practice_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3307,7 +3375,7 @@ func (x *SavePracticeAsTemplateRequest) String() string {
 func (*SavePracticeAsTemplateRequest) ProtoMessage() {}
 
 func (x *SavePracticeAsTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[51]
+	mi := &file_practice_practice_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3320,7 +3388,7 @@ func (x *SavePracticeAsTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavePracticeAsTemplateRequest.ProtoReflect.Descriptor instead.
 func (*SavePracticeAsTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{51}
+	return file_practice_practice_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *SavePracticeAsTemplateRequest) GetPracticeId() int64 {
@@ -3346,7 +3414,7 @@ type SavePracticeAsTemplateResponse struct {
 
 func (x *SavePracticeAsTemplateResponse) Reset() {
 	*x = SavePracticeAsTemplateResponse{}
-	mi := &file_practice_practice_proto_msgTypes[52]
+	mi := &file_practice_practice_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3358,7 +3426,7 @@ func (x *SavePracticeAsTemplateResponse) String() string {
 func (*SavePracticeAsTemplateResponse) ProtoMessage() {}
 
 func (x *SavePracticeAsTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[52]
+	mi := &file_practice_practice_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3371,7 +3439,7 @@ func (x *SavePracticeAsTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavePracticeAsTemplateResponse.ProtoReflect.Descriptor instead.
 func (*SavePracticeAsTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{52}
+	return file_practice_practice_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *SavePracticeAsTemplateResponse) GetPracticeTemplate() *OnePracticeTemplate {
@@ -3392,7 +3460,7 @@ type GrantPracticeAccessRequest struct {
 
 func (x *GrantPracticeAccessRequest) Reset() {
 	*x = GrantPracticeAccessRequest{}
-	mi := &file_practice_practice_proto_msgTypes[53]
+	mi := &file_practice_practice_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3404,7 +3472,7 @@ func (x *GrantPracticeAccessRequest) String() string {
 func (*GrantPracticeAccessRequest) ProtoMessage() {}
 
 func (x *GrantPracticeAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[53]
+	mi := &file_practice_practice_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3417,7 +3485,7 @@ func (x *GrantPracticeAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrantPracticeAccessRequest.ProtoReflect.Descriptor instead.
 func (*GrantPracticeAccessRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{53}
+	return file_practice_practice_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *GrantPracticeAccessRequest) GetPracticeId() int64 {
@@ -3449,7 +3517,7 @@ type GrantPracticeAccessResponse struct {
 
 func (x *GrantPracticeAccessResponse) Reset() {
 	*x = GrantPracticeAccessResponse{}
-	mi := &file_practice_practice_proto_msgTypes[54]
+	mi := &file_practice_practice_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3461,7 +3529,7 @@ func (x *GrantPracticeAccessResponse) String() string {
 func (*GrantPracticeAccessResponse) ProtoMessage() {}
 
 func (x *GrantPracticeAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[54]
+	mi := &file_practice_practice_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3474,7 +3542,7 @@ func (x *GrantPracticeAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrantPracticeAccessResponse.ProtoReflect.Descriptor instead.
 func (*GrantPracticeAccessResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{54}
+	return file_practice_practice_proto_rawDescGZIP(), []int{55}
 }
 
 type GetPracticeStudentsRequest struct {
@@ -3487,7 +3555,7 @@ type GetPracticeStudentsRequest struct {
 
 func (x *GetPracticeStudentsRequest) Reset() {
 	*x = GetPracticeStudentsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[55]
+	mi := &file_practice_practice_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3499,7 +3567,7 @@ func (x *GetPracticeStudentsRequest) String() string {
 func (*GetPracticeStudentsRequest) ProtoMessage() {}
 
 func (x *GetPracticeStudentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[55]
+	mi := &file_practice_practice_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3512,7 +3580,7 @@ func (x *GetPracticeStudentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeStudentsRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticeStudentsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{55}
+	return file_practice_practice_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GetPracticeStudentsRequest) GetPracticeId() int64 {
@@ -3538,7 +3606,7 @@ type GetPracticeStudentsResponse struct {
 
 func (x *GetPracticeStudentsResponse) Reset() {
 	*x = GetPracticeStudentsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[56]
+	mi := &file_practice_practice_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3550,7 +3618,7 @@ func (x *GetPracticeStudentsResponse) String() string {
 func (*GetPracticeStudentsResponse) ProtoMessage() {}
 
 func (x *GetPracticeStudentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[56]
+	mi := &file_practice_practice_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3563,7 +3631,7 @@ func (x *GetPracticeStudentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeStudentsResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticeStudentsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{56}
+	return file_practice_practice_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *GetPracticeStudentsResponse) GetStudents() []*OnePracticeStudent {
@@ -3584,7 +3652,7 @@ type RevokePracticeAccessRequest struct {
 
 func (x *RevokePracticeAccessRequest) Reset() {
 	*x = RevokePracticeAccessRequest{}
-	mi := &file_practice_practice_proto_msgTypes[57]
+	mi := &file_practice_practice_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3596,7 +3664,7 @@ func (x *RevokePracticeAccessRequest) String() string {
 func (*RevokePracticeAccessRequest) ProtoMessage() {}
 
 func (x *RevokePracticeAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[57]
+	mi := &file_practice_practice_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3609,7 +3677,7 @@ func (x *RevokePracticeAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokePracticeAccessRequest.ProtoReflect.Descriptor instead.
 func (*RevokePracticeAccessRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{57}
+	return file_practice_practice_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *RevokePracticeAccessRequest) GetPracticeId() int64 {
@@ -3641,7 +3709,7 @@ type RevokePracticeAccessResponse struct {
 
 func (x *RevokePracticeAccessResponse) Reset() {
 	*x = RevokePracticeAccessResponse{}
-	mi := &file_practice_practice_proto_msgTypes[58]
+	mi := &file_practice_practice_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3653,7 +3721,7 @@ func (x *RevokePracticeAccessResponse) String() string {
 func (*RevokePracticeAccessResponse) ProtoMessage() {}
 
 func (x *RevokePracticeAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[58]
+	mi := &file_practice_practice_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3666,7 +3734,7 @@ func (x *RevokePracticeAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokePracticeAccessResponse.ProtoReflect.Descriptor instead.
 func (*RevokePracticeAccessResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{58}
+	return file_practice_practice_proto_rawDescGZIP(), []int{59}
 }
 
 type UpdatePracticeUserDeadlineRequest struct {
@@ -3681,7 +3749,7 @@ type UpdatePracticeUserDeadlineRequest struct {
 
 func (x *UpdatePracticeUserDeadlineRequest) Reset() {
 	*x = UpdatePracticeUserDeadlineRequest{}
-	mi := &file_practice_practice_proto_msgTypes[59]
+	mi := &file_practice_practice_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3693,7 +3761,7 @@ func (x *UpdatePracticeUserDeadlineRequest) String() string {
 func (*UpdatePracticeUserDeadlineRequest) ProtoMessage() {}
 
 func (x *UpdatePracticeUserDeadlineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[59]
+	mi := &file_practice_practice_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3706,7 +3774,7 @@ func (x *UpdatePracticeUserDeadlineRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdatePracticeUserDeadlineRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeUserDeadlineRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{59}
+	return file_practice_practice_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *UpdatePracticeUserDeadlineRequest) GetPracticeId() int64 {
@@ -3745,7 +3813,7 @@ type UpdatePracticeUserDeadlineResponse struct {
 
 func (x *UpdatePracticeUserDeadlineResponse) Reset() {
 	*x = UpdatePracticeUserDeadlineResponse{}
-	mi := &file_practice_practice_proto_msgTypes[60]
+	mi := &file_practice_practice_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3757,7 +3825,7 @@ func (x *UpdatePracticeUserDeadlineResponse) String() string {
 func (*UpdatePracticeUserDeadlineResponse) ProtoMessage() {}
 
 func (x *UpdatePracticeUserDeadlineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[60]
+	mi := &file_practice_practice_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3770,7 +3838,7 @@ func (x *UpdatePracticeUserDeadlineResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdatePracticeUserDeadlineResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeUserDeadlineResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{60}
+	return file_practice_practice_proto_rawDescGZIP(), []int{61}
 }
 
 type GrantAdditionalAttemptsRequest struct {
@@ -3785,7 +3853,7 @@ type GrantAdditionalAttemptsRequest struct {
 
 func (x *GrantAdditionalAttemptsRequest) Reset() {
 	*x = GrantAdditionalAttemptsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[61]
+	mi := &file_practice_practice_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3797,7 +3865,7 @@ func (x *GrantAdditionalAttemptsRequest) String() string {
 func (*GrantAdditionalAttemptsRequest) ProtoMessage() {}
 
 func (x *GrantAdditionalAttemptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[61]
+	mi := &file_practice_practice_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3810,7 +3878,7 @@ func (x *GrantAdditionalAttemptsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrantAdditionalAttemptsRequest.ProtoReflect.Descriptor instead.
 func (*GrantAdditionalAttemptsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{61}
+	return file_practice_practice_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *GrantAdditionalAttemptsRequest) GetPracticeId() int64 {
@@ -3849,7 +3917,7 @@ type GrantAdditionalAttemptsResponse struct {
 
 func (x *GrantAdditionalAttemptsResponse) Reset() {
 	*x = GrantAdditionalAttemptsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[62]
+	mi := &file_practice_practice_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3861,7 +3929,7 @@ func (x *GrantAdditionalAttemptsResponse) String() string {
 func (*GrantAdditionalAttemptsResponse) ProtoMessage() {}
 
 func (x *GrantAdditionalAttemptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[62]
+	mi := &file_practice_practice_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3874,7 +3942,7 @@ func (x *GrantAdditionalAttemptsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrantAdditionalAttemptsResponse.ProtoReflect.Descriptor instead.
 func (*GrantAdditionalAttemptsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{62}
+	return file_practice_practice_proto_rawDescGZIP(), []int{63}
 }
 
 type StartPracticeAttemptRequest struct {
@@ -3887,7 +3955,7 @@ type StartPracticeAttemptRequest struct {
 
 func (x *StartPracticeAttemptRequest) Reset() {
 	*x = StartPracticeAttemptRequest{}
-	mi := &file_practice_practice_proto_msgTypes[63]
+	mi := &file_practice_practice_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3899,7 +3967,7 @@ func (x *StartPracticeAttemptRequest) String() string {
 func (*StartPracticeAttemptRequest) ProtoMessage() {}
 
 func (x *StartPracticeAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[63]
+	mi := &file_practice_practice_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3912,7 +3980,7 @@ func (x *StartPracticeAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartPracticeAttemptRequest.ProtoReflect.Descriptor instead.
 func (*StartPracticeAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{63}
+	return file_practice_practice_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *StartPracticeAttemptRequest) GetPracticeId() int64 {
@@ -3939,7 +4007,7 @@ type StartPracticeAttemptResponse struct {
 
 func (x *StartPracticeAttemptResponse) Reset() {
 	*x = StartPracticeAttemptResponse{}
-	mi := &file_practice_practice_proto_msgTypes[64]
+	mi := &file_practice_practice_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3951,7 +4019,7 @@ func (x *StartPracticeAttemptResponse) String() string {
 func (*StartPracticeAttemptResponse) ProtoMessage() {}
 
 func (x *StartPracticeAttemptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[64]
+	mi := &file_practice_practice_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3964,7 +4032,7 @@ func (x *StartPracticeAttemptResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartPracticeAttemptResponse.ProtoReflect.Descriptor instead.
 func (*StartPracticeAttemptResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{64}
+	return file_practice_practice_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *StartPracticeAttemptResponse) GetPractice() *OnePractice {
@@ -3991,7 +4059,7 @@ type GetCurrentPracticeAttemptRequest struct {
 
 func (x *GetCurrentPracticeAttemptRequest) Reset() {
 	*x = GetCurrentPracticeAttemptRequest{}
-	mi := &file_practice_practice_proto_msgTypes[65]
+	mi := &file_practice_practice_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4003,7 +4071,7 @@ func (x *GetCurrentPracticeAttemptRequest) String() string {
 func (*GetCurrentPracticeAttemptRequest) ProtoMessage() {}
 
 func (x *GetCurrentPracticeAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[65]
+	mi := &file_practice_practice_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4016,7 +4084,7 @@ func (x *GetCurrentPracticeAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCurrentPracticeAttemptRequest.ProtoReflect.Descriptor instead.
 func (*GetCurrentPracticeAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{65}
+	return file_practice_practice_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *GetCurrentPracticeAttemptRequest) GetPracticeId() int64 {
@@ -4043,7 +4111,7 @@ type GetCurrentPracticeAttemptResponse struct {
 
 func (x *GetCurrentPracticeAttemptResponse) Reset() {
 	*x = GetCurrentPracticeAttemptResponse{}
-	mi := &file_practice_practice_proto_msgTypes[66]
+	mi := &file_practice_practice_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4055,7 +4123,7 @@ func (x *GetCurrentPracticeAttemptResponse) String() string {
 func (*GetCurrentPracticeAttemptResponse) ProtoMessage() {}
 
 func (x *GetCurrentPracticeAttemptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[66]
+	mi := &file_practice_practice_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4068,7 +4136,7 @@ func (x *GetCurrentPracticeAttemptResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetCurrentPracticeAttemptResponse.ProtoReflect.Descriptor instead.
 func (*GetCurrentPracticeAttemptResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{66}
+	return file_practice_practice_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetCurrentPracticeAttemptResponse) GetPractice() *OnePractice {
@@ -4098,7 +4166,7 @@ type SavePracticeAnswersRequest struct {
 
 func (x *SavePracticeAnswersRequest) Reset() {
 	*x = SavePracticeAnswersRequest{}
-	mi := &file_practice_practice_proto_msgTypes[67]
+	mi := &file_practice_practice_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4110,7 +4178,7 @@ func (x *SavePracticeAnswersRequest) String() string {
 func (*SavePracticeAnswersRequest) ProtoMessage() {}
 
 func (x *SavePracticeAnswersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[67]
+	mi := &file_practice_practice_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4123,7 +4191,7 @@ func (x *SavePracticeAnswersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavePracticeAnswersRequest.ProtoReflect.Descriptor instead.
 func (*SavePracticeAnswersRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{67}
+	return file_practice_practice_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *SavePracticeAnswersRequest) GetStudentId() int64 {
@@ -4170,7 +4238,7 @@ type SavePracticeAnswersResponse struct {
 
 func (x *SavePracticeAnswersResponse) Reset() {
 	*x = SavePracticeAnswersResponse{}
-	mi := &file_practice_practice_proto_msgTypes[68]
+	mi := &file_practice_practice_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4182,7 +4250,7 @@ func (x *SavePracticeAnswersResponse) String() string {
 func (*SavePracticeAnswersResponse) ProtoMessage() {}
 
 func (x *SavePracticeAnswersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[68]
+	mi := &file_practice_practice_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4195,7 +4263,7 @@ func (x *SavePracticeAnswersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavePracticeAnswersResponse.ProtoReflect.Descriptor instead.
 func (*SavePracticeAnswersResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{68}
+	return file_practice_practice_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *SavePracticeAnswersResponse) GetRevision() int64 {
@@ -4217,7 +4285,7 @@ type SubmitPracticeAttemptRequest struct {
 
 func (x *SubmitPracticeAttemptRequest) Reset() {
 	*x = SubmitPracticeAttemptRequest{}
-	mi := &file_practice_practice_proto_msgTypes[69]
+	mi := &file_practice_practice_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4229,7 +4297,7 @@ func (x *SubmitPracticeAttemptRequest) String() string {
 func (*SubmitPracticeAttemptRequest) ProtoMessage() {}
 
 func (x *SubmitPracticeAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[69]
+	mi := &file_practice_practice_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4242,7 +4310,7 @@ func (x *SubmitPracticeAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitPracticeAttemptRequest.ProtoReflect.Descriptor instead.
 func (*SubmitPracticeAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{69}
+	return file_practice_practice_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *SubmitPracticeAttemptRequest) GetStudentId() int64 {
@@ -4282,7 +4350,7 @@ type SubmitPracticeAttemptResponse struct {
 
 func (x *SubmitPracticeAttemptResponse) Reset() {
 	*x = SubmitPracticeAttemptResponse{}
-	mi := &file_practice_practice_proto_msgTypes[70]
+	mi := &file_practice_practice_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4294,7 +4362,7 @@ func (x *SubmitPracticeAttemptResponse) String() string {
 func (*SubmitPracticeAttemptResponse) ProtoMessage() {}
 
 func (x *SubmitPracticeAttemptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[70]
+	mi := &file_practice_practice_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4307,7 +4375,7 @@ func (x *SubmitPracticeAttemptResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitPracticeAttemptResponse.ProtoReflect.Descriptor instead.
 func (*SubmitPracticeAttemptResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{70}
+	return file_practice_practice_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *SubmitPracticeAttemptResponse) GetAttempt() *OnePracticeAttempt {
@@ -4327,7 +4395,7 @@ type GetMyPracticeAttemptsRequest struct {
 
 func (x *GetMyPracticeAttemptsRequest) Reset() {
 	*x = GetMyPracticeAttemptsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[71]
+	mi := &file_practice_practice_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4339,7 +4407,7 @@ func (x *GetMyPracticeAttemptsRequest) String() string {
 func (*GetMyPracticeAttemptsRequest) ProtoMessage() {}
 
 func (x *GetMyPracticeAttemptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[71]
+	mi := &file_practice_practice_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4352,7 +4420,7 @@ func (x *GetMyPracticeAttemptsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyPracticeAttemptsRequest.ProtoReflect.Descriptor instead.
 func (*GetMyPracticeAttemptsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{71}
+	return file_practice_practice_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *GetMyPracticeAttemptsRequest) GetStudentId() int64 {
@@ -4378,7 +4446,7 @@ type GetMyPracticeAttemptsResponse struct {
 
 func (x *GetMyPracticeAttemptsResponse) Reset() {
 	*x = GetMyPracticeAttemptsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[72]
+	mi := &file_practice_practice_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4390,7 +4458,7 @@ func (x *GetMyPracticeAttemptsResponse) String() string {
 func (*GetMyPracticeAttemptsResponse) ProtoMessage() {}
 
 func (x *GetMyPracticeAttemptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[72]
+	mi := &file_practice_practice_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4403,7 +4471,7 @@ func (x *GetMyPracticeAttemptsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyPracticeAttemptsResponse.ProtoReflect.Descriptor instead.
 func (*GetMyPracticeAttemptsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{72}
+	return file_practice_practice_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *GetMyPracticeAttemptsResponse) GetAttempts() []*OnePracticeAttempt {
@@ -4424,7 +4492,7 @@ type GetPracticeAttemptResultByIdRequest struct {
 
 func (x *GetPracticeAttemptResultByIdRequest) Reset() {
 	*x = GetPracticeAttemptResultByIdRequest{}
-	mi := &file_practice_practice_proto_msgTypes[73]
+	mi := &file_practice_practice_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4436,7 +4504,7 @@ func (x *GetPracticeAttemptResultByIdRequest) String() string {
 func (*GetPracticeAttemptResultByIdRequest) ProtoMessage() {}
 
 func (x *GetPracticeAttemptResultByIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[73]
+	mi := &file_practice_practice_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4449,7 +4517,7 @@ func (x *GetPracticeAttemptResultByIdRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetPracticeAttemptResultByIdRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticeAttemptResultByIdRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{73}
+	return file_practice_practice_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *GetPracticeAttemptResultByIdRequest) GetStudentId() int64 {
@@ -4483,7 +4551,7 @@ type GetPracticeAttemptResultByIdResponse struct {
 
 func (x *GetPracticeAttemptResultByIdResponse) Reset() {
 	*x = GetPracticeAttemptResultByIdResponse{}
-	mi := &file_practice_practice_proto_msgTypes[74]
+	mi := &file_practice_practice_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4495,7 +4563,7 @@ func (x *GetPracticeAttemptResultByIdResponse) String() string {
 func (*GetPracticeAttemptResultByIdResponse) ProtoMessage() {}
 
 func (x *GetPracticeAttemptResultByIdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[74]
+	mi := &file_practice_practice_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4508,7 +4576,7 @@ func (x *GetPracticeAttemptResultByIdResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetPracticeAttemptResultByIdResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticeAttemptResultByIdResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{74}
+	return file_practice_practice_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *GetPracticeAttemptResultByIdResponse) GetPractice() *OnePractice {
@@ -4534,7 +4602,7 @@ type GetPendingPracticeAttemptsRequest struct {
 
 func (x *GetPendingPracticeAttemptsRequest) Reset() {
 	*x = GetPendingPracticeAttemptsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[75]
+	mi := &file_practice_practice_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4546,7 +4614,7 @@ func (x *GetPendingPracticeAttemptsRequest) String() string {
 func (*GetPendingPracticeAttemptsRequest) ProtoMessage() {}
 
 func (x *GetPendingPracticeAttemptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[75]
+	mi := &file_practice_practice_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4559,7 +4627,7 @@ func (x *GetPendingPracticeAttemptsRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetPendingPracticeAttemptsRequest.ProtoReflect.Descriptor instead.
 func (*GetPendingPracticeAttemptsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{75}
+	return file_practice_practice_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *GetPendingPracticeAttemptsRequest) GetTutorId() int64 {
@@ -4578,7 +4646,7 @@ type GetPendingPracticeAttemptsResponse struct {
 
 func (x *GetPendingPracticeAttemptsResponse) Reset() {
 	*x = GetPendingPracticeAttemptsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[76]
+	mi := &file_practice_practice_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4590,7 +4658,7 @@ func (x *GetPendingPracticeAttemptsResponse) String() string {
 func (*GetPendingPracticeAttemptsResponse) ProtoMessage() {}
 
 func (x *GetPendingPracticeAttemptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[76]
+	mi := &file_practice_practice_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4603,7 +4671,7 @@ func (x *GetPendingPracticeAttemptsResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetPendingPracticeAttemptsResponse.ProtoReflect.Descriptor instead.
 func (*GetPendingPracticeAttemptsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{76}
+	return file_practice_practice_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetPendingPracticeAttemptsResponse) GetAttempts() []*PendingPracticeAttempt {
@@ -4623,7 +4691,7 @@ type GetPracticeAttemptsRequest struct {
 
 func (x *GetPracticeAttemptsRequest) Reset() {
 	*x = GetPracticeAttemptsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[77]
+	mi := &file_practice_practice_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4635,7 +4703,7 @@ func (x *GetPracticeAttemptsRequest) String() string {
 func (*GetPracticeAttemptsRequest) ProtoMessage() {}
 
 func (x *GetPracticeAttemptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[77]
+	mi := &file_practice_practice_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4648,7 +4716,7 @@ func (x *GetPracticeAttemptsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeAttemptsRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticeAttemptsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{77}
+	return file_practice_practice_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *GetPracticeAttemptsRequest) GetTutorId() int64 {
@@ -4674,7 +4742,7 @@ type GetPracticeAttemptsResponse struct {
 
 func (x *GetPracticeAttemptsResponse) Reset() {
 	*x = GetPracticeAttemptsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[78]
+	mi := &file_practice_practice_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4686,7 +4754,7 @@ func (x *GetPracticeAttemptsResponse) String() string {
 func (*GetPracticeAttemptsResponse) ProtoMessage() {}
 
 func (x *GetPracticeAttemptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[78]
+	mi := &file_practice_practice_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4699,7 +4767,7 @@ func (x *GetPracticeAttemptsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeAttemptsResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticeAttemptsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{78}
+	return file_practice_practice_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *GetPracticeAttemptsResponse) GetAttempts() []*OnePracticeAttempt {
@@ -4720,7 +4788,7 @@ type GetPracticeAttemptByIdRequest struct {
 
 func (x *GetPracticeAttemptByIdRequest) Reset() {
 	*x = GetPracticeAttemptByIdRequest{}
-	mi := &file_practice_practice_proto_msgTypes[79]
+	mi := &file_practice_practice_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4732,7 +4800,7 @@ func (x *GetPracticeAttemptByIdRequest) String() string {
 func (*GetPracticeAttemptByIdRequest) ProtoMessage() {}
 
 func (x *GetPracticeAttemptByIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[79]
+	mi := &file_practice_practice_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4745,7 +4813,7 @@ func (x *GetPracticeAttemptByIdRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeAttemptByIdRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticeAttemptByIdRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{79}
+	return file_practice_practice_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *GetPracticeAttemptByIdRequest) GetTutorId() int64 {
@@ -4778,7 +4846,7 @@ type GetPracticeAttemptByIdResponse struct {
 
 func (x *GetPracticeAttemptByIdResponse) Reset() {
 	*x = GetPracticeAttemptByIdResponse{}
-	mi := &file_practice_practice_proto_msgTypes[80]
+	mi := &file_practice_practice_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4790,7 +4858,7 @@ func (x *GetPracticeAttemptByIdResponse) String() string {
 func (*GetPracticeAttemptByIdResponse) ProtoMessage() {}
 
 func (x *GetPracticeAttemptByIdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[80]
+	mi := &file_practice_practice_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4803,7 +4871,7 @@ func (x *GetPracticeAttemptByIdResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeAttemptByIdResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticeAttemptByIdResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{80}
+	return file_practice_practice_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *GetPracticeAttemptByIdResponse) GetAttempt() *OnePracticeAttempt {
@@ -4825,7 +4893,7 @@ type ReviewPracticeAnswersRequest struct {
 
 func (x *ReviewPracticeAnswersRequest) Reset() {
 	*x = ReviewPracticeAnswersRequest{}
-	mi := &file_practice_practice_proto_msgTypes[81]
+	mi := &file_practice_practice_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4837,7 +4905,7 @@ func (x *ReviewPracticeAnswersRequest) String() string {
 func (*ReviewPracticeAnswersRequest) ProtoMessage() {}
 
 func (x *ReviewPracticeAnswersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[81]
+	mi := &file_practice_practice_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4850,7 +4918,7 @@ func (x *ReviewPracticeAnswersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewPracticeAnswersRequest.ProtoReflect.Descriptor instead.
 func (*ReviewPracticeAnswersRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{81}
+	return file_practice_practice_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ReviewPracticeAnswersRequest) GetTutorId() int64 {
@@ -4889,7 +4957,7 @@ type ReviewPracticeAnswersResponse struct {
 
 func (x *ReviewPracticeAnswersResponse) Reset() {
 	*x = ReviewPracticeAnswersResponse{}
-	mi := &file_practice_practice_proto_msgTypes[82]
+	mi := &file_practice_practice_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4901,7 +4969,7 @@ func (x *ReviewPracticeAnswersResponse) String() string {
 func (*ReviewPracticeAnswersResponse) ProtoMessage() {}
 
 func (x *ReviewPracticeAnswersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[82]
+	mi := &file_practice_practice_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4914,7 +4982,7 @@ func (x *ReviewPracticeAnswersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewPracticeAnswersResponse.ProtoReflect.Descriptor instead.
 func (*ReviewPracticeAnswersResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{82}
+	return file_practice_practice_proto_rawDescGZIP(), []int{83}
 }
 
 type CompletePracticeReviewRequest struct {
@@ -4922,13 +4990,14 @@ type CompletePracticeReviewRequest struct {
 	TutorId           int64                  `protobuf:"varint,1,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
 	PracticeId        int64                  `protobuf:"varint,2,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
 	PracticeAttemptId int64                  `protobuf:"varint,3,opt,name=practice_attempt_id,json=practiceAttemptId,proto3" json:"practice_attempt_id,omitempty"`
+	Comment           *string                `protobuf:"bytes,4,opt,name=comment,proto3,oneof" json:"comment,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
 
 func (x *CompletePracticeReviewRequest) Reset() {
 	*x = CompletePracticeReviewRequest{}
-	mi := &file_practice_practice_proto_msgTypes[83]
+	mi := &file_practice_practice_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4940,7 +5009,7 @@ func (x *CompletePracticeReviewRequest) String() string {
 func (*CompletePracticeReviewRequest) ProtoMessage() {}
 
 func (x *CompletePracticeReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[83]
+	mi := &file_practice_practice_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4953,7 +5022,7 @@ func (x *CompletePracticeReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompletePracticeReviewRequest.ProtoReflect.Descriptor instead.
 func (*CompletePracticeReviewRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{83}
+	return file_practice_practice_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *CompletePracticeReviewRequest) GetTutorId() int64 {
@@ -4977,6 +5046,13 @@ func (x *CompletePracticeReviewRequest) GetPracticeAttemptId() int64 {
 	return 0
 }
 
+func (x *CompletePracticeReviewRequest) GetComment() string {
+	if x != nil && x.Comment != nil {
+		return *x.Comment
+	}
+	return ""
+}
+
 type CompletePracticeReviewResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -4985,7 +5061,7 @@ type CompletePracticeReviewResponse struct {
 
 func (x *CompletePracticeReviewResponse) Reset() {
 	*x = CompletePracticeReviewResponse{}
-	mi := &file_practice_practice_proto_msgTypes[84]
+	mi := &file_practice_practice_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4997,7 +5073,7 @@ func (x *CompletePracticeReviewResponse) String() string {
 func (*CompletePracticeReviewResponse) ProtoMessage() {}
 
 func (x *CompletePracticeReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[84]
+	mi := &file_practice_practice_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5010,7 +5086,7 @@ func (x *CompletePracticeReviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompletePracticeReviewResponse.ProtoReflect.Descriptor instead.
 func (*CompletePracticeReviewResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{84}
+	return file_practice_practice_proto_rawDescGZIP(), []int{85}
 }
 
 type ReturnPracticeAttemptRequest struct {
@@ -5025,7 +5101,7 @@ type ReturnPracticeAttemptRequest struct {
 
 func (x *ReturnPracticeAttemptRequest) Reset() {
 	*x = ReturnPracticeAttemptRequest{}
-	mi := &file_practice_practice_proto_msgTypes[85]
+	mi := &file_practice_practice_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5037,7 +5113,7 @@ func (x *ReturnPracticeAttemptRequest) String() string {
 func (*ReturnPracticeAttemptRequest) ProtoMessage() {}
 
 func (x *ReturnPracticeAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[85]
+	mi := &file_practice_practice_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5050,7 +5126,7 @@ func (x *ReturnPracticeAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReturnPracticeAttemptRequest.ProtoReflect.Descriptor instead.
 func (*ReturnPracticeAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{85}
+	return file_practice_practice_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ReturnPracticeAttemptRequest) GetTutorId() int64 {
@@ -5083,14 +5159,13 @@ func (x *ReturnPracticeAttemptRequest) GetComment() string {
 
 type ReturnPracticeAttemptResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Attempt       *OnePracticeAttempt    `protobuf:"bytes,1,opt,name=attempt,proto3" json:"attempt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReturnPracticeAttemptResponse) Reset() {
 	*x = ReturnPracticeAttemptResponse{}
-	mi := &file_practice_practice_proto_msgTypes[86]
+	mi := &file_practice_practice_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5102,7 +5177,7 @@ func (x *ReturnPracticeAttemptResponse) String() string {
 func (*ReturnPracticeAttemptResponse) ProtoMessage() {}
 
 func (x *ReturnPracticeAttemptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[86]
+	mi := &file_practice_practice_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5115,14 +5190,7 @@ func (x *ReturnPracticeAttemptResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReturnPracticeAttemptResponse.ProtoReflect.Descriptor instead.
 func (*ReturnPracticeAttemptResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{86}
-}
-
-func (x *ReturnPracticeAttemptResponse) GetAttempt() *OnePracticeAttempt {
-	if x != nil {
-		return x.Attempt
-	}
-	return nil
+	return file_practice_practice_proto_rawDescGZIP(), []int{87}
 }
 
 type UpdatePracticeReviewRequest struct {
@@ -5131,13 +5199,14 @@ type UpdatePracticeReviewRequest struct {
 	PracticeId        int64                  `protobuf:"varint,2,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
 	PracticeAttemptId int64                  `protobuf:"varint,3,opt,name=practice_attempt_id,json=practiceAttemptId,proto3" json:"practice_attempt_id,omitempty"`
 	AnswerReviews     []*OnePracticeReview   `protobuf:"bytes,4,rep,name=answer_reviews,json=answerReviews,proto3" json:"answer_reviews,omitempty"`
+	Comment           *string                `protobuf:"bytes,5,opt,name=comment,proto3,oneof" json:"comment,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
 
 func (x *UpdatePracticeReviewRequest) Reset() {
 	*x = UpdatePracticeReviewRequest{}
-	mi := &file_practice_practice_proto_msgTypes[87]
+	mi := &file_practice_practice_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5149,7 +5218,7 @@ func (x *UpdatePracticeReviewRequest) String() string {
 func (*UpdatePracticeReviewRequest) ProtoMessage() {}
 
 func (x *UpdatePracticeReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[87]
+	mi := &file_practice_practice_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5162,7 +5231,7 @@ func (x *UpdatePracticeReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeReviewRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeReviewRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{87}
+	return file_practice_practice_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *UpdatePracticeReviewRequest) GetTutorId() int64 {
@@ -5193,6 +5262,13 @@ func (x *UpdatePracticeReviewRequest) GetAnswerReviews() []*OnePracticeReview {
 	return nil
 }
 
+func (x *UpdatePracticeReviewRequest) GetComment() string {
+	if x != nil && x.Comment != nil {
+		return *x.Comment
+	}
+	return ""
+}
+
 type UpdatePracticeReviewResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -5201,7 +5277,7 @@ type UpdatePracticeReviewResponse struct {
 
 func (x *UpdatePracticeReviewResponse) Reset() {
 	*x = UpdatePracticeReviewResponse{}
-	mi := &file_practice_practice_proto_msgTypes[88]
+	mi := &file_practice_practice_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5213,7 +5289,7 @@ func (x *UpdatePracticeReviewResponse) String() string {
 func (*UpdatePracticeReviewResponse) ProtoMessage() {}
 
 func (x *UpdatePracticeReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[88]
+	mi := &file_practice_practice_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5226,7 +5302,7 @@ func (x *UpdatePracticeReviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeReviewResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeReviewResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{88}
+	return file_practice_practice_proto_rawDescGZIP(), []int{89}
 }
 
 type CreatePracticeItemRequest struct {
@@ -5244,7 +5320,7 @@ type CreatePracticeItemRequest struct {
 
 func (x *CreatePracticeItemRequest) Reset() {
 	*x = CreatePracticeItemRequest{}
-	mi := &file_practice_practice_proto_msgTypes[89]
+	mi := &file_practice_practice_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5256,7 +5332,7 @@ func (x *CreatePracticeItemRequest) String() string {
 func (*CreatePracticeItemRequest) ProtoMessage() {}
 
 func (x *CreatePracticeItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[89]
+	mi := &file_practice_practice_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5269,7 +5345,7 @@ func (x *CreatePracticeItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePracticeItemRequest.ProtoReflect.Descriptor instead.
 func (*CreatePracticeItemRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{89}
+	return file_practice_practice_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *CreatePracticeItemRequest) GetTutorId() int64 {
@@ -5330,7 +5406,7 @@ type CreatePracticeItemResponse struct {
 
 func (x *CreatePracticeItemResponse) Reset() {
 	*x = CreatePracticeItemResponse{}
-	mi := &file_practice_practice_proto_msgTypes[90]
+	mi := &file_practice_practice_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5342,7 +5418,7 @@ func (x *CreatePracticeItemResponse) String() string {
 func (*CreatePracticeItemResponse) ProtoMessage() {}
 
 func (x *CreatePracticeItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[90]
+	mi := &file_practice_practice_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5355,7 +5431,7 @@ func (x *CreatePracticeItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePracticeItemResponse.ProtoReflect.Descriptor instead.
 func (*CreatePracticeItemResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{90}
+	return file_practice_practice_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *CreatePracticeItemResponse) GetPracticeItem() *OnePracticeItem {
@@ -5381,7 +5457,7 @@ type UpdatePracticeItemRequest struct {
 
 func (x *UpdatePracticeItemRequest) Reset() {
 	*x = UpdatePracticeItemRequest{}
-	mi := &file_practice_practice_proto_msgTypes[91]
+	mi := &file_practice_practice_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5393,7 +5469,7 @@ func (x *UpdatePracticeItemRequest) String() string {
 func (*UpdatePracticeItemRequest) ProtoMessage() {}
 
 func (x *UpdatePracticeItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[91]
+	mi := &file_practice_practice_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5406,7 +5482,7 @@ func (x *UpdatePracticeItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeItemRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeItemRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{91}
+	return file_practice_practice_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *UpdatePracticeItemRequest) GetTutorId() int64 {
@@ -5474,7 +5550,7 @@ type UpdatePracticeItemResponse struct {
 
 func (x *UpdatePracticeItemResponse) Reset() {
 	*x = UpdatePracticeItemResponse{}
-	mi := &file_practice_practice_proto_msgTypes[92]
+	mi := &file_practice_practice_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5486,7 +5562,7 @@ func (x *UpdatePracticeItemResponse) String() string {
 func (*UpdatePracticeItemResponse) ProtoMessage() {}
 
 func (x *UpdatePracticeItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[92]
+	mi := &file_practice_practice_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5499,7 +5575,7 @@ func (x *UpdatePracticeItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePracticeItemResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeItemResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{92}
+	return file_practice_practice_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *UpdatePracticeItemResponse) GetPracticeItem() *OnePracticeItem {
@@ -5520,7 +5596,7 @@ type DeletePracticeItemRequest struct {
 
 func (x *DeletePracticeItemRequest) Reset() {
 	*x = DeletePracticeItemRequest{}
-	mi := &file_practice_practice_proto_msgTypes[93]
+	mi := &file_practice_practice_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5532,7 +5608,7 @@ func (x *DeletePracticeItemRequest) String() string {
 func (*DeletePracticeItemRequest) ProtoMessage() {}
 
 func (x *DeletePracticeItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[93]
+	mi := &file_practice_practice_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5545,7 +5621,7 @@ func (x *DeletePracticeItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePracticeItemRequest.ProtoReflect.Descriptor instead.
 func (*DeletePracticeItemRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{93}
+	return file_practice_practice_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *DeletePracticeItemRequest) GetTutorId() int64 {
@@ -5577,7 +5653,7 @@ type DeletePracticeItemResponse struct {
 
 func (x *DeletePracticeItemResponse) Reset() {
 	*x = DeletePracticeItemResponse{}
-	mi := &file_practice_practice_proto_msgTypes[94]
+	mi := &file_practice_practice_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5589,7 +5665,7 @@ func (x *DeletePracticeItemResponse) String() string {
 func (*DeletePracticeItemResponse) ProtoMessage() {}
 
 func (x *DeletePracticeItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[94]
+	mi := &file_practice_practice_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5602,7 +5678,7 @@ func (x *DeletePracticeItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePracticeItemResponse.ProtoReflect.Descriptor instead.
 func (*DeletePracticeItemResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{94}
+	return file_practice_practice_proto_rawDescGZIP(), []int{95}
 }
 
 type ReorderPracticeItemsRequest struct {
@@ -5616,7 +5692,7 @@ type ReorderPracticeItemsRequest struct {
 
 func (x *ReorderPracticeItemsRequest) Reset() {
 	*x = ReorderPracticeItemsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[95]
+	mi := &file_practice_practice_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5628,7 +5704,7 @@ func (x *ReorderPracticeItemsRequest) String() string {
 func (*ReorderPracticeItemsRequest) ProtoMessage() {}
 
 func (x *ReorderPracticeItemsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[95]
+	mi := &file_practice_practice_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5641,7 +5717,7 @@ func (x *ReorderPracticeItemsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReorderPracticeItemsRequest.ProtoReflect.Descriptor instead.
 func (*ReorderPracticeItemsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{95}
+	return file_practice_practice_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *ReorderPracticeItemsRequest) GetTutorId() int64 {
@@ -5673,7 +5749,7 @@ type ReorderPracticeItemsResponse struct {
 
 func (x *ReorderPracticeItemsResponse) Reset() {
 	*x = ReorderPracticeItemsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[96]
+	mi := &file_practice_practice_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5685,7 +5761,7 @@ func (x *ReorderPracticeItemsResponse) String() string {
 func (*ReorderPracticeItemsResponse) ProtoMessage() {}
 
 func (x *ReorderPracticeItemsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[96]
+	mi := &file_practice_practice_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5698,7 +5774,7 @@ func (x *ReorderPracticeItemsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReorderPracticeItemsResponse.ProtoReflect.Descriptor instead.
 func (*ReorderPracticeItemsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{96}
+	return file_practice_practice_proto_rawDescGZIP(), []int{97}
 }
 
 type DuplicatePracticeItemRequest struct {
@@ -5712,7 +5788,7 @@ type DuplicatePracticeItemRequest struct {
 
 func (x *DuplicatePracticeItemRequest) Reset() {
 	*x = DuplicatePracticeItemRequest{}
-	mi := &file_practice_practice_proto_msgTypes[97]
+	mi := &file_practice_practice_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5724,7 +5800,7 @@ func (x *DuplicatePracticeItemRequest) String() string {
 func (*DuplicatePracticeItemRequest) ProtoMessage() {}
 
 func (x *DuplicatePracticeItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[97]
+	mi := &file_practice_practice_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5737,7 +5813,7 @@ func (x *DuplicatePracticeItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DuplicatePracticeItemRequest.ProtoReflect.Descriptor instead.
 func (*DuplicatePracticeItemRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{97}
+	return file_practice_practice_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *DuplicatePracticeItemRequest) GetTutorId() int64 {
@@ -5770,7 +5846,7 @@ type DuplicatePracticeItemResponse struct {
 
 func (x *DuplicatePracticeItemResponse) Reset() {
 	*x = DuplicatePracticeItemResponse{}
-	mi := &file_practice_practice_proto_msgTypes[98]
+	mi := &file_practice_practice_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5782,7 +5858,7 @@ func (x *DuplicatePracticeItemResponse) String() string {
 func (*DuplicatePracticeItemResponse) ProtoMessage() {}
 
 func (x *DuplicatePracticeItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[98]
+	mi := &file_practice_practice_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5795,7 +5871,7 @@ func (x *DuplicatePracticeItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DuplicatePracticeItemResponse.ProtoReflect.Descriptor instead.
 func (*DuplicatePracticeItemResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{98}
+	return file_practice_practice_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *DuplicatePracticeItemResponse) GetPracticeItem() *OnePracticeItem {
@@ -5820,7 +5896,7 @@ type CreatePracticeTemplateItemRequest struct {
 
 func (x *CreatePracticeTemplateItemRequest) Reset() {
 	*x = CreatePracticeTemplateItemRequest{}
-	mi := &file_practice_practice_proto_msgTypes[99]
+	mi := &file_practice_practice_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5832,7 +5908,7 @@ func (x *CreatePracticeTemplateItemRequest) String() string {
 func (*CreatePracticeTemplateItemRequest) ProtoMessage() {}
 
 func (x *CreatePracticeTemplateItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[99]
+	mi := &file_practice_practice_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5845,7 +5921,7 @@ func (x *CreatePracticeTemplateItemRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreatePracticeTemplateItemRequest.ProtoReflect.Descriptor instead.
 func (*CreatePracticeTemplateItemRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{99}
+	return file_practice_practice_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *CreatePracticeTemplateItemRequest) GetTutorId() int64 {
@@ -5906,7 +5982,7 @@ type CreatePracticeTemplateItemResponse struct {
 
 func (x *CreatePracticeTemplateItemResponse) Reset() {
 	*x = CreatePracticeTemplateItemResponse{}
-	mi := &file_practice_practice_proto_msgTypes[100]
+	mi := &file_practice_practice_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5918,7 +5994,7 @@ func (x *CreatePracticeTemplateItemResponse) String() string {
 func (*CreatePracticeTemplateItemResponse) ProtoMessage() {}
 
 func (x *CreatePracticeTemplateItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[100]
+	mi := &file_practice_practice_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5931,7 +6007,7 @@ func (x *CreatePracticeTemplateItemResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CreatePracticeTemplateItemResponse.ProtoReflect.Descriptor instead.
 func (*CreatePracticeTemplateItemResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{100}
+	return file_practice_practice_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *CreatePracticeTemplateItemResponse) GetPracticeTemplateItem() *OnePracticeTemplateItem {
@@ -5957,7 +6033,7 @@ type UpdatePracticeTemplateItemRequest struct {
 
 func (x *UpdatePracticeTemplateItemRequest) Reset() {
 	*x = UpdatePracticeTemplateItemRequest{}
-	mi := &file_practice_practice_proto_msgTypes[101]
+	mi := &file_practice_practice_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5969,7 +6045,7 @@ func (x *UpdatePracticeTemplateItemRequest) String() string {
 func (*UpdatePracticeTemplateItemRequest) ProtoMessage() {}
 
 func (x *UpdatePracticeTemplateItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[101]
+	mi := &file_practice_practice_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5982,7 +6058,7 @@ func (x *UpdatePracticeTemplateItemRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdatePracticeTemplateItemRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeTemplateItemRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{101}
+	return file_practice_practice_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *UpdatePracticeTemplateItemRequest) GetTutorId() int64 {
@@ -6050,7 +6126,7 @@ type UpdatePracticeTemplateItemResponse struct {
 
 func (x *UpdatePracticeTemplateItemResponse) Reset() {
 	*x = UpdatePracticeTemplateItemResponse{}
-	mi := &file_practice_practice_proto_msgTypes[102]
+	mi := &file_practice_practice_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6062,7 +6138,7 @@ func (x *UpdatePracticeTemplateItemResponse) String() string {
 func (*UpdatePracticeTemplateItemResponse) ProtoMessage() {}
 
 func (x *UpdatePracticeTemplateItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[102]
+	mi := &file_practice_practice_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6075,7 +6151,7 @@ func (x *UpdatePracticeTemplateItemResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdatePracticeTemplateItemResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePracticeTemplateItemResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{102}
+	return file_practice_practice_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *UpdatePracticeTemplateItemResponse) GetPracticeTemplateItem() *OnePracticeTemplateItem {
@@ -6096,7 +6172,7 @@ type DeletePracticeTemplateItemRequest struct {
 
 func (x *DeletePracticeTemplateItemRequest) Reset() {
 	*x = DeletePracticeTemplateItemRequest{}
-	mi := &file_practice_practice_proto_msgTypes[103]
+	mi := &file_practice_practice_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6108,7 +6184,7 @@ func (x *DeletePracticeTemplateItemRequest) String() string {
 func (*DeletePracticeTemplateItemRequest) ProtoMessage() {}
 
 func (x *DeletePracticeTemplateItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[103]
+	mi := &file_practice_practice_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6121,7 +6197,7 @@ func (x *DeletePracticeTemplateItemRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DeletePracticeTemplateItemRequest.ProtoReflect.Descriptor instead.
 func (*DeletePracticeTemplateItemRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{103}
+	return file_practice_practice_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *DeletePracticeTemplateItemRequest) GetTutorId() int64 {
@@ -6153,7 +6229,7 @@ type DeletePracticeTemplateItemResponse struct {
 
 func (x *DeletePracticeTemplateItemResponse) Reset() {
 	*x = DeletePracticeTemplateItemResponse{}
-	mi := &file_practice_practice_proto_msgTypes[104]
+	mi := &file_practice_practice_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6165,7 +6241,7 @@ func (x *DeletePracticeTemplateItemResponse) String() string {
 func (*DeletePracticeTemplateItemResponse) ProtoMessage() {}
 
 func (x *DeletePracticeTemplateItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[104]
+	mi := &file_practice_practice_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6178,7 +6254,7 @@ func (x *DeletePracticeTemplateItemResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use DeletePracticeTemplateItemResponse.ProtoReflect.Descriptor instead.
 func (*DeletePracticeTemplateItemResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{104}
+	return file_practice_practice_proto_rawDescGZIP(), []int{105}
 }
 
 type ReorderPracticeTemplateItemsRequest struct {
@@ -6192,7 +6268,7 @@ type ReorderPracticeTemplateItemsRequest struct {
 
 func (x *ReorderPracticeTemplateItemsRequest) Reset() {
 	*x = ReorderPracticeTemplateItemsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[105]
+	mi := &file_practice_practice_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6204,7 +6280,7 @@ func (x *ReorderPracticeTemplateItemsRequest) String() string {
 func (*ReorderPracticeTemplateItemsRequest) ProtoMessage() {}
 
 func (x *ReorderPracticeTemplateItemsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[105]
+	mi := &file_practice_practice_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6217,7 +6293,7 @@ func (x *ReorderPracticeTemplateItemsRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ReorderPracticeTemplateItemsRequest.ProtoReflect.Descriptor instead.
 func (*ReorderPracticeTemplateItemsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{105}
+	return file_practice_practice_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *ReorderPracticeTemplateItemsRequest) GetTutorId() int64 {
@@ -6249,7 +6325,7 @@ type ReorderPracticeTemplateItemsResponse struct {
 
 func (x *ReorderPracticeTemplateItemsResponse) Reset() {
 	*x = ReorderPracticeTemplateItemsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[106]
+	mi := &file_practice_practice_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6261,7 +6337,7 @@ func (x *ReorderPracticeTemplateItemsResponse) String() string {
 func (*ReorderPracticeTemplateItemsResponse) ProtoMessage() {}
 
 func (x *ReorderPracticeTemplateItemsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[106]
+	mi := &file_practice_practice_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6274,7 +6350,7 @@ func (x *ReorderPracticeTemplateItemsResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ReorderPracticeTemplateItemsResponse.ProtoReflect.Descriptor instead.
 func (*ReorderPracticeTemplateItemsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{106}
+	return file_practice_practice_proto_rawDescGZIP(), []int{107}
 }
 
 type DuplicatePracticeTemplateItemRequest struct {
@@ -6288,7 +6364,7 @@ type DuplicatePracticeTemplateItemRequest struct {
 
 func (x *DuplicatePracticeTemplateItemRequest) Reset() {
 	*x = DuplicatePracticeTemplateItemRequest{}
-	mi := &file_practice_practice_proto_msgTypes[107]
+	mi := &file_practice_practice_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6300,7 +6376,7 @@ func (x *DuplicatePracticeTemplateItemRequest) String() string {
 func (*DuplicatePracticeTemplateItemRequest) ProtoMessage() {}
 
 func (x *DuplicatePracticeTemplateItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[107]
+	mi := &file_practice_practice_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6313,7 +6389,7 @@ func (x *DuplicatePracticeTemplateItemRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DuplicatePracticeTemplateItemRequest.ProtoReflect.Descriptor instead.
 func (*DuplicatePracticeTemplateItemRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{107}
+	return file_practice_practice_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *DuplicatePracticeTemplateItemRequest) GetTutorId() int64 {
@@ -6346,7 +6422,7 @@ type DuplicatePracticeTemplateItemResponse struct {
 
 func (x *DuplicatePracticeTemplateItemResponse) Reset() {
 	*x = DuplicatePracticeTemplateItemResponse{}
-	mi := &file_practice_practice_proto_msgTypes[108]
+	mi := &file_practice_practice_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6358,7 +6434,7 @@ func (x *DuplicatePracticeTemplateItemResponse) String() string {
 func (*DuplicatePracticeTemplateItemResponse) ProtoMessage() {}
 
 func (x *DuplicatePracticeTemplateItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[108]
+	mi := &file_practice_practice_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6371,7 +6447,7 @@ func (x *DuplicatePracticeTemplateItemResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DuplicatePracticeTemplateItemResponse.ProtoReflect.Descriptor instead.
 func (*DuplicatePracticeTemplateItemResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{108}
+	return file_practice_practice_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *DuplicatePracticeTemplateItemResponse) GetPracticeTemplateItem() *OnePracticeTemplateItem {
@@ -6389,7 +6465,7 @@ type GetPracticeStatisticsRequest struct {
 
 func (x *GetPracticeStatisticsRequest) Reset() {
 	*x = GetPracticeStatisticsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[109]
+	mi := &file_practice_practice_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6401,7 +6477,7 @@ func (x *GetPracticeStatisticsRequest) String() string {
 func (*GetPracticeStatisticsRequest) ProtoMessage() {}
 
 func (x *GetPracticeStatisticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[109]
+	mi := &file_practice_practice_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6414,7 +6490,7 @@ func (x *GetPracticeStatisticsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeStatisticsRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticeStatisticsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{109}
+	return file_practice_practice_proto_rawDescGZIP(), []int{110}
 }
 
 type GetPracticeStatisticsResponse struct {
@@ -6425,7 +6501,7 @@ type GetPracticeStatisticsResponse struct {
 
 func (x *GetPracticeStatisticsResponse) Reset() {
 	*x = GetPracticeStatisticsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[110]
+	mi := &file_practice_practice_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6437,7 +6513,7 @@ func (x *GetPracticeStatisticsResponse) String() string {
 func (*GetPracticeStatisticsResponse) ProtoMessage() {}
 
 func (x *GetPracticeStatisticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[110]
+	mi := &file_practice_practice_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6450,7 +6526,7 @@ func (x *GetPracticeStatisticsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeStatisticsResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticeStatisticsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{110}
+	return file_practice_practice_proto_rawDescGZIP(), []int{111}
 }
 
 type GetPracticeItemStatisticsRequest struct {
@@ -6461,7 +6537,7 @@ type GetPracticeItemStatisticsRequest struct {
 
 func (x *GetPracticeItemStatisticsRequest) Reset() {
 	*x = GetPracticeItemStatisticsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[111]
+	mi := &file_practice_practice_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6473,7 +6549,7 @@ func (x *GetPracticeItemStatisticsRequest) String() string {
 func (*GetPracticeItemStatisticsRequest) ProtoMessage() {}
 
 func (x *GetPracticeItemStatisticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[111]
+	mi := &file_practice_practice_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6486,7 +6562,7 @@ func (x *GetPracticeItemStatisticsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPracticeItemStatisticsRequest.ProtoReflect.Descriptor instead.
 func (*GetPracticeItemStatisticsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{111}
+	return file_practice_practice_proto_rawDescGZIP(), []int{112}
 }
 
 type GetPracticeItemStatisticsResponse struct {
@@ -6497,7 +6573,7 @@ type GetPracticeItemStatisticsResponse struct {
 
 func (x *GetPracticeItemStatisticsResponse) Reset() {
 	*x = GetPracticeItemStatisticsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[112]
+	mi := &file_practice_practice_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6509,7 +6585,7 @@ func (x *GetPracticeItemStatisticsResponse) String() string {
 func (*GetPracticeItemStatisticsResponse) ProtoMessage() {}
 
 func (x *GetPracticeItemStatisticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[112]
+	mi := &file_practice_practice_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6522,7 +6598,7 @@ func (x *GetPracticeItemStatisticsResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetPracticeItemStatisticsResponse.ProtoReflect.Descriptor instead.
 func (*GetPracticeItemStatisticsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{112}
+	return file_practice_practice_proto_rawDescGZIP(), []int{113}
 }
 
 type GetStudentPracticeStatisticsRequest struct {
@@ -6533,7 +6609,7 @@ type GetStudentPracticeStatisticsRequest struct {
 
 func (x *GetStudentPracticeStatisticsRequest) Reset() {
 	*x = GetStudentPracticeStatisticsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[113]
+	mi := &file_practice_practice_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6545,7 +6621,7 @@ func (x *GetStudentPracticeStatisticsRequest) String() string {
 func (*GetStudentPracticeStatisticsRequest) ProtoMessage() {}
 
 func (x *GetStudentPracticeStatisticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[113]
+	mi := &file_practice_practice_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6558,7 +6634,7 @@ func (x *GetStudentPracticeStatisticsRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetStudentPracticeStatisticsRequest.ProtoReflect.Descriptor instead.
 func (*GetStudentPracticeStatisticsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{113}
+	return file_practice_practice_proto_rawDescGZIP(), []int{114}
 }
 
 type GetStudentPracticeStatisticsResponse struct {
@@ -6569,7 +6645,7 @@ type GetStudentPracticeStatisticsResponse struct {
 
 func (x *GetStudentPracticeStatisticsResponse) Reset() {
 	*x = GetStudentPracticeStatisticsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[114]
+	mi := &file_practice_practice_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6581,7 +6657,7 @@ func (x *GetStudentPracticeStatisticsResponse) String() string {
 func (*GetStudentPracticeStatisticsResponse) ProtoMessage() {}
 
 func (x *GetStudentPracticeStatisticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[114]
+	mi := &file_practice_practice_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6594,7 +6670,7 @@ func (x *GetStudentPracticeStatisticsResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetStudentPracticeStatisticsResponse.ProtoReflect.Descriptor instead.
 func (*GetStudentPracticeStatisticsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{114}
+	return file_practice_practice_proto_rawDescGZIP(), []int{115}
 }
 
 type GetMyPracticeStatisticsRequest struct {
@@ -6605,7 +6681,7 @@ type GetMyPracticeStatisticsRequest struct {
 
 func (x *GetMyPracticeStatisticsRequest) Reset() {
 	*x = GetMyPracticeStatisticsRequest{}
-	mi := &file_practice_practice_proto_msgTypes[115]
+	mi := &file_practice_practice_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6617,7 +6693,7 @@ func (x *GetMyPracticeStatisticsRequest) String() string {
 func (*GetMyPracticeStatisticsRequest) ProtoMessage() {}
 
 func (x *GetMyPracticeStatisticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[115]
+	mi := &file_practice_practice_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6630,7 +6706,7 @@ func (x *GetMyPracticeStatisticsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyPracticeStatisticsRequest.ProtoReflect.Descriptor instead.
 func (*GetMyPracticeStatisticsRequest) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{115}
+	return file_practice_practice_proto_rawDescGZIP(), []int{116}
 }
 
 type GetMyPracticeStatisticsResponse struct {
@@ -6641,7 +6717,7 @@ type GetMyPracticeStatisticsResponse struct {
 
 func (x *GetMyPracticeStatisticsResponse) Reset() {
 	*x = GetMyPracticeStatisticsResponse{}
-	mi := &file_practice_practice_proto_msgTypes[116]
+	mi := &file_practice_practice_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6653,7 +6729,7 @@ func (x *GetMyPracticeStatisticsResponse) String() string {
 func (*GetMyPracticeStatisticsResponse) ProtoMessage() {}
 
 func (x *GetMyPracticeStatisticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_practice_practice_proto_msgTypes[116]
+	mi := &file_practice_practice_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6666,7 +6742,7 @@ func (x *GetMyPracticeStatisticsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyPracticeStatisticsResponse.ProtoReflect.Descriptor instead.
 func (*GetMyPracticeStatisticsResponse) Descriptor() ([]byte, []int) {
-	return file_practice_practice_proto_rawDescGZIP(), []int{116}
+	return file_practice_practice_proto_rawDescGZIP(), []int{117}
 }
 
 var File_practice_practice_proto protoreflect.FileDescriptor
@@ -6779,19 +6855,24 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x0ereview_comment\x18\x06 \x01(\tH\x01R\rreviewComment\x88\x01\x01\x12l\n" +
 	"\x1epractice_attempt_answer_medias\x18\a \x03(\v2'.practice.OnePracticeAttemptAnswerMediaR\x1bpracticeAttemptAnswerMediasB\b\n" +
 	"\x06_scoreB\x11\n" +
-	"\x0f_review_comment\"\x94\x01\n" +
+	"\x0f_review_comment\"\xcf\x01\n" +
 	"\x1dOnePracticeAttemptAnswerMedia\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12;\n" +
 	"\x1apractice_attempt_answer_id\x18\x02 \x01(\x03R\x17practiceAttemptAnswerId\x12&\n" +
-	"\x0fmedia_object_id\x18\x03 \x01(\tR\rmediaObjectId\"\x99\x01\n" +
+	"\x0fmedia_object_id\x18\x03 \x01(\tR\rmediaObjectId\x129\n" +
+	"\vannotations\x18\x04 \x01(\v2\x17.google.protobuf.StructR\vannotations\"\x99\x01\n" +
 	"\x12PracticeAnswerData\x12(\n" +
 	"\x10practice_item_id\x18\x01 \x01(\x03R\x0epracticeItemId\x12/\n" +
 	"\x06answer\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x06answer\x12(\n" +
-	"\x10media_object_ids\x18\x03 \x03(\tR\x0emediaObjectIds\"z\n" +
+	"\x10media_object_ids\x18\x03 \x03(\tR\x0emediaObjectIds\"\xbe\x01\n" +
 	"\x11OnePracticeReview\x12(\n" +
 	"\x10practice_item_id\x18\x01 \x01(\x03R\x0epracticeItemId\x12\x14\n" +
 	"\x05score\x18\x02 \x01(\x03R\x05score\x12%\n" +
-	"\x0ereview_comment\x18\x03 \x01(\tR\rreviewComment\"\x95\x02\n" +
+	"\x0ereview_comment\x18\x03 \x01(\tR\rreviewComment\x12B\n" +
+	"\rmedia_reviews\x18\x04 \x03(\v2\x1d.practice.PracticeMediaReviewR\fmediaReviews\"\x98\x01\n" +
+	"\x13PracticeMediaReview\x12F\n" +
+	" practice_attempt_answer_media_id\x18\x01 \x01(\x03R\x1cpracticeAttemptAnswerMediaId\x129\n" +
+	"\vannotations\x18\x02 \x01(\v2\x17.google.protobuf.StructR\vannotations\"\x95\x02\n" +
 	"\x16PendingPracticeAttempt\x12.\n" +
 	"\x13practice_attempt_id\x18\x01 \x01(\x03R\x11practiceAttemptId\x12\x1f\n" +
 	"\vpractice_id\x18\x02 \x01(\x03R\n" +
@@ -7051,12 +7132,15 @@ const file_practice_practice_proto_rawDesc = "" +
 	"practiceId\x12.\n" +
 	"\x13practice_attempt_id\x18\x03 \x01(\x03R\x11practiceAttemptId\x12B\n" +
 	"\x0eanswer_reviews\x18\x04 \x03(\v2\x1b.practice.OnePracticeReviewR\ranswerReviews\"\x1f\n" +
-	"\x1dReviewPracticeAnswersResponse\"\x8b\x01\n" +
+	"\x1dReviewPracticeAnswersResponse\"\xb6\x01\n" +
 	"\x1dCompletePracticeReviewRequest\x12\x19\n" +
 	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12\x1f\n" +
 	"\vpractice_id\x18\x02 \x01(\x03R\n" +
 	"practiceId\x12.\n" +
-	"\x13practice_attempt_id\x18\x03 \x01(\x03R\x11practiceAttemptId\" \n" +
+	"\x13practice_attempt_id\x18\x03 \x01(\x03R\x11practiceAttemptId\x12\x1d\n" +
+	"\acomment\x18\x04 \x01(\tH\x00R\acomment\x88\x01\x01B\n" +
+	"\n" +
+	"\b_comment\" \n" +
 	"\x1eCompletePracticeReviewResponse\"\xb5\x01\n" +
 	"\x1cReturnPracticeAttemptRequest\x12\x19\n" +
 	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12\x1f\n" +
@@ -7065,15 +7149,17 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x13practice_attempt_id\x18\x03 \x01(\x03R\x11practiceAttemptId\x12\x1d\n" +
 	"\acomment\x18\x04 \x01(\tH\x00R\acomment\x88\x01\x01B\n" +
 	"\n" +
-	"\b_comment\"W\n" +
-	"\x1dReturnPracticeAttemptResponse\x126\n" +
-	"\aattempt\x18\x01 \x01(\v2\x1c.practice.OnePracticeAttemptR\aattempt\"\xcd\x01\n" +
+	"\b_comment\"\x1f\n" +
+	"\x1dReturnPracticeAttemptResponse\"\xf8\x01\n" +
 	"\x1bUpdatePracticeReviewRequest\x12\x19\n" +
 	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12\x1f\n" +
 	"\vpractice_id\x18\x02 \x01(\x03R\n" +
 	"practiceId\x12.\n" +
 	"\x13practice_attempt_id\x18\x03 \x01(\x03R\x11practiceAttemptId\x12B\n" +
-	"\x0eanswer_reviews\x18\x04 \x03(\v2\x1b.practice.OnePracticeReviewR\ranswerReviews\"\x1e\n" +
+	"\x0eanswer_reviews\x18\x04 \x03(\v2\x1b.practice.OnePracticeReviewR\ranswerReviews\x12\x1d\n" +
+	"\acomment\x18\x05 \x01(\tH\x00R\acomment\x88\x01\x01B\n" +
+	"\n" +
+	"\b_comment\"\x1e\n" +
 	"\x1cUpdatePracticeReviewResponse\"\xce\x02\n" +
 	"\x19CreatePracticeItemRequest\x12\x19\n" +
 	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12\x1f\n" +
@@ -7267,7 +7353,7 @@ func file_practice_practice_proto_rawDescGZIP() []byte {
 }
 
 var file_practice_practice_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_practice_practice_proto_msgTypes = make([]protoimpl.MessageInfo, 117)
+var file_practice_practice_proto_msgTypes = make([]protoimpl.MessageInfo, 118)
 var file_practice_practice_proto_goTypes = []any{
 	(PracticeItemType)(0),                         // 0: practice.PracticeItemType
 	(PracticeAttemptStatus)(0),                    // 1: practice.PracticeAttemptStatus
@@ -7285,298 +7371,301 @@ var file_practice_practice_proto_goTypes = []any{
 	(*OnePracticeAttemptAnswerMedia)(nil),         // 13: practice.OnePracticeAttemptAnswerMedia
 	(*PracticeAnswerData)(nil),                    // 14: practice.PracticeAnswerData
 	(*OnePracticeReview)(nil),                     // 15: practice.OnePracticeReview
-	(*PendingPracticeAttempt)(nil),                // 16: practice.PendingPracticeAttempt
-	(*StudentPracticePreview)(nil),                // 17: practice.StudentPracticePreview
-	(*CreatePracticeRequest)(nil),                 // 18: practice.CreatePracticeRequest
-	(*CreatePracticeResponse)(nil),                // 19: practice.CreatePracticeResponse
-	(*GetPracticeByIdRequest)(nil),                // 20: practice.GetPracticeByIdRequest
-	(*GetPracticeByIdResponse)(nil),               // 21: practice.GetPracticeByIdResponse
-	(*GetPracticesByTutorIdRequest)(nil),          // 22: practice.GetPracticesByTutorIdRequest
-	(*GetPracticesByTutorIdResponse)(nil),         // 23: practice.GetPracticesByTutorIdResponse
-	(*GetPracticesByStudentIdRequest)(nil),        // 24: practice.GetPracticesByStudentIdRequest
-	(*GetPracticesByStudentIdResponse)(nil),       // 25: practice.GetPracticesByStudentIdResponse
-	(*UpdatePracticeRequest)(nil),                 // 26: practice.UpdatePracticeRequest
-	(*UpdatePracticeResponse)(nil),                // 27: practice.UpdatePracticeResponse
-	(*UpdatePracticeTimeRequest)(nil),             // 28: practice.UpdatePracticeTimeRequest
-	(*UpdatePracticeTimeResponse)(nil),            // 29: practice.UpdatePracticeTimeResponse
-	(*UpdatePracticeSettingsRequest)(nil),         // 30: practice.UpdatePracticeSettingsRequest
-	(*UpdatePracticeSettingsResponse)(nil),        // 31: practice.UpdatePracticeSettingsResponse
-	(*DeleteOnePracticeRequest)(nil),              // 32: practice.DeleteOnePracticeRequest
-	(*DeleteOnePracticeResponse)(nil),             // 33: practice.DeleteOnePracticeResponse
-	(*DeletePracticesRequest)(nil),                // 34: practice.DeletePracticesRequest
-	(*DeletePracticesResponse)(nil),               // 35: practice.DeletePracticesResponse
-	(*DuplicatePracticeRequest)(nil),              // 36: practice.DuplicatePracticeRequest
-	(*DuplicatePracticeResponse)(nil),             // 37: practice.DuplicatePracticeResponse
-	(*CreatePracticeTemplateRequest)(nil),         // 38: practice.CreatePracticeTemplateRequest
-	(*CreatePracticeTemplateResponse)(nil),        // 39: practice.CreatePracticeTemplateResponse
-	(*GetPracticeTemplateByIdRequest)(nil),        // 40: practice.GetPracticeTemplateByIdRequest
-	(*GetPracticeTemplateByIdResponse)(nil),       // 41: practice.GetPracticeTemplateByIdResponse
-	(*GetPracticeTemplatesRequest)(nil),           // 42: practice.GetPracticeTemplatesRequest
-	(*GetPracticeTemplatesResponse)(nil),          // 43: practice.GetPracticeTemplatesResponse
-	(*UpdatePracticeTemplateRequest)(nil),         // 44: practice.UpdatePracticeTemplateRequest
-	(*UpdatePracticeTemplateResponse)(nil),        // 45: practice.UpdatePracticeTemplateResponse
-	(*DeleteOnePracticeTemplateRequest)(nil),      // 46: practice.DeleteOnePracticeTemplateRequest
-	(*DeleteOnePracticeTemplateResponse)(nil),     // 47: practice.DeleteOnePracticeTemplateResponse
-	(*DeletePracticeTemplatesRequest)(nil),        // 48: practice.DeletePracticeTemplatesRequest
-	(*DeletePracticeTemplatesResponse)(nil),       // 49: practice.DeletePracticeTemplatesResponse
-	(*DuplicatePracticeTemplateRequest)(nil),      // 50: practice.DuplicatePracticeTemplateRequest
-	(*DuplicatePracticeTemplateResponse)(nil),     // 51: practice.DuplicatePracticeTemplateResponse
-	(*CreatePracticeFromTemplateRequest)(nil),     // 52: practice.CreatePracticeFromTemplateRequest
-	(*CreatePracticeFromTemplateResponse)(nil),    // 53: practice.CreatePracticeFromTemplateResponse
-	(*SavePracticeAsTemplateRequest)(nil),         // 54: practice.SavePracticeAsTemplateRequest
-	(*SavePracticeAsTemplateResponse)(nil),        // 55: practice.SavePracticeAsTemplateResponse
-	(*GrantPracticeAccessRequest)(nil),            // 56: practice.GrantPracticeAccessRequest
-	(*GrantPracticeAccessResponse)(nil),           // 57: practice.GrantPracticeAccessResponse
-	(*GetPracticeStudentsRequest)(nil),            // 58: practice.GetPracticeStudentsRequest
-	(*GetPracticeStudentsResponse)(nil),           // 59: practice.GetPracticeStudentsResponse
-	(*RevokePracticeAccessRequest)(nil),           // 60: practice.RevokePracticeAccessRequest
-	(*RevokePracticeAccessResponse)(nil),          // 61: practice.RevokePracticeAccessResponse
-	(*UpdatePracticeUserDeadlineRequest)(nil),     // 62: practice.UpdatePracticeUserDeadlineRequest
-	(*UpdatePracticeUserDeadlineResponse)(nil),    // 63: practice.UpdatePracticeUserDeadlineResponse
-	(*GrantAdditionalAttemptsRequest)(nil),        // 64: practice.GrantAdditionalAttemptsRequest
-	(*GrantAdditionalAttemptsResponse)(nil),       // 65: practice.GrantAdditionalAttemptsResponse
-	(*StartPracticeAttemptRequest)(nil),           // 66: practice.StartPracticeAttemptRequest
-	(*StartPracticeAttemptResponse)(nil),          // 67: practice.StartPracticeAttemptResponse
-	(*GetCurrentPracticeAttemptRequest)(nil),      // 68: practice.GetCurrentPracticeAttemptRequest
-	(*GetCurrentPracticeAttemptResponse)(nil),     // 69: practice.GetCurrentPracticeAttemptResponse
-	(*SavePracticeAnswersRequest)(nil),            // 70: practice.SavePracticeAnswersRequest
-	(*SavePracticeAnswersResponse)(nil),           // 71: practice.SavePracticeAnswersResponse
-	(*SubmitPracticeAttemptRequest)(nil),          // 72: practice.SubmitPracticeAttemptRequest
-	(*SubmitPracticeAttemptResponse)(nil),         // 73: practice.SubmitPracticeAttemptResponse
-	(*GetMyPracticeAttemptsRequest)(nil),          // 74: practice.GetMyPracticeAttemptsRequest
-	(*GetMyPracticeAttemptsResponse)(nil),         // 75: practice.GetMyPracticeAttemptsResponse
-	(*GetPracticeAttemptResultByIdRequest)(nil),   // 76: practice.GetPracticeAttemptResultByIdRequest
-	(*GetPracticeAttemptResultByIdResponse)(nil),  // 77: practice.GetPracticeAttemptResultByIdResponse
-	(*GetPendingPracticeAttemptsRequest)(nil),     // 78: practice.GetPendingPracticeAttemptsRequest
-	(*GetPendingPracticeAttemptsResponse)(nil),    // 79: practice.GetPendingPracticeAttemptsResponse
-	(*GetPracticeAttemptsRequest)(nil),            // 80: practice.GetPracticeAttemptsRequest
-	(*GetPracticeAttemptsResponse)(nil),           // 81: practice.GetPracticeAttemptsResponse
-	(*GetPracticeAttemptByIdRequest)(nil),         // 82: practice.GetPracticeAttemptByIdRequest
-	(*GetPracticeAttemptByIdResponse)(nil),        // 83: practice.GetPracticeAttemptByIdResponse
-	(*ReviewPracticeAnswersRequest)(nil),          // 84: practice.ReviewPracticeAnswersRequest
-	(*ReviewPracticeAnswersResponse)(nil),         // 85: practice.ReviewPracticeAnswersResponse
-	(*CompletePracticeReviewRequest)(nil),         // 86: practice.CompletePracticeReviewRequest
-	(*CompletePracticeReviewResponse)(nil),        // 87: practice.CompletePracticeReviewResponse
-	(*ReturnPracticeAttemptRequest)(nil),          // 88: practice.ReturnPracticeAttemptRequest
-	(*ReturnPracticeAttemptResponse)(nil),         // 89: practice.ReturnPracticeAttemptResponse
-	(*UpdatePracticeReviewRequest)(nil),           // 90: practice.UpdatePracticeReviewRequest
-	(*UpdatePracticeReviewResponse)(nil),          // 91: practice.UpdatePracticeReviewResponse
-	(*CreatePracticeItemRequest)(nil),             // 92: practice.CreatePracticeItemRequest
-	(*CreatePracticeItemResponse)(nil),            // 93: practice.CreatePracticeItemResponse
-	(*UpdatePracticeItemRequest)(nil),             // 94: practice.UpdatePracticeItemRequest
-	(*UpdatePracticeItemResponse)(nil),            // 95: practice.UpdatePracticeItemResponse
-	(*DeletePracticeItemRequest)(nil),             // 96: practice.DeletePracticeItemRequest
-	(*DeletePracticeItemResponse)(nil),            // 97: practice.DeletePracticeItemResponse
-	(*ReorderPracticeItemsRequest)(nil),           // 98: practice.ReorderPracticeItemsRequest
-	(*ReorderPracticeItemsResponse)(nil),          // 99: practice.ReorderPracticeItemsResponse
-	(*DuplicatePracticeItemRequest)(nil),          // 100: practice.DuplicatePracticeItemRequest
-	(*DuplicatePracticeItemResponse)(nil),         // 101: practice.DuplicatePracticeItemResponse
-	(*CreatePracticeTemplateItemRequest)(nil),     // 102: practice.CreatePracticeTemplateItemRequest
-	(*CreatePracticeTemplateItemResponse)(nil),    // 103: practice.CreatePracticeTemplateItemResponse
-	(*UpdatePracticeTemplateItemRequest)(nil),     // 104: practice.UpdatePracticeTemplateItemRequest
-	(*UpdatePracticeTemplateItemResponse)(nil),    // 105: practice.UpdatePracticeTemplateItemResponse
-	(*DeletePracticeTemplateItemRequest)(nil),     // 106: practice.DeletePracticeTemplateItemRequest
-	(*DeletePracticeTemplateItemResponse)(nil),    // 107: practice.DeletePracticeTemplateItemResponse
-	(*ReorderPracticeTemplateItemsRequest)(nil),   // 108: practice.ReorderPracticeTemplateItemsRequest
-	(*ReorderPracticeTemplateItemsResponse)(nil),  // 109: practice.ReorderPracticeTemplateItemsResponse
-	(*DuplicatePracticeTemplateItemRequest)(nil),  // 110: practice.DuplicatePracticeTemplateItemRequest
-	(*DuplicatePracticeTemplateItemResponse)(nil), // 111: practice.DuplicatePracticeTemplateItemResponse
-	(*GetPracticeStatisticsRequest)(nil),          // 112: practice.GetPracticeStatisticsRequest
-	(*GetPracticeStatisticsResponse)(nil),         // 113: practice.GetPracticeStatisticsResponse
-	(*GetPracticeItemStatisticsRequest)(nil),      // 114: practice.GetPracticeItemStatisticsRequest
-	(*GetPracticeItemStatisticsResponse)(nil),     // 115: practice.GetPracticeItemStatisticsResponse
-	(*GetStudentPracticeStatisticsRequest)(nil),   // 116: practice.GetStudentPracticeStatisticsRequest
-	(*GetStudentPracticeStatisticsResponse)(nil),  // 117: practice.GetStudentPracticeStatisticsResponse
-	(*GetMyPracticeStatisticsRequest)(nil),        // 118: practice.GetMyPracticeStatisticsRequest
-	(*GetMyPracticeStatisticsResponse)(nil),       // 119: practice.GetMyPracticeStatisticsResponse
-	(*timestamppb.Timestamp)(nil),                 // 120: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                       // 121: google.protobuf.Struct
+	(*PracticeMediaReview)(nil),                   // 16: practice.PracticeMediaReview
+	(*PendingPracticeAttempt)(nil),                // 17: practice.PendingPracticeAttempt
+	(*StudentPracticePreview)(nil),                // 18: practice.StudentPracticePreview
+	(*CreatePracticeRequest)(nil),                 // 19: practice.CreatePracticeRequest
+	(*CreatePracticeResponse)(nil),                // 20: practice.CreatePracticeResponse
+	(*GetPracticeByIdRequest)(nil),                // 21: practice.GetPracticeByIdRequest
+	(*GetPracticeByIdResponse)(nil),               // 22: practice.GetPracticeByIdResponse
+	(*GetPracticesByTutorIdRequest)(nil),          // 23: practice.GetPracticesByTutorIdRequest
+	(*GetPracticesByTutorIdResponse)(nil),         // 24: practice.GetPracticesByTutorIdResponse
+	(*GetPracticesByStudentIdRequest)(nil),        // 25: practice.GetPracticesByStudentIdRequest
+	(*GetPracticesByStudentIdResponse)(nil),       // 26: practice.GetPracticesByStudentIdResponse
+	(*UpdatePracticeRequest)(nil),                 // 27: practice.UpdatePracticeRequest
+	(*UpdatePracticeResponse)(nil),                // 28: practice.UpdatePracticeResponse
+	(*UpdatePracticeTimeRequest)(nil),             // 29: practice.UpdatePracticeTimeRequest
+	(*UpdatePracticeTimeResponse)(nil),            // 30: practice.UpdatePracticeTimeResponse
+	(*UpdatePracticeSettingsRequest)(nil),         // 31: practice.UpdatePracticeSettingsRequest
+	(*UpdatePracticeSettingsResponse)(nil),        // 32: practice.UpdatePracticeSettingsResponse
+	(*DeleteOnePracticeRequest)(nil),              // 33: practice.DeleteOnePracticeRequest
+	(*DeleteOnePracticeResponse)(nil),             // 34: practice.DeleteOnePracticeResponse
+	(*DeletePracticesRequest)(nil),                // 35: practice.DeletePracticesRequest
+	(*DeletePracticesResponse)(nil),               // 36: practice.DeletePracticesResponse
+	(*DuplicatePracticeRequest)(nil),              // 37: practice.DuplicatePracticeRequest
+	(*DuplicatePracticeResponse)(nil),             // 38: practice.DuplicatePracticeResponse
+	(*CreatePracticeTemplateRequest)(nil),         // 39: practice.CreatePracticeTemplateRequest
+	(*CreatePracticeTemplateResponse)(nil),        // 40: practice.CreatePracticeTemplateResponse
+	(*GetPracticeTemplateByIdRequest)(nil),        // 41: practice.GetPracticeTemplateByIdRequest
+	(*GetPracticeTemplateByIdResponse)(nil),       // 42: practice.GetPracticeTemplateByIdResponse
+	(*GetPracticeTemplatesRequest)(nil),           // 43: practice.GetPracticeTemplatesRequest
+	(*GetPracticeTemplatesResponse)(nil),          // 44: practice.GetPracticeTemplatesResponse
+	(*UpdatePracticeTemplateRequest)(nil),         // 45: practice.UpdatePracticeTemplateRequest
+	(*UpdatePracticeTemplateResponse)(nil),        // 46: practice.UpdatePracticeTemplateResponse
+	(*DeleteOnePracticeTemplateRequest)(nil),      // 47: practice.DeleteOnePracticeTemplateRequest
+	(*DeleteOnePracticeTemplateResponse)(nil),     // 48: practice.DeleteOnePracticeTemplateResponse
+	(*DeletePracticeTemplatesRequest)(nil),        // 49: practice.DeletePracticeTemplatesRequest
+	(*DeletePracticeTemplatesResponse)(nil),       // 50: practice.DeletePracticeTemplatesResponse
+	(*DuplicatePracticeTemplateRequest)(nil),      // 51: practice.DuplicatePracticeTemplateRequest
+	(*DuplicatePracticeTemplateResponse)(nil),     // 52: practice.DuplicatePracticeTemplateResponse
+	(*CreatePracticeFromTemplateRequest)(nil),     // 53: practice.CreatePracticeFromTemplateRequest
+	(*CreatePracticeFromTemplateResponse)(nil),    // 54: practice.CreatePracticeFromTemplateResponse
+	(*SavePracticeAsTemplateRequest)(nil),         // 55: practice.SavePracticeAsTemplateRequest
+	(*SavePracticeAsTemplateResponse)(nil),        // 56: practice.SavePracticeAsTemplateResponse
+	(*GrantPracticeAccessRequest)(nil),            // 57: practice.GrantPracticeAccessRequest
+	(*GrantPracticeAccessResponse)(nil),           // 58: practice.GrantPracticeAccessResponse
+	(*GetPracticeStudentsRequest)(nil),            // 59: practice.GetPracticeStudentsRequest
+	(*GetPracticeStudentsResponse)(nil),           // 60: practice.GetPracticeStudentsResponse
+	(*RevokePracticeAccessRequest)(nil),           // 61: practice.RevokePracticeAccessRequest
+	(*RevokePracticeAccessResponse)(nil),          // 62: practice.RevokePracticeAccessResponse
+	(*UpdatePracticeUserDeadlineRequest)(nil),     // 63: practice.UpdatePracticeUserDeadlineRequest
+	(*UpdatePracticeUserDeadlineResponse)(nil),    // 64: practice.UpdatePracticeUserDeadlineResponse
+	(*GrantAdditionalAttemptsRequest)(nil),        // 65: practice.GrantAdditionalAttemptsRequest
+	(*GrantAdditionalAttemptsResponse)(nil),       // 66: practice.GrantAdditionalAttemptsResponse
+	(*StartPracticeAttemptRequest)(nil),           // 67: practice.StartPracticeAttemptRequest
+	(*StartPracticeAttemptResponse)(nil),          // 68: practice.StartPracticeAttemptResponse
+	(*GetCurrentPracticeAttemptRequest)(nil),      // 69: practice.GetCurrentPracticeAttemptRequest
+	(*GetCurrentPracticeAttemptResponse)(nil),     // 70: practice.GetCurrentPracticeAttemptResponse
+	(*SavePracticeAnswersRequest)(nil),            // 71: practice.SavePracticeAnswersRequest
+	(*SavePracticeAnswersResponse)(nil),           // 72: practice.SavePracticeAnswersResponse
+	(*SubmitPracticeAttemptRequest)(nil),          // 73: practice.SubmitPracticeAttemptRequest
+	(*SubmitPracticeAttemptResponse)(nil),         // 74: practice.SubmitPracticeAttemptResponse
+	(*GetMyPracticeAttemptsRequest)(nil),          // 75: practice.GetMyPracticeAttemptsRequest
+	(*GetMyPracticeAttemptsResponse)(nil),         // 76: practice.GetMyPracticeAttemptsResponse
+	(*GetPracticeAttemptResultByIdRequest)(nil),   // 77: practice.GetPracticeAttemptResultByIdRequest
+	(*GetPracticeAttemptResultByIdResponse)(nil),  // 78: practice.GetPracticeAttemptResultByIdResponse
+	(*GetPendingPracticeAttemptsRequest)(nil),     // 79: practice.GetPendingPracticeAttemptsRequest
+	(*GetPendingPracticeAttemptsResponse)(nil),    // 80: practice.GetPendingPracticeAttemptsResponse
+	(*GetPracticeAttemptsRequest)(nil),            // 81: practice.GetPracticeAttemptsRequest
+	(*GetPracticeAttemptsResponse)(nil),           // 82: practice.GetPracticeAttemptsResponse
+	(*GetPracticeAttemptByIdRequest)(nil),         // 83: practice.GetPracticeAttemptByIdRequest
+	(*GetPracticeAttemptByIdResponse)(nil),        // 84: practice.GetPracticeAttemptByIdResponse
+	(*ReviewPracticeAnswersRequest)(nil),          // 85: practice.ReviewPracticeAnswersRequest
+	(*ReviewPracticeAnswersResponse)(nil),         // 86: practice.ReviewPracticeAnswersResponse
+	(*CompletePracticeReviewRequest)(nil),         // 87: practice.CompletePracticeReviewRequest
+	(*CompletePracticeReviewResponse)(nil),        // 88: practice.CompletePracticeReviewResponse
+	(*ReturnPracticeAttemptRequest)(nil),          // 89: practice.ReturnPracticeAttemptRequest
+	(*ReturnPracticeAttemptResponse)(nil),         // 90: practice.ReturnPracticeAttemptResponse
+	(*UpdatePracticeReviewRequest)(nil),           // 91: practice.UpdatePracticeReviewRequest
+	(*UpdatePracticeReviewResponse)(nil),          // 92: practice.UpdatePracticeReviewResponse
+	(*CreatePracticeItemRequest)(nil),             // 93: practice.CreatePracticeItemRequest
+	(*CreatePracticeItemResponse)(nil),            // 94: practice.CreatePracticeItemResponse
+	(*UpdatePracticeItemRequest)(nil),             // 95: practice.UpdatePracticeItemRequest
+	(*UpdatePracticeItemResponse)(nil),            // 96: practice.UpdatePracticeItemResponse
+	(*DeletePracticeItemRequest)(nil),             // 97: practice.DeletePracticeItemRequest
+	(*DeletePracticeItemResponse)(nil),            // 98: practice.DeletePracticeItemResponse
+	(*ReorderPracticeItemsRequest)(nil),           // 99: practice.ReorderPracticeItemsRequest
+	(*ReorderPracticeItemsResponse)(nil),          // 100: practice.ReorderPracticeItemsResponse
+	(*DuplicatePracticeItemRequest)(nil),          // 101: practice.DuplicatePracticeItemRequest
+	(*DuplicatePracticeItemResponse)(nil),         // 102: practice.DuplicatePracticeItemResponse
+	(*CreatePracticeTemplateItemRequest)(nil),     // 103: practice.CreatePracticeTemplateItemRequest
+	(*CreatePracticeTemplateItemResponse)(nil),    // 104: practice.CreatePracticeTemplateItemResponse
+	(*UpdatePracticeTemplateItemRequest)(nil),     // 105: practice.UpdatePracticeTemplateItemRequest
+	(*UpdatePracticeTemplateItemResponse)(nil),    // 106: practice.UpdatePracticeTemplateItemResponse
+	(*DeletePracticeTemplateItemRequest)(nil),     // 107: practice.DeletePracticeTemplateItemRequest
+	(*DeletePracticeTemplateItemResponse)(nil),    // 108: practice.DeletePracticeTemplateItemResponse
+	(*ReorderPracticeTemplateItemsRequest)(nil),   // 109: practice.ReorderPracticeTemplateItemsRequest
+	(*ReorderPracticeTemplateItemsResponse)(nil),  // 110: practice.ReorderPracticeTemplateItemsResponse
+	(*DuplicatePracticeTemplateItemRequest)(nil),  // 111: practice.DuplicatePracticeTemplateItemRequest
+	(*DuplicatePracticeTemplateItemResponse)(nil), // 112: practice.DuplicatePracticeTemplateItemResponse
+	(*GetPracticeStatisticsRequest)(nil),          // 113: practice.GetPracticeStatisticsRequest
+	(*GetPracticeStatisticsResponse)(nil),         // 114: practice.GetPracticeStatisticsResponse
+	(*GetPracticeItemStatisticsRequest)(nil),      // 115: practice.GetPracticeItemStatisticsRequest
+	(*GetPracticeItemStatisticsResponse)(nil),     // 116: practice.GetPracticeItemStatisticsResponse
+	(*GetStudentPracticeStatisticsRequest)(nil),   // 117: practice.GetStudentPracticeStatisticsRequest
+	(*GetStudentPracticeStatisticsResponse)(nil),  // 118: practice.GetStudentPracticeStatisticsResponse
+	(*GetMyPracticeStatisticsRequest)(nil),        // 119: practice.GetMyPracticeStatisticsRequest
+	(*GetMyPracticeStatisticsResponse)(nil),       // 120: practice.GetMyPracticeStatisticsResponse
+	(*timestamppb.Timestamp)(nil),                 // 121: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                       // 122: google.protobuf.Struct
 }
 var file_practice_practice_proto_depIdxs = []int32{
 	4,   // 0: practice.OnePractice.practice_settings:type_name -> practice.PracticeSettings
 	5,   // 1: practice.OnePractice.practice_items:type_name -> practice.OnePracticeItem
-	120, // 2: practice.OnePractice.start_time:type_name -> google.protobuf.Timestamp
-	120, // 3: practice.OnePractice.end_time:type_name -> google.protobuf.Timestamp
+	121, // 2: practice.OnePractice.start_time:type_name -> google.protobuf.Timestamp
+	121, // 3: practice.OnePractice.end_time:type_name -> google.protobuf.Timestamp
 	0,   // 4: practice.OnePracticeItem.type:type_name -> practice.PracticeItemType
 	2,   // 5: practice.OnePracticeItem.grading_type:type_name -> practice.GradingType
-	121, // 6: practice.OnePracticeItem.content:type_name -> google.protobuf.Struct
+	122, // 6: practice.OnePracticeItem.content:type_name -> google.protobuf.Struct
 	6,   // 7: practice.OnePracticeItem.practice_item_medias:type_name -> practice.OnePracticeItemMedia
 	8,   // 8: practice.OnePracticeTemplate.practice_template_items:type_name -> practice.OnePracticeTemplateItem
 	0,   // 9: practice.OnePracticeTemplateItem.type:type_name -> practice.PracticeItemType
 	2,   // 10: practice.OnePracticeTemplateItem.grading_type:type_name -> practice.GradingType
-	121, // 11: practice.OnePracticeTemplateItem.content:type_name -> google.protobuf.Struct
+	122, // 11: practice.OnePracticeTemplateItem.content:type_name -> google.protobuf.Struct
 	9,   // 12: practice.OnePracticeTemplateItem.practice_template_item_medias:type_name -> practice.OnePracticeTemplateItemMedia
-	120, // 13: practice.OnePracticeStudent.access_end_time:type_name -> google.protobuf.Timestamp
+	121, // 13: practice.OnePracticeStudent.access_end_time:type_name -> google.protobuf.Timestamp
 	1,   // 14: practice.OnePracticeAttempt.status:type_name -> practice.PracticeAttemptStatus
-	120, // 15: practice.OnePracticeAttempt.submitted_at:type_name -> google.protobuf.Timestamp
-	120, // 16: practice.OnePracticeAttempt.started_at:type_name -> google.protobuf.Timestamp
-	120, // 17: practice.OnePracticeAttempt.expires_at:type_name -> google.protobuf.Timestamp
-	120, // 18: practice.OnePracticeAttempt.checked_at:type_name -> google.protobuf.Timestamp
+	121, // 15: practice.OnePracticeAttempt.submitted_at:type_name -> google.protobuf.Timestamp
+	121, // 16: practice.OnePracticeAttempt.started_at:type_name -> google.protobuf.Timestamp
+	121, // 17: practice.OnePracticeAttempt.expires_at:type_name -> google.protobuf.Timestamp
+	121, // 18: practice.OnePracticeAttempt.checked_at:type_name -> google.protobuf.Timestamp
 	12,  // 19: practice.OnePracticeAttempt.answers:type_name -> practice.OnePracticeAnswer
-	121, // 20: practice.OnePracticeAnswer.answer:type_name -> google.protobuf.Struct
+	122, // 20: practice.OnePracticeAnswer.answer:type_name -> google.protobuf.Struct
 	13,  // 21: practice.OnePracticeAnswer.practice_attempt_answer_medias:type_name -> practice.OnePracticeAttemptAnswerMedia
-	121, // 22: practice.PracticeAnswerData.answer:type_name -> google.protobuf.Struct
-	120, // 23: practice.PendingPracticeAttempt.submitted_at:type_name -> google.protobuf.Timestamp
-	120, // 24: practice.StudentPracticePreview.start_time:type_name -> google.protobuf.Timestamp
-	120, // 25: practice.StudentPracticePreview.access_end_time:type_name -> google.protobuf.Timestamp
-	1,   // 26: practice.StudentPracticePreview.last_attempt_status:type_name -> practice.PracticeAttemptStatus
-	3,   // 27: practice.CreatePracticeResponse.practice:type_name -> practice.OnePractice
-	3,   // 28: practice.GetPracticeByIdResponse.practice:type_name -> practice.OnePractice
-	3,   // 29: practice.GetPracticesByTutorIdResponse.practices:type_name -> practice.OnePractice
-	17,  // 30: practice.GetPracticesByStudentIdResponse.practices:type_name -> practice.StudentPracticePreview
-	120, // 31: practice.UpdatePracticeTimeRequest.start_time:type_name -> google.protobuf.Timestamp
-	120, // 32: practice.UpdatePracticeTimeRequest.end_time:type_name -> google.protobuf.Timestamp
-	4,   // 33: practice.UpdatePracticeSettingsRequest.new_practice_settings:type_name -> practice.PracticeSettings
-	4,   // 34: practice.UpdatePracticeSettingsResponse.practice_settings:type_name -> practice.PracticeSettings
-	3,   // 35: practice.DuplicatePracticeResponse.practice:type_name -> practice.OnePractice
-	7,   // 36: practice.CreatePracticeTemplateResponse.practice_template:type_name -> practice.OnePracticeTemplate
-	7,   // 37: practice.GetPracticeTemplateByIdResponse.practice_template:type_name -> practice.OnePracticeTemplate
-	7,   // 38: practice.GetPracticeTemplatesResponse.practice_templates:type_name -> practice.OnePracticeTemplate
-	7,   // 39: practice.DuplicatePracticeTemplateResponse.practice_template:type_name -> practice.OnePracticeTemplate
-	3,   // 40: practice.CreatePracticeFromTemplateResponse.practice:type_name -> practice.OnePractice
-	7,   // 41: practice.SavePracticeAsTemplateResponse.practice_template:type_name -> practice.OnePracticeTemplate
-	10,  // 42: practice.GetPracticeStudentsResponse.students:type_name -> practice.OnePracticeStudent
-	120, // 43: practice.UpdatePracticeUserDeadlineRequest.new_access_end_time:type_name -> google.protobuf.Timestamp
-	3,   // 44: practice.StartPracticeAttemptResponse.practice:type_name -> practice.OnePractice
-	11,  // 45: practice.StartPracticeAttemptResponse.attempt:type_name -> practice.OnePracticeAttempt
-	3,   // 46: practice.GetCurrentPracticeAttemptResponse.practice:type_name -> practice.OnePractice
-	11,  // 47: practice.GetCurrentPracticeAttemptResponse.attempt:type_name -> practice.OnePracticeAttempt
-	14,  // 48: practice.SavePracticeAnswersRequest.answers:type_name -> practice.PracticeAnswerData
-	11,  // 49: practice.SubmitPracticeAttemptResponse.attempt:type_name -> practice.OnePracticeAttempt
-	11,  // 50: practice.GetMyPracticeAttemptsResponse.attempts:type_name -> practice.OnePracticeAttempt
-	3,   // 51: practice.GetPracticeAttemptResultByIdResponse.practice:type_name -> practice.OnePractice
-	11,  // 52: practice.GetPracticeAttemptResultByIdResponse.attempt:type_name -> practice.OnePracticeAttempt
-	16,  // 53: practice.GetPendingPracticeAttemptsResponse.attempts:type_name -> practice.PendingPracticeAttempt
-	11,  // 54: practice.GetPracticeAttemptsResponse.attempts:type_name -> practice.OnePracticeAttempt
-	11,  // 55: practice.GetPracticeAttemptByIdResponse.attempt:type_name -> practice.OnePracticeAttempt
-	15,  // 56: practice.ReviewPracticeAnswersRequest.answer_reviews:type_name -> practice.OnePracticeReview
-	11,  // 57: practice.ReturnPracticeAttemptResponse.attempt:type_name -> practice.OnePracticeAttempt
-	15,  // 58: practice.UpdatePracticeReviewRequest.answer_reviews:type_name -> practice.OnePracticeReview
-	0,   // 59: practice.CreatePracticeItemRequest.type:type_name -> practice.PracticeItemType
-	2,   // 60: practice.CreatePracticeItemRequest.grading_type:type_name -> practice.GradingType
-	121, // 61: practice.CreatePracticeItemRequest.content:type_name -> google.protobuf.Struct
-	5,   // 62: practice.CreatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
-	0,   // 63: practice.UpdatePracticeItemRequest.type:type_name -> practice.PracticeItemType
-	2,   // 64: practice.UpdatePracticeItemRequest.grading_type:type_name -> practice.GradingType
-	121, // 65: practice.UpdatePracticeItemRequest.content:type_name -> google.protobuf.Struct
-	5,   // 66: practice.UpdatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
-	5,   // 67: practice.DuplicatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
-	0,   // 68: practice.CreatePracticeTemplateItemRequest.type:type_name -> practice.PracticeItemType
-	2,   // 69: practice.CreatePracticeTemplateItemRequest.grading_type:type_name -> practice.GradingType
-	121, // 70: practice.CreatePracticeTemplateItemRequest.content:type_name -> google.protobuf.Struct
-	8,   // 71: practice.CreatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
-	0,   // 72: practice.UpdatePracticeTemplateItemRequest.type:type_name -> practice.PracticeItemType
-	2,   // 73: practice.UpdatePracticeTemplateItemRequest.grading_type:type_name -> practice.GradingType
-	121, // 74: practice.UpdatePracticeTemplateItemRequest.content:type_name -> google.protobuf.Struct
-	8,   // 75: practice.UpdatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
-	8,   // 76: practice.DuplicatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
-	18,  // 77: practice.Practice.CreatePractice:input_type -> practice.CreatePracticeRequest
-	20,  // 78: practice.Practice.GetPracticeById:input_type -> practice.GetPracticeByIdRequest
-	22,  // 79: practice.Practice.GetPracticesByTutorId:input_type -> practice.GetPracticesByTutorIdRequest
-	24,  // 80: practice.Practice.GetPracticesByStudentId:input_type -> practice.GetPracticesByStudentIdRequest
-	26,  // 81: practice.Practice.UpdatePractice:input_type -> practice.UpdatePracticeRequest
-	28,  // 82: practice.Practice.UpdatePracticeTime:input_type -> practice.UpdatePracticeTimeRequest
-	30,  // 83: practice.Practice.UpdatePracticeSettings:input_type -> practice.UpdatePracticeSettingsRequest
-	32,  // 84: practice.Practice.DeleteOnePractice:input_type -> practice.DeleteOnePracticeRequest
-	34,  // 85: practice.Practice.DeletePractices:input_type -> practice.DeletePracticesRequest
-	36,  // 86: practice.Practice.DuplicatePractice:input_type -> practice.DuplicatePracticeRequest
-	92,  // 87: practice.Practice.CreatePracticeItem:input_type -> practice.CreatePracticeItemRequest
-	94,  // 88: practice.Practice.UpdatePracticeItem:input_type -> practice.UpdatePracticeItemRequest
-	96,  // 89: practice.Practice.DeletePracticeItem:input_type -> practice.DeletePracticeItemRequest
-	98,  // 90: practice.Practice.ReorderPracticeItems:input_type -> practice.ReorderPracticeItemsRequest
-	100, // 91: practice.Practice.DuplicatePracticeItem:input_type -> practice.DuplicatePracticeItemRequest
-	38,  // 92: practice.Practice.CreatePracticeTemplate:input_type -> practice.CreatePracticeTemplateRequest
-	40,  // 93: practice.Practice.GetPracticeTemplateById:input_type -> practice.GetPracticeTemplateByIdRequest
-	42,  // 94: practice.Practice.GetPracticeTemplates:input_type -> practice.GetPracticeTemplatesRequest
-	44,  // 95: practice.Practice.UpdatePracticeTemplate:input_type -> practice.UpdatePracticeTemplateRequest
-	46,  // 96: practice.Practice.DeleteOnePracticeTemplate:input_type -> practice.DeleteOnePracticeTemplateRequest
-	48,  // 97: practice.Practice.DeletePracticeTemplates:input_type -> practice.DeletePracticeTemplatesRequest
-	50,  // 98: practice.Practice.DuplicatePracticeTemplate:input_type -> practice.DuplicatePracticeTemplateRequest
-	102, // 99: practice.Practice.CreatePracticeTemplateItem:input_type -> practice.CreatePracticeTemplateItemRequest
-	104, // 100: practice.Practice.UpdatePracticeTemplateItem:input_type -> practice.UpdatePracticeTemplateItemRequest
-	106, // 101: practice.Practice.DeletePracticeTemplateItem:input_type -> practice.DeletePracticeTemplateItemRequest
-	108, // 102: practice.Practice.ReorderPracticeTemplateItems:input_type -> practice.ReorderPracticeTemplateItemsRequest
-	110, // 103: practice.Practice.DuplicatePracticeTemplateItem:input_type -> practice.DuplicatePracticeTemplateItemRequest
-	52,  // 104: practice.Practice.CreatePracticeFromTemplate:input_type -> practice.CreatePracticeFromTemplateRequest
-	54,  // 105: practice.Practice.SavePracticeAsTemplate:input_type -> practice.SavePracticeAsTemplateRequest
-	56,  // 106: practice.Practice.GrantPracticeAccess:input_type -> practice.GrantPracticeAccessRequest
-	58,  // 107: practice.Practice.GetPracticeStudents:input_type -> practice.GetPracticeStudentsRequest
-	60,  // 108: practice.Practice.RevokePracticeAccess:input_type -> practice.RevokePracticeAccessRequest
-	62,  // 109: practice.Practice.UpdatePracticeUserDeadline:input_type -> practice.UpdatePracticeUserDeadlineRequest
-	64,  // 110: practice.Practice.GrantAdditionalAttempts:input_type -> practice.GrantAdditionalAttemptsRequest
-	66,  // 111: practice.Practice.StartPracticeAttempt:input_type -> practice.StartPracticeAttemptRequest
-	68,  // 112: practice.Practice.GetCurrentPracticeAttempt:input_type -> practice.GetCurrentPracticeAttemptRequest
-	70,  // 113: practice.Practice.SavePracticeAnswers:input_type -> practice.SavePracticeAnswersRequest
-	72,  // 114: practice.Practice.SubmitPracticeAttempt:input_type -> practice.SubmitPracticeAttemptRequest
-	74,  // 115: practice.Practice.GetMyPracticeAttempts:input_type -> practice.GetMyPracticeAttemptsRequest
-	76,  // 116: practice.Practice.GetPracticeAttemptResultById:input_type -> practice.GetPracticeAttemptResultByIdRequest
-	78,  // 117: practice.Practice.GetPendingPracticeAttempts:input_type -> practice.GetPendingPracticeAttemptsRequest
-	80,  // 118: practice.Practice.GetPracticeAttempts:input_type -> practice.GetPracticeAttemptsRequest
-	82,  // 119: practice.Practice.GetPracticeAttemptById:input_type -> practice.GetPracticeAttemptByIdRequest
-	84,  // 120: practice.Practice.ReviewPracticeAnswers:input_type -> practice.ReviewPracticeAnswersRequest
-	86,  // 121: practice.Practice.CompletePracticeReview:input_type -> practice.CompletePracticeReviewRequest
-	88,  // 122: practice.Practice.ReturnPracticeAttempt:input_type -> practice.ReturnPracticeAttemptRequest
-	90,  // 123: practice.Practice.UpdatePracticeReview:input_type -> practice.UpdatePracticeReviewRequest
-	112, // 124: practice.Practice.GetPracticeStatistics:input_type -> practice.GetPracticeStatisticsRequest
-	114, // 125: practice.Practice.GetPracticeItemStatistics:input_type -> practice.GetPracticeItemStatisticsRequest
-	116, // 126: practice.Practice.GetStudentPracticeStatistics:input_type -> practice.GetStudentPracticeStatisticsRequest
-	118, // 127: practice.Practice.GetMyPracticeStatistics:input_type -> practice.GetMyPracticeStatisticsRequest
-	19,  // 128: practice.Practice.CreatePractice:output_type -> practice.CreatePracticeResponse
-	21,  // 129: practice.Practice.GetPracticeById:output_type -> practice.GetPracticeByIdResponse
-	23,  // 130: practice.Practice.GetPracticesByTutorId:output_type -> practice.GetPracticesByTutorIdResponse
-	25,  // 131: practice.Practice.GetPracticesByStudentId:output_type -> practice.GetPracticesByStudentIdResponse
-	27,  // 132: practice.Practice.UpdatePractice:output_type -> practice.UpdatePracticeResponse
-	29,  // 133: practice.Practice.UpdatePracticeTime:output_type -> practice.UpdatePracticeTimeResponse
-	31,  // 134: practice.Practice.UpdatePracticeSettings:output_type -> practice.UpdatePracticeSettingsResponse
-	33,  // 135: practice.Practice.DeleteOnePractice:output_type -> practice.DeleteOnePracticeResponse
-	35,  // 136: practice.Practice.DeletePractices:output_type -> practice.DeletePracticesResponse
-	37,  // 137: practice.Practice.DuplicatePractice:output_type -> practice.DuplicatePracticeResponse
-	93,  // 138: practice.Practice.CreatePracticeItem:output_type -> practice.CreatePracticeItemResponse
-	95,  // 139: practice.Practice.UpdatePracticeItem:output_type -> practice.UpdatePracticeItemResponse
-	97,  // 140: practice.Practice.DeletePracticeItem:output_type -> practice.DeletePracticeItemResponse
-	99,  // 141: practice.Practice.ReorderPracticeItems:output_type -> practice.ReorderPracticeItemsResponse
-	101, // 142: practice.Practice.DuplicatePracticeItem:output_type -> practice.DuplicatePracticeItemResponse
-	39,  // 143: practice.Practice.CreatePracticeTemplate:output_type -> practice.CreatePracticeTemplateResponse
-	41,  // 144: practice.Practice.GetPracticeTemplateById:output_type -> practice.GetPracticeTemplateByIdResponse
-	43,  // 145: practice.Practice.GetPracticeTemplates:output_type -> practice.GetPracticeTemplatesResponse
-	45,  // 146: practice.Practice.UpdatePracticeTemplate:output_type -> practice.UpdatePracticeTemplateResponse
-	47,  // 147: practice.Practice.DeleteOnePracticeTemplate:output_type -> practice.DeleteOnePracticeTemplateResponse
-	49,  // 148: practice.Practice.DeletePracticeTemplates:output_type -> practice.DeletePracticeTemplatesResponse
-	51,  // 149: practice.Practice.DuplicatePracticeTemplate:output_type -> practice.DuplicatePracticeTemplateResponse
-	103, // 150: practice.Practice.CreatePracticeTemplateItem:output_type -> practice.CreatePracticeTemplateItemResponse
-	105, // 151: practice.Practice.UpdatePracticeTemplateItem:output_type -> practice.UpdatePracticeTemplateItemResponse
-	107, // 152: practice.Practice.DeletePracticeTemplateItem:output_type -> practice.DeletePracticeTemplateItemResponse
-	109, // 153: practice.Practice.ReorderPracticeTemplateItems:output_type -> practice.ReorderPracticeTemplateItemsResponse
-	111, // 154: practice.Practice.DuplicatePracticeTemplateItem:output_type -> practice.DuplicatePracticeTemplateItemResponse
-	53,  // 155: practice.Practice.CreatePracticeFromTemplate:output_type -> practice.CreatePracticeFromTemplateResponse
-	55,  // 156: practice.Practice.SavePracticeAsTemplate:output_type -> practice.SavePracticeAsTemplateResponse
-	57,  // 157: practice.Practice.GrantPracticeAccess:output_type -> practice.GrantPracticeAccessResponse
-	59,  // 158: practice.Practice.GetPracticeStudents:output_type -> practice.GetPracticeStudentsResponse
-	61,  // 159: practice.Practice.RevokePracticeAccess:output_type -> practice.RevokePracticeAccessResponse
-	63,  // 160: practice.Practice.UpdatePracticeUserDeadline:output_type -> practice.UpdatePracticeUserDeadlineResponse
-	65,  // 161: practice.Practice.GrantAdditionalAttempts:output_type -> practice.GrantAdditionalAttemptsResponse
-	67,  // 162: practice.Practice.StartPracticeAttempt:output_type -> practice.StartPracticeAttemptResponse
-	69,  // 163: practice.Practice.GetCurrentPracticeAttempt:output_type -> practice.GetCurrentPracticeAttemptResponse
-	71,  // 164: practice.Practice.SavePracticeAnswers:output_type -> practice.SavePracticeAnswersResponse
-	73,  // 165: practice.Practice.SubmitPracticeAttempt:output_type -> practice.SubmitPracticeAttemptResponse
-	75,  // 166: practice.Practice.GetMyPracticeAttempts:output_type -> practice.GetMyPracticeAttemptsResponse
-	77,  // 167: practice.Practice.GetPracticeAttemptResultById:output_type -> practice.GetPracticeAttemptResultByIdResponse
-	79,  // 168: practice.Practice.GetPendingPracticeAttempts:output_type -> practice.GetPendingPracticeAttemptsResponse
-	81,  // 169: practice.Practice.GetPracticeAttempts:output_type -> practice.GetPracticeAttemptsResponse
-	83,  // 170: practice.Practice.GetPracticeAttemptById:output_type -> practice.GetPracticeAttemptByIdResponse
-	85,  // 171: practice.Practice.ReviewPracticeAnswers:output_type -> practice.ReviewPracticeAnswersResponse
-	87,  // 172: practice.Practice.CompletePracticeReview:output_type -> practice.CompletePracticeReviewResponse
-	89,  // 173: practice.Practice.ReturnPracticeAttempt:output_type -> practice.ReturnPracticeAttemptResponse
-	91,  // 174: practice.Practice.UpdatePracticeReview:output_type -> practice.UpdatePracticeReviewResponse
-	113, // 175: practice.Practice.GetPracticeStatistics:output_type -> practice.GetPracticeStatisticsResponse
-	115, // 176: practice.Practice.GetPracticeItemStatistics:output_type -> practice.GetPracticeItemStatisticsResponse
-	117, // 177: practice.Practice.GetStudentPracticeStatistics:output_type -> practice.GetStudentPracticeStatisticsResponse
-	119, // 178: practice.Practice.GetMyPracticeStatistics:output_type -> practice.GetMyPracticeStatisticsResponse
-	128, // [128:179] is the sub-list for method output_type
-	77,  // [77:128] is the sub-list for method input_type
-	77,  // [77:77] is the sub-list for extension type_name
-	77,  // [77:77] is the sub-list for extension extendee
-	0,   // [0:77] is the sub-list for field type_name
+	122, // 22: practice.OnePracticeAttemptAnswerMedia.annotations:type_name -> google.protobuf.Struct
+	122, // 23: practice.PracticeAnswerData.answer:type_name -> google.protobuf.Struct
+	16,  // 24: practice.OnePracticeReview.media_reviews:type_name -> practice.PracticeMediaReview
+	122, // 25: practice.PracticeMediaReview.annotations:type_name -> google.protobuf.Struct
+	121, // 26: practice.PendingPracticeAttempt.submitted_at:type_name -> google.protobuf.Timestamp
+	121, // 27: practice.StudentPracticePreview.start_time:type_name -> google.protobuf.Timestamp
+	121, // 28: practice.StudentPracticePreview.access_end_time:type_name -> google.protobuf.Timestamp
+	1,   // 29: practice.StudentPracticePreview.last_attempt_status:type_name -> practice.PracticeAttemptStatus
+	3,   // 30: practice.CreatePracticeResponse.practice:type_name -> practice.OnePractice
+	3,   // 31: practice.GetPracticeByIdResponse.practice:type_name -> practice.OnePractice
+	3,   // 32: practice.GetPracticesByTutorIdResponse.practices:type_name -> practice.OnePractice
+	18,  // 33: practice.GetPracticesByStudentIdResponse.practices:type_name -> practice.StudentPracticePreview
+	121, // 34: practice.UpdatePracticeTimeRequest.start_time:type_name -> google.protobuf.Timestamp
+	121, // 35: practice.UpdatePracticeTimeRequest.end_time:type_name -> google.protobuf.Timestamp
+	4,   // 36: practice.UpdatePracticeSettingsRequest.new_practice_settings:type_name -> practice.PracticeSettings
+	4,   // 37: practice.UpdatePracticeSettingsResponse.practice_settings:type_name -> practice.PracticeSettings
+	3,   // 38: practice.DuplicatePracticeResponse.practice:type_name -> practice.OnePractice
+	7,   // 39: practice.CreatePracticeTemplateResponse.practice_template:type_name -> practice.OnePracticeTemplate
+	7,   // 40: practice.GetPracticeTemplateByIdResponse.practice_template:type_name -> practice.OnePracticeTemplate
+	7,   // 41: practice.GetPracticeTemplatesResponse.practice_templates:type_name -> practice.OnePracticeTemplate
+	7,   // 42: practice.DuplicatePracticeTemplateResponse.practice_template:type_name -> practice.OnePracticeTemplate
+	3,   // 43: practice.CreatePracticeFromTemplateResponse.practice:type_name -> practice.OnePractice
+	7,   // 44: practice.SavePracticeAsTemplateResponse.practice_template:type_name -> practice.OnePracticeTemplate
+	10,  // 45: practice.GetPracticeStudentsResponse.students:type_name -> practice.OnePracticeStudent
+	121, // 46: practice.UpdatePracticeUserDeadlineRequest.new_access_end_time:type_name -> google.protobuf.Timestamp
+	3,   // 47: practice.StartPracticeAttemptResponse.practice:type_name -> practice.OnePractice
+	11,  // 48: practice.StartPracticeAttemptResponse.attempt:type_name -> practice.OnePracticeAttempt
+	3,   // 49: practice.GetCurrentPracticeAttemptResponse.practice:type_name -> practice.OnePractice
+	11,  // 50: practice.GetCurrentPracticeAttemptResponse.attempt:type_name -> practice.OnePracticeAttempt
+	14,  // 51: practice.SavePracticeAnswersRequest.answers:type_name -> practice.PracticeAnswerData
+	11,  // 52: practice.SubmitPracticeAttemptResponse.attempt:type_name -> practice.OnePracticeAttempt
+	11,  // 53: practice.GetMyPracticeAttemptsResponse.attempts:type_name -> practice.OnePracticeAttempt
+	3,   // 54: practice.GetPracticeAttemptResultByIdResponse.practice:type_name -> practice.OnePractice
+	11,  // 55: practice.GetPracticeAttemptResultByIdResponse.attempt:type_name -> practice.OnePracticeAttempt
+	17,  // 56: practice.GetPendingPracticeAttemptsResponse.attempts:type_name -> practice.PendingPracticeAttempt
+	11,  // 57: practice.GetPracticeAttemptsResponse.attempts:type_name -> practice.OnePracticeAttempt
+	11,  // 58: practice.GetPracticeAttemptByIdResponse.attempt:type_name -> practice.OnePracticeAttempt
+	15,  // 59: practice.ReviewPracticeAnswersRequest.answer_reviews:type_name -> practice.OnePracticeReview
+	15,  // 60: practice.UpdatePracticeReviewRequest.answer_reviews:type_name -> practice.OnePracticeReview
+	0,   // 61: practice.CreatePracticeItemRequest.type:type_name -> practice.PracticeItemType
+	2,   // 62: practice.CreatePracticeItemRequest.grading_type:type_name -> practice.GradingType
+	122, // 63: practice.CreatePracticeItemRequest.content:type_name -> google.protobuf.Struct
+	5,   // 64: practice.CreatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
+	0,   // 65: practice.UpdatePracticeItemRequest.type:type_name -> practice.PracticeItemType
+	2,   // 66: practice.UpdatePracticeItemRequest.grading_type:type_name -> practice.GradingType
+	122, // 67: practice.UpdatePracticeItemRequest.content:type_name -> google.protobuf.Struct
+	5,   // 68: practice.UpdatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
+	5,   // 69: practice.DuplicatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
+	0,   // 70: practice.CreatePracticeTemplateItemRequest.type:type_name -> practice.PracticeItemType
+	2,   // 71: practice.CreatePracticeTemplateItemRequest.grading_type:type_name -> practice.GradingType
+	122, // 72: practice.CreatePracticeTemplateItemRequest.content:type_name -> google.protobuf.Struct
+	8,   // 73: practice.CreatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
+	0,   // 74: practice.UpdatePracticeTemplateItemRequest.type:type_name -> practice.PracticeItemType
+	2,   // 75: practice.UpdatePracticeTemplateItemRequest.grading_type:type_name -> practice.GradingType
+	122, // 76: practice.UpdatePracticeTemplateItemRequest.content:type_name -> google.protobuf.Struct
+	8,   // 77: practice.UpdatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
+	8,   // 78: practice.DuplicatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
+	19,  // 79: practice.Practice.CreatePractice:input_type -> practice.CreatePracticeRequest
+	21,  // 80: practice.Practice.GetPracticeById:input_type -> practice.GetPracticeByIdRequest
+	23,  // 81: practice.Practice.GetPracticesByTutorId:input_type -> practice.GetPracticesByTutorIdRequest
+	25,  // 82: practice.Practice.GetPracticesByStudentId:input_type -> practice.GetPracticesByStudentIdRequest
+	27,  // 83: practice.Practice.UpdatePractice:input_type -> practice.UpdatePracticeRequest
+	29,  // 84: practice.Practice.UpdatePracticeTime:input_type -> practice.UpdatePracticeTimeRequest
+	31,  // 85: practice.Practice.UpdatePracticeSettings:input_type -> practice.UpdatePracticeSettingsRequest
+	33,  // 86: practice.Practice.DeleteOnePractice:input_type -> practice.DeleteOnePracticeRequest
+	35,  // 87: practice.Practice.DeletePractices:input_type -> practice.DeletePracticesRequest
+	37,  // 88: practice.Practice.DuplicatePractice:input_type -> practice.DuplicatePracticeRequest
+	93,  // 89: practice.Practice.CreatePracticeItem:input_type -> practice.CreatePracticeItemRequest
+	95,  // 90: practice.Practice.UpdatePracticeItem:input_type -> practice.UpdatePracticeItemRequest
+	97,  // 91: practice.Practice.DeletePracticeItem:input_type -> practice.DeletePracticeItemRequest
+	99,  // 92: practice.Practice.ReorderPracticeItems:input_type -> practice.ReorderPracticeItemsRequest
+	101, // 93: practice.Practice.DuplicatePracticeItem:input_type -> practice.DuplicatePracticeItemRequest
+	39,  // 94: practice.Practice.CreatePracticeTemplate:input_type -> practice.CreatePracticeTemplateRequest
+	41,  // 95: practice.Practice.GetPracticeTemplateById:input_type -> practice.GetPracticeTemplateByIdRequest
+	43,  // 96: practice.Practice.GetPracticeTemplates:input_type -> practice.GetPracticeTemplatesRequest
+	45,  // 97: practice.Practice.UpdatePracticeTemplate:input_type -> practice.UpdatePracticeTemplateRequest
+	47,  // 98: practice.Practice.DeleteOnePracticeTemplate:input_type -> practice.DeleteOnePracticeTemplateRequest
+	49,  // 99: practice.Practice.DeletePracticeTemplates:input_type -> practice.DeletePracticeTemplatesRequest
+	51,  // 100: practice.Practice.DuplicatePracticeTemplate:input_type -> practice.DuplicatePracticeTemplateRequest
+	103, // 101: practice.Practice.CreatePracticeTemplateItem:input_type -> practice.CreatePracticeTemplateItemRequest
+	105, // 102: practice.Practice.UpdatePracticeTemplateItem:input_type -> practice.UpdatePracticeTemplateItemRequest
+	107, // 103: practice.Practice.DeletePracticeTemplateItem:input_type -> practice.DeletePracticeTemplateItemRequest
+	109, // 104: practice.Practice.ReorderPracticeTemplateItems:input_type -> practice.ReorderPracticeTemplateItemsRequest
+	111, // 105: practice.Practice.DuplicatePracticeTemplateItem:input_type -> practice.DuplicatePracticeTemplateItemRequest
+	53,  // 106: practice.Practice.CreatePracticeFromTemplate:input_type -> practice.CreatePracticeFromTemplateRequest
+	55,  // 107: practice.Practice.SavePracticeAsTemplate:input_type -> practice.SavePracticeAsTemplateRequest
+	57,  // 108: practice.Practice.GrantPracticeAccess:input_type -> practice.GrantPracticeAccessRequest
+	59,  // 109: practice.Practice.GetPracticeStudents:input_type -> practice.GetPracticeStudentsRequest
+	61,  // 110: practice.Practice.RevokePracticeAccess:input_type -> practice.RevokePracticeAccessRequest
+	63,  // 111: practice.Practice.UpdatePracticeUserDeadline:input_type -> practice.UpdatePracticeUserDeadlineRequest
+	65,  // 112: practice.Practice.GrantAdditionalAttempts:input_type -> practice.GrantAdditionalAttemptsRequest
+	67,  // 113: practice.Practice.StartPracticeAttempt:input_type -> practice.StartPracticeAttemptRequest
+	69,  // 114: practice.Practice.GetCurrentPracticeAttempt:input_type -> practice.GetCurrentPracticeAttemptRequest
+	71,  // 115: practice.Practice.SavePracticeAnswers:input_type -> practice.SavePracticeAnswersRequest
+	73,  // 116: practice.Practice.SubmitPracticeAttempt:input_type -> practice.SubmitPracticeAttemptRequest
+	75,  // 117: practice.Practice.GetMyPracticeAttempts:input_type -> practice.GetMyPracticeAttemptsRequest
+	77,  // 118: practice.Practice.GetPracticeAttemptResultById:input_type -> practice.GetPracticeAttemptResultByIdRequest
+	79,  // 119: practice.Practice.GetPendingPracticeAttempts:input_type -> practice.GetPendingPracticeAttemptsRequest
+	81,  // 120: practice.Practice.GetPracticeAttempts:input_type -> practice.GetPracticeAttemptsRequest
+	83,  // 121: practice.Practice.GetPracticeAttemptById:input_type -> practice.GetPracticeAttemptByIdRequest
+	85,  // 122: practice.Practice.ReviewPracticeAnswers:input_type -> practice.ReviewPracticeAnswersRequest
+	87,  // 123: practice.Practice.CompletePracticeReview:input_type -> practice.CompletePracticeReviewRequest
+	89,  // 124: practice.Practice.ReturnPracticeAttempt:input_type -> practice.ReturnPracticeAttemptRequest
+	91,  // 125: practice.Practice.UpdatePracticeReview:input_type -> practice.UpdatePracticeReviewRequest
+	113, // 126: practice.Practice.GetPracticeStatistics:input_type -> practice.GetPracticeStatisticsRequest
+	115, // 127: practice.Practice.GetPracticeItemStatistics:input_type -> practice.GetPracticeItemStatisticsRequest
+	117, // 128: practice.Practice.GetStudentPracticeStatistics:input_type -> practice.GetStudentPracticeStatisticsRequest
+	119, // 129: practice.Practice.GetMyPracticeStatistics:input_type -> practice.GetMyPracticeStatisticsRequest
+	20,  // 130: practice.Practice.CreatePractice:output_type -> practice.CreatePracticeResponse
+	22,  // 131: practice.Practice.GetPracticeById:output_type -> practice.GetPracticeByIdResponse
+	24,  // 132: practice.Practice.GetPracticesByTutorId:output_type -> practice.GetPracticesByTutorIdResponse
+	26,  // 133: practice.Practice.GetPracticesByStudentId:output_type -> practice.GetPracticesByStudentIdResponse
+	28,  // 134: practice.Practice.UpdatePractice:output_type -> practice.UpdatePracticeResponse
+	30,  // 135: practice.Practice.UpdatePracticeTime:output_type -> practice.UpdatePracticeTimeResponse
+	32,  // 136: practice.Practice.UpdatePracticeSettings:output_type -> practice.UpdatePracticeSettingsResponse
+	34,  // 137: practice.Practice.DeleteOnePractice:output_type -> practice.DeleteOnePracticeResponse
+	36,  // 138: practice.Practice.DeletePractices:output_type -> practice.DeletePracticesResponse
+	38,  // 139: practice.Practice.DuplicatePractice:output_type -> practice.DuplicatePracticeResponse
+	94,  // 140: practice.Practice.CreatePracticeItem:output_type -> practice.CreatePracticeItemResponse
+	96,  // 141: practice.Practice.UpdatePracticeItem:output_type -> practice.UpdatePracticeItemResponse
+	98,  // 142: practice.Practice.DeletePracticeItem:output_type -> practice.DeletePracticeItemResponse
+	100, // 143: practice.Practice.ReorderPracticeItems:output_type -> practice.ReorderPracticeItemsResponse
+	102, // 144: practice.Practice.DuplicatePracticeItem:output_type -> practice.DuplicatePracticeItemResponse
+	40,  // 145: practice.Practice.CreatePracticeTemplate:output_type -> practice.CreatePracticeTemplateResponse
+	42,  // 146: practice.Practice.GetPracticeTemplateById:output_type -> practice.GetPracticeTemplateByIdResponse
+	44,  // 147: practice.Practice.GetPracticeTemplates:output_type -> practice.GetPracticeTemplatesResponse
+	46,  // 148: practice.Practice.UpdatePracticeTemplate:output_type -> practice.UpdatePracticeTemplateResponse
+	48,  // 149: practice.Practice.DeleteOnePracticeTemplate:output_type -> practice.DeleteOnePracticeTemplateResponse
+	50,  // 150: practice.Practice.DeletePracticeTemplates:output_type -> practice.DeletePracticeTemplatesResponse
+	52,  // 151: practice.Practice.DuplicatePracticeTemplate:output_type -> practice.DuplicatePracticeTemplateResponse
+	104, // 152: practice.Practice.CreatePracticeTemplateItem:output_type -> practice.CreatePracticeTemplateItemResponse
+	106, // 153: practice.Practice.UpdatePracticeTemplateItem:output_type -> practice.UpdatePracticeTemplateItemResponse
+	108, // 154: practice.Practice.DeletePracticeTemplateItem:output_type -> practice.DeletePracticeTemplateItemResponse
+	110, // 155: practice.Practice.ReorderPracticeTemplateItems:output_type -> practice.ReorderPracticeTemplateItemsResponse
+	112, // 156: practice.Practice.DuplicatePracticeTemplateItem:output_type -> practice.DuplicatePracticeTemplateItemResponse
+	54,  // 157: practice.Practice.CreatePracticeFromTemplate:output_type -> practice.CreatePracticeFromTemplateResponse
+	56,  // 158: practice.Practice.SavePracticeAsTemplate:output_type -> practice.SavePracticeAsTemplateResponse
+	58,  // 159: practice.Practice.GrantPracticeAccess:output_type -> practice.GrantPracticeAccessResponse
+	60,  // 160: practice.Practice.GetPracticeStudents:output_type -> practice.GetPracticeStudentsResponse
+	62,  // 161: practice.Practice.RevokePracticeAccess:output_type -> practice.RevokePracticeAccessResponse
+	64,  // 162: practice.Practice.UpdatePracticeUserDeadline:output_type -> practice.UpdatePracticeUserDeadlineResponse
+	66,  // 163: practice.Practice.GrantAdditionalAttempts:output_type -> practice.GrantAdditionalAttemptsResponse
+	68,  // 164: practice.Practice.StartPracticeAttempt:output_type -> practice.StartPracticeAttemptResponse
+	70,  // 165: practice.Practice.GetCurrentPracticeAttempt:output_type -> practice.GetCurrentPracticeAttemptResponse
+	72,  // 166: practice.Practice.SavePracticeAnswers:output_type -> practice.SavePracticeAnswersResponse
+	74,  // 167: practice.Practice.SubmitPracticeAttempt:output_type -> practice.SubmitPracticeAttemptResponse
+	76,  // 168: practice.Practice.GetMyPracticeAttempts:output_type -> practice.GetMyPracticeAttemptsResponse
+	78,  // 169: practice.Practice.GetPracticeAttemptResultById:output_type -> practice.GetPracticeAttemptResultByIdResponse
+	80,  // 170: practice.Practice.GetPendingPracticeAttempts:output_type -> practice.GetPendingPracticeAttemptsResponse
+	82,  // 171: practice.Practice.GetPracticeAttempts:output_type -> practice.GetPracticeAttemptsResponse
+	84,  // 172: practice.Practice.GetPracticeAttemptById:output_type -> practice.GetPracticeAttemptByIdResponse
+	86,  // 173: practice.Practice.ReviewPracticeAnswers:output_type -> practice.ReviewPracticeAnswersResponse
+	88,  // 174: practice.Practice.CompletePracticeReview:output_type -> practice.CompletePracticeReviewResponse
+	90,  // 175: practice.Practice.ReturnPracticeAttempt:output_type -> practice.ReturnPracticeAttemptResponse
+	92,  // 176: practice.Practice.UpdatePracticeReview:output_type -> practice.UpdatePracticeReviewResponse
+	114, // 177: practice.Practice.GetPracticeStatistics:output_type -> practice.GetPracticeStatisticsResponse
+	116, // 178: practice.Practice.GetPracticeItemStatistics:output_type -> practice.GetPracticeItemStatisticsResponse
+	118, // 179: practice.Practice.GetStudentPracticeStatistics:output_type -> practice.GetStudentPracticeStatisticsResponse
+	120, // 180: practice.Practice.GetMyPracticeStatistics:output_type -> practice.GetMyPracticeStatisticsResponse
+	130, // [130:181] is the sub-list for method output_type
+	79,  // [79:130] is the sub-list for method input_type
+	79,  // [79:79] is the sub-list for extension type_name
+	79,  // [79:79] is the sub-list for extension extendee
+	0,   // [0:79] is the sub-list for field type_name
 }
 
 func init() { file_practice_practice_proto_init() }
@@ -7591,23 +7680,25 @@ func file_practice_practice_proto_init() {
 	file_practice_practice_proto_msgTypes[5].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[8].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[9].OneofWrappers = []any{}
-	file_practice_practice_proto_msgTypes[14].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[15].OneofWrappers = []any{}
-	file_practice_practice_proto_msgTypes[23].OneofWrappers = []any{}
-	file_practice_practice_proto_msgTypes[35].OneofWrappers = []any{}
-	file_practice_practice_proto_msgTypes[41].OneofWrappers = []any{}
-	file_practice_practice_proto_msgTypes[85].OneofWrappers = []any{}
-	file_practice_practice_proto_msgTypes[89].OneofWrappers = []any{}
-	file_practice_practice_proto_msgTypes[91].OneofWrappers = []any{}
-	file_practice_practice_proto_msgTypes[99].OneofWrappers = []any{}
-	file_practice_practice_proto_msgTypes[101].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[16].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[24].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[36].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[42].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[84].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[86].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[88].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[90].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[92].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[100].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[102].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_practice_practice_proto_rawDesc), len(file_practice_practice_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   117,
+			NumMessages:   118,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
