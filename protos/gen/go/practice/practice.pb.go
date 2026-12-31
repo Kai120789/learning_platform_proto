@@ -220,6 +220,8 @@ type OnePractice struct {
 	PracticeItems      []*OnePracticeItem     `protobuf:"bytes,7,rep,name=practice_items,json=practiceItems,proto3" json:"practice_items,omitempty"`
 	StartTime          *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
 	EndTime            *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
+	SubjectId          *int64                 `protobuf:"varint,10,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
+	HasAttempts        bool                   `protobuf:"varint,11,opt,name=has_attempts,json=hasAttempts,proto3" json:"has_attempts,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -315,6 +317,20 @@ func (x *OnePractice) GetEndTime() *timestamppb.Timestamp {
 		return x.EndTime
 	}
 	return nil
+}
+
+func (x *OnePractice) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
+}
+
+func (x *OnePractice) GetHasAttempts() bool {
+	if x != nil {
+		return x.HasAttempts
+	}
+	return false
 }
 
 type PracticeSettings struct {
@@ -568,6 +584,7 @@ type OnePracticeTemplate struct {
 	Description           *string                    `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	TutorId               int64                      `protobuf:"varint,4,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
 	PracticeTemplateItems []*OnePracticeTemplateItem `protobuf:"bytes,5,rep,name=practice_template_items,json=practiceTemplateItems,proto3" json:"practice_template_items,omitempty"`
+	SubjectId             *int64                     `protobuf:"varint,6,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -635,6 +652,13 @@ func (x *OnePracticeTemplate) GetPracticeTemplateItems() []*OnePracticeTemplateI
 		return x.PracticeTemplateItems
 	}
 	return nil
+}
+
+func (x *OnePracticeTemplate) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
 }
 
 type OnePracticeTemplateItem struct {
@@ -1377,6 +1401,7 @@ type PendingPracticeAttempt struct {
 	StudentId         int64                  `protobuf:"varint,4,opt,name=student_id,json=studentId,proto3" json:"student_id,omitempty"`
 	AttemptNumber     int64                  `protobuf:"varint,5,opt,name=attempt_number,json=attemptNumber,proto3" json:"attempt_number,omitempty"`
 	SubmittedAt       *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
+	SubjectId         *int64                 `protobuf:"varint,7,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -1453,6 +1478,13 @@ func (x *PendingPracticeAttempt) GetSubmittedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *PendingPracticeAttempt) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
+}
+
 type StudentPracticePreview struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	PracticeId         int64                  `protobuf:"varint,1,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
@@ -1469,6 +1501,7 @@ type StudentPracticePreview struct {
 	Score              *int64                 `protobuf:"varint,12,opt,name=score,proto3,oneof" json:"score,omitempty"`
 	AttemptDurationMin *int64                 `protobuf:"varint,13,opt,name=attempt_duration_min,json=attemptDurationMin,proto3,oneof" json:"attempt_duration_min,omitempty"`
 	ItemsCount         int64                  `protobuf:"varint,14,opt,name=items_count,json=itemsCount,proto3" json:"items_count,omitempty"`
+	SubjectId          *int64                 `protobuf:"varint,15,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -1601,6 +1634,13 @@ func (x *StudentPracticePreview) GetItemsCount() int64 {
 	return 0
 }
 
+func (x *StudentPracticePreview) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
+}
+
 type CreatePracticeRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Title              string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
@@ -1611,6 +1651,7 @@ type CreatePracticeRequest struct {
 	ShuffleQuestions   bool                   `protobuf:"varint,6,opt,name=shuffle_questions,json=shuffleQuestions,proto3" json:"shuffle_questions,omitempty"`
 	ShowResult         bool                   `protobuf:"varint,7,opt,name=show_result,json=showResult,proto3" json:"show_result,omitempty"`
 	ShowAnswers        bool                   `protobuf:"varint,8,opt,name=show_answers,json=showAnswers,proto3" json:"show_answers,omitempty"`
+	SubjectId          *int64                 `protobuf:"varint,9,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -1699,6 +1740,13 @@ func (x *CreatePracticeRequest) GetShowAnswers() bool {
 		return x.ShowAnswers
 	}
 	return false
+}
+
+func (x *CreatePracticeRequest) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
 }
 
 type CreatePracticeResponse struct {
@@ -1844,6 +1892,10 @@ func (x *GetPracticeByIdResponse) GetPractice() *OnePractice {
 type GetPracticesByTutorIdRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TutorId       int64                  `protobuf:"varint,1,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
+	Search        string                 `protobuf:"bytes,2,opt,name=search,proto3" json:"search,omitempty"`
+	Page          int64                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	Limit         int64                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	SubjectId     *int64                 `protobuf:"varint,5,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1885,9 +1937,38 @@ func (x *GetPracticesByTutorIdRequest) GetTutorId() int64 {
 	return 0
 }
 
+func (x *GetPracticesByTutorIdRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
+func (x *GetPracticesByTutorIdRequest) GetPage() int64 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *GetPracticesByTutorIdRequest) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetPracticesByTutorIdRequest) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
+}
+
 type GetPracticesByTutorIdResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Practices     []*OnePractice         `protobuf:"bytes,1,rep,name=practices,proto3" json:"practices,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1929,9 +2010,21 @@ func (x *GetPracticesByTutorIdResponse) GetPractices() []*OnePractice {
 	return nil
 }
 
+func (x *GetPracticesByTutorIdResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
 type GetPracticesByStudentIdRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	StudentId     int64                  `protobuf:"varint,1,opt,name=student_id,json=studentId,proto3" json:"student_id,omitempty"`
+	Search        string                 `protobuf:"bytes,2,opt,name=search,proto3" json:"search,omitempty"`
+	Page          int64                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	Limit         int64                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	SubjectId     *int64                 `protobuf:"varint,5,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
+	Status        string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"` // all, todo, sent
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1973,9 +2066,45 @@ func (x *GetPracticesByStudentIdRequest) GetStudentId() int64 {
 	return 0
 }
 
+func (x *GetPracticesByStudentIdRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
+func (x *GetPracticesByStudentIdRequest) GetPage() int64 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *GetPracticesByStudentIdRequest) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetPracticesByStudentIdRequest) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
+}
+
+func (x *GetPracticesByStudentIdRequest) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
 type GetPracticesByStudentIdResponse struct {
 	state         protoimpl.MessageState    `protogen:"open.v1"`
 	Practices     []*StudentPracticePreview `protobuf:"bytes,1,rep,name=practices,proto3" json:"practices,omitempty"`
+	Count         int64                     `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2017,14 +2146,24 @@ func (x *GetPracticesByStudentIdResponse) GetPractices() []*StudentPracticePrevi
 	return nil
 }
 
+func (x *GetPracticesByStudentIdResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
 type UpdatePracticeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PracticeId    int64                  `protobuf:"varint,1,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
-	TutorId       int64                  `protobuf:"varint,2,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
-	Title         *string                `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Description   *string                `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	PracticeId       int64                  `protobuf:"varint,1,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
+	TutorId          int64                  `protobuf:"varint,2,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
+	Title            *string                `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	Description      *string                `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	SubjectId        *int64                 `protobuf:"varint,5,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
+	ClearSubject     bool                   `protobuf:"varint,6,opt,name=clear_subject,json=clearSubject,proto3" json:"clear_subject,omitempty"`
+	ClearDescription bool                   `protobuf:"varint,7,opt,name=clear_description,json=clearDescription,proto3" json:"clear_description,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *UpdatePracticeRequest) Reset() {
@@ -2083,6 +2222,27 @@ func (x *UpdatePracticeRequest) GetDescription() string {
 		return *x.Description
 	}
 	return ""
+}
+
+func (x *UpdatePracticeRequest) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
+}
+
+func (x *UpdatePracticeRequest) GetClearSubject() bool {
+	if x != nil {
+		return x.ClearSubject
+	}
+	return false
+}
+
+func (x *UpdatePracticeRequest) GetClearDescription() bool {
+	if x != nil {
+		return x.ClearDescription
+	}
+	return false
 }
 
 type UpdatePracticeResponse struct {
@@ -2598,6 +2758,7 @@ type CreatePracticeTemplateRequest struct {
 	Title         string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
 	Description   *string                `protobuf:"bytes,2,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	TutorId       int64                  `protobuf:"varint,3,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
+	SubjectId     *int64                 `protobuf:"varint,4,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2649,6 +2810,13 @@ func (x *CreatePracticeTemplateRequest) GetDescription() string {
 func (x *CreatePracticeTemplateRequest) GetTutorId() int64 {
 	if x != nil {
 		return x.TutorId
+	}
+	return 0
+}
+
+func (x *CreatePracticeTemplateRequest) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
 	}
 	return 0
 }
@@ -2796,6 +2964,10 @@ func (x *GetPracticeTemplateByIdResponse) GetPracticeTemplate() *OnePracticeTemp
 type GetPracticeTemplatesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TutorId       int64                  `protobuf:"varint,1,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
+	Search        string                 `protobuf:"bytes,2,opt,name=search,proto3" json:"search,omitempty"`
+	Page          int64                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	Limit         int64                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	SubjectId     *int64                 `protobuf:"varint,5,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2837,9 +3009,38 @@ func (x *GetPracticeTemplatesRequest) GetTutorId() int64 {
 	return 0
 }
 
+func (x *GetPracticeTemplatesRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
+func (x *GetPracticeTemplatesRequest) GetPage() int64 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *GetPracticeTemplatesRequest) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetPracticeTemplatesRequest) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
+}
+
 type GetPracticeTemplatesResponse struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	PracticeTemplates []*OnePracticeTemplate `protobuf:"bytes,1,rep,name=practice_templates,json=practiceTemplates,proto3" json:"practice_templates,omitempty"`
+	Count             int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -2881,12 +3082,22 @@ func (x *GetPracticeTemplatesResponse) GetPracticeTemplates() []*OnePracticeTemp
 	return nil
 }
 
+func (x *GetPracticeTemplatesResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
 type UpdatePracticeTemplateRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	PracticeTemplateId int64                  `protobuf:"varint,1,opt,name=practice_template_id,json=practiceTemplateId,proto3" json:"practice_template_id,omitempty"`
 	TutorId            int64                  `protobuf:"varint,2,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
 	Title              *string                `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
 	Description        *string                `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	SubjectId          *int64                 `protobuf:"varint,5,opt,name=subject_id,json=subjectId,proto3,oneof" json:"subject_id,omitempty"`
+	ClearSubject       bool                   `protobuf:"varint,6,opt,name=clear_subject,json=clearSubject,proto3" json:"clear_subject,omitempty"`
+	ClearDescription   bool                   `protobuf:"varint,7,opt,name=clear_description,json=clearDescription,proto3" json:"clear_description,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -2947,6 +3158,27 @@ func (x *UpdatePracticeTemplateRequest) GetDescription() string {
 		return *x.Description
 	}
 	return ""
+}
+
+func (x *UpdatePracticeTemplateRequest) GetSubjectId() int64 {
+	if x != nil && x.SubjectId != nil {
+		return *x.SubjectId
+	}
+	return 0
+}
+
+func (x *UpdatePracticeTemplateRequest) GetClearSubject() bool {
+	if x != nil {
+		return x.ClearSubject
+	}
+	return false
+}
+
+func (x *UpdatePracticeTemplateRequest) GetClearDescription() bool {
+	if x != nil {
+		return x.ClearDescription
+	}
+	return false
 }
 
 type UpdatePracticeTemplateResponse struct {
@@ -3549,6 +3781,10 @@ type GetPracticeStudentsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PracticeId    int64                  `protobuf:"varint,1,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
 	TutorId       int64                  `protobuf:"varint,2,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
+	Search        string                 `protobuf:"bytes,3,opt,name=search,proto3" json:"search,omitempty"`
+	Page          int64                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
+	Limit         int64                  `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
+	StudentIds    []int64                `protobuf:"varint,6,rep,packed,name=student_ids,json=studentIds,proto3" json:"student_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3597,9 +3833,38 @@ func (x *GetPracticeStudentsRequest) GetTutorId() int64 {
 	return 0
 }
 
+func (x *GetPracticeStudentsRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
+func (x *GetPracticeStudentsRequest) GetPage() int64 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *GetPracticeStudentsRequest) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetPracticeStudentsRequest) GetStudentIds() []int64 {
+	if x != nil {
+		return x.StudentIds
+	}
+	return nil
+}
+
 type GetPracticeStudentsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Students      []*OnePracticeStudent  `protobuf:"bytes,1,rep,name=students,proto3" json:"students,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3639,6 +3904,13 @@ func (x *GetPracticeStudentsResponse) GetStudents() []*OnePracticeStudent {
 		return x.Students
 	}
 	return nil
+}
+
+func (x *GetPracticeStudentsResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
 }
 
 type RevokePracticeAccessRequest struct {
@@ -4594,10 +4866,15 @@ func (x *GetPracticeAttemptResultByIdResponse) GetAttempt() *OnePracticeAttempt 
 }
 
 type GetPendingPracticeAttemptsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TutorId       int64                  `protobuf:"varint,1,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	TutorId         int64                  `protobuf:"varint,1,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
+	Search          string                 `protobuf:"bytes,2,opt,name=search,proto3" json:"search,omitempty"`
+	Page            int64                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	Limit           int64                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	StudentIds      []int64                `protobuf:"varint,5,rep,packed,name=student_ids,json=studentIds,proto3" json:"student_ids,omitempty"`
+	GroupStudentIds []int64                `protobuf:"varint,6,rep,packed,name=group_student_ids,json=groupStudentIds,proto3" json:"group_student_ids,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *GetPendingPracticeAttemptsRequest) Reset() {
@@ -4637,9 +4914,45 @@ func (x *GetPendingPracticeAttemptsRequest) GetTutorId() int64 {
 	return 0
 }
 
+func (x *GetPendingPracticeAttemptsRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
+func (x *GetPendingPracticeAttemptsRequest) GetPage() int64 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *GetPendingPracticeAttemptsRequest) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetPendingPracticeAttemptsRequest) GetStudentIds() []int64 {
+	if x != nil {
+		return x.StudentIds
+	}
+	return nil
+}
+
+func (x *GetPendingPracticeAttemptsRequest) GetGroupStudentIds() []int64 {
+	if x != nil {
+		return x.GroupStudentIds
+	}
+	return nil
+}
+
 type GetPendingPracticeAttemptsResponse struct {
 	state         protoimpl.MessageState    `protogen:"open.v1"`
 	Attempts      []*PendingPracticeAttempt `protobuf:"bytes,1,rep,name=attempts,proto3" json:"attempts,omitempty"`
+	Count         int64                     `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4681,10 +4994,22 @@ func (x *GetPendingPracticeAttemptsResponse) GetAttempts() []*PendingPracticeAtt
 	return nil
 }
 
+func (x *GetPendingPracticeAttemptsResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
 type GetPracticeAttemptsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TutorId       int64                  `protobuf:"varint,1,opt,name=tutor_id,json=tutorId,proto3" json:"tutor_id,omitempty"`
 	PracticeId    int64                  `protobuf:"varint,2,opt,name=practice_id,json=practiceId,proto3" json:"practice_id,omitempty"`
+	Search        string                 `protobuf:"bytes,3,opt,name=search,proto3" json:"search,omitempty"`
+	Page          int64                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
+	Limit         int64                  `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
+	StudentIds    []int64                `protobuf:"varint,6,rep,packed,name=student_ids,json=studentIds,proto3" json:"student_ids,omitempty"`
+	Status        PracticeAttemptStatus  `protobuf:"varint,7,opt,name=status,proto3,enum=practice.PracticeAttemptStatus" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4733,9 +5058,45 @@ func (x *GetPracticeAttemptsRequest) GetPracticeId() int64 {
 	return 0
 }
 
+func (x *GetPracticeAttemptsRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
+func (x *GetPracticeAttemptsRequest) GetPage() int64 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *GetPracticeAttemptsRequest) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetPracticeAttemptsRequest) GetStudentIds() []int64 {
+	if x != nil {
+		return x.StudentIds
+	}
+	return nil
+}
+
+func (x *GetPracticeAttemptsRequest) GetStatus() PracticeAttemptStatus {
+	if x != nil {
+		return x.Status
+	}
+	return PracticeAttemptStatus_PRACTICE_ATTEMPT_STATUS_UNSPECIFIED
+}
+
 type GetPracticeAttemptsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Attempts      []*OnePracticeAttempt  `protobuf:"bytes,1,rep,name=attempts,proto3" json:"attempts,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4775,6 +5136,13 @@ func (x *GetPracticeAttemptsResponse) GetAttempts() []*OnePracticeAttempt {
 		return x.Attempts
 	}
 	return nil
+}
+
+func (x *GetPracticeAttemptsResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
 }
 
 type GetPracticeAttemptByIdRequest struct {
@@ -6749,7 +7117,7 @@ var File_practice_practice_proto protoreflect.FileDescriptor
 
 const file_practice_practice_proto_rawDesc = "" +
 	"\n" +
-	"\x17practice/practice.proto\x12\bpractice\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xd2\x03\n" +
+	"\x17practice/practice.proto\x12\bpractice\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xa8\x04\n" +
 	"\vOnePractice\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12%\n" +
@@ -6760,9 +7128,14 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x0epractice_items\x18\a \x03(\v2\x19.practice.OnePracticeItemR\rpracticeItems\x129\n" +
 	"\n" +
 	"start_time\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x125\n" +
-	"\bend_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\aendTimeB\x0e\n" +
+	"\bend_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\aendTime\x12\"\n" +
+	"\n" +
+	"subject_id\x18\n" +
+	" \x01(\x03H\x02R\tsubjectId\x88\x01\x01\x12!\n" +
+	"\fhas_attempts\x18\v \x01(\bR\vhasAttemptsB\x0e\n" +
 	"\f_descriptionB\x17\n" +
-	"\x15_practice_template_id\"\xad\x02\n" +
+	"\x15_practice_template_idB\r\n" +
+	"\v_subject_id\"\xad\x02\n" +
 	"\x10PracticeSettings\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
 	"practiceId\x12&\n" +
@@ -6789,14 +7162,17 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x14OnePracticeItemMedia\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12(\n" +
 	"\x10practice_item_id\x18\x02 \x01(\x03R\x0epracticeItemId\x12&\n" +
-	"\x0fmedia_object_id\x18\x03 \x01(\tR\rmediaObjectId\"\xe8\x01\n" +
+	"\x0fmedia_object_id\x18\x03 \x01(\tR\rmediaObjectId\"\x9b\x02\n" +
 	"\x13OnePracticeTemplate\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12%\n" +
 	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x19\n" +
 	"\btutor_id\x18\x04 \x01(\x03R\atutorId\x12Y\n" +
-	"\x17practice_template_items\x18\x05 \x03(\v2!.practice.OnePracticeTemplateItemR\x15practiceTemplateItemsB\x0e\n" +
-	"\f_description\"\xb8\x03\n" +
+	"\x17practice_template_items\x18\x05 \x03(\v2!.practice.OnePracticeTemplateItemR\x15practiceTemplateItems\x12\"\n" +
+	"\n" +
+	"subject_id\x18\x06 \x01(\x03H\x01R\tsubjectId\x88\x01\x01B\x0e\n" +
+	"\f_descriptionB\r\n" +
+	"\v_subject_id\"\xb8\x03\n" +
 	"\x17OnePracticeTemplateItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x120\n" +
 	"\x14practice_template_id\x18\x02 \x01(\x03R\x12practiceTemplateId\x12#\n" +
@@ -6872,7 +7248,7 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\rmedia_reviews\x18\x04 \x03(\v2\x1d.practice.PracticeMediaReviewR\fmediaReviews\"\x98\x01\n" +
 	"\x13PracticeMediaReview\x12F\n" +
 	" practice_attempt_answer_media_id\x18\x01 \x01(\x03R\x1cpracticeAttemptAnswerMediaId\x129\n" +
-	"\vannotations\x18\x02 \x01(\v2\x17.google.protobuf.StructR\vannotations\"\x95\x02\n" +
+	"\vannotations\x18\x02 \x01(\v2\x17.google.protobuf.StructR\vannotations\"\xc8\x02\n" +
 	"\x16PendingPracticeAttempt\x12.\n" +
 	"\x13practice_attempt_id\x18\x01 \x01(\x03R\x11practiceAttemptId\x12\x1f\n" +
 	"\vpractice_id\x18\x02 \x01(\x03R\n" +
@@ -6881,7 +7257,10 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\n" +
 	"student_id\x18\x04 \x01(\x03R\tstudentId\x12%\n" +
 	"\x0eattempt_number\x18\x05 \x01(\x03R\rattemptNumber\x12=\n" +
-	"\fsubmitted_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\"\xf4\x05\n" +
+	"\fsubmitted_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12\"\n" +
+	"\n" +
+	"subject_id\x18\a \x01(\x03H\x00R\tsubjectId\x88\x01\x01B\r\n" +
+	"\v_subject_id\"\xa7\x06\n" +
 	"\x16StudentPracticePreview\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
 	"practiceId\x12\x14\n" +
@@ -6900,13 +7279,16 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x05score\x18\f \x01(\x03H\x04R\x05score\x88\x01\x01\x125\n" +
 	"\x14attempt_duration_min\x18\r \x01(\x03H\x05R\x12attemptDurationMin\x88\x01\x01\x12\x1f\n" +
 	"\vitems_count\x18\x0e \x01(\x03R\n" +
-	"itemsCountB\x0e\n" +
+	"itemsCount\x12\"\n" +
+	"\n" +
+	"subject_id\x18\x0f \x01(\x03H\x06R\tsubjectId\x88\x01\x01B\x0e\n" +
 	"\f_descriptionB\x0f\n" +
 	"\r_max_attemptsB\x16\n" +
 	"\x14_last_attempt_statusB\x12\n" +
 	"\x10_last_attempt_idB\b\n" +
 	"\x06_scoreB\x17\n" +
-	"\x15_attempt_duration_min\"\xf9\x02\n" +
+	"\x15_attempt_duration_minB\r\n" +
+	"\v_subject_id\"\xac\x03\n" +
 	"\x15CreatePracticeRequest\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12%\n" +
 	"\vdescription\x18\x02 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x19\n" +
@@ -6916,10 +7298,13 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x11shuffle_questions\x18\x06 \x01(\bR\x10shuffleQuestions\x12\x1f\n" +
 	"\vshow_result\x18\a \x01(\bR\n" +
 	"showResult\x12!\n" +
-	"\fshow_answers\x18\b \x01(\bR\vshowAnswersB\x0e\n" +
+	"\fshow_answers\x18\b \x01(\bR\vshowAnswers\x12\"\n" +
+	"\n" +
+	"subject_id\x18\t \x01(\x03H\x03R\tsubjectId\x88\x01\x01B\x0e\n" +
 	"\f_descriptionB\x0f\n" +
 	"\r_max_attemptsB\x17\n" +
-	"\x15_attempt_duration_min\"K\n" +
+	"\x15_attempt_duration_minB\r\n" +
+	"\v_subject_id\"K\n" +
 	"\x16CreatePracticeResponse\x121\n" +
 	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\"T\n" +
 	"\x16GetPracticeByIdRequest\x12\x1f\n" +
@@ -6927,24 +7312,44 @@ const file_practice_practice_proto_rawDesc = "" +
 	"practiceId\x12\x19\n" +
 	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"L\n" +
 	"\x17GetPracticeByIdResponse\x121\n" +
-	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\"9\n" +
+	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\"\xae\x01\n" +
 	"\x1cGetPracticesByTutorIdRequest\x12\x19\n" +
-	"\btutor_id\x18\x01 \x01(\x03R\atutorId\"T\n" +
+	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12\x16\n" +
+	"\x06search\x18\x02 \x01(\tR\x06search\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x03R\x04page\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x03R\x05limit\x12\"\n" +
+	"\n" +
+	"subject_id\x18\x05 \x01(\x03H\x00R\tsubjectId\x88\x01\x01B\r\n" +
+	"\v_subject_id\"j\n" +
 	"\x1dGetPracticesByTutorIdResponse\x123\n" +
-	"\tpractices\x18\x01 \x03(\v2\x15.practice.OnePracticeR\tpractices\"?\n" +
+	"\tpractices\x18\x01 \x03(\v2\x15.practice.OnePracticeR\tpractices\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xcc\x01\n" +
 	"\x1eGetPracticesByStudentIdRequest\x12\x1d\n" +
 	"\n" +
-	"student_id\x18\x01 \x01(\x03R\tstudentId\"a\n" +
+	"student_id\x18\x01 \x01(\x03R\tstudentId\x12\x16\n" +
+	"\x06search\x18\x02 \x01(\tR\x06search\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x03R\x04page\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x03R\x05limit\x12\"\n" +
+	"\n" +
+	"subject_id\x18\x05 \x01(\x03H\x00R\tsubjectId\x88\x01\x01\x12\x16\n" +
+	"\x06status\x18\x06 \x01(\tR\x06statusB\r\n" +
+	"\v_subject_id\"w\n" +
 	"\x1fGetPracticesByStudentIdResponse\x12>\n" +
-	"\tpractices\x18\x01 \x03(\v2 .practice.StudentPracticePreviewR\tpractices\"\xaf\x01\n" +
+	"\tpractices\x18\x01 \x03(\v2 .practice.StudentPracticePreviewR\tpractices\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xb4\x02\n" +
 	"\x15UpdatePracticeRequest\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
 	"practiceId\x12\x19\n" +
 	"\btutor_id\x18\x02 \x01(\x03R\atutorId\x12\x19\n" +
 	"\x05title\x18\x03 \x01(\tH\x00R\x05title\x88\x01\x01\x12%\n" +
-	"\vdescription\x18\x04 \x01(\tH\x01R\vdescription\x88\x01\x01B\b\n" +
+	"\vdescription\x18\x04 \x01(\tH\x01R\vdescription\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"subject_id\x18\x05 \x01(\x03H\x02R\tsubjectId\x88\x01\x01\x12#\n" +
+	"\rclear_subject\x18\x06 \x01(\bR\fclearSubject\x12+\n" +
+	"\x11clear_description\x18\a \x01(\bR\x10clearDescriptionB\b\n" +
 	"\x06_titleB\x0e\n" +
-	"\f_description\"\x18\n" +
+	"\f_descriptionB\r\n" +
+	"\v_subject_id\"\x18\n" +
 	"\x16UpdatePracticeResponse\"\xc9\x01\n" +
 	"\x19UpdatePracticeTimeRequest\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
@@ -6973,30 +7378,45 @@ const file_practice_practice_proto_rawDesc = "" +
 	"practiceId\x12\x19\n" +
 	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"N\n" +
 	"\x19DuplicatePracticeResponse\x121\n" +
-	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\"\x87\x01\n" +
+	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\"\xba\x01\n" +
 	"\x1dCreatePracticeTemplateRequest\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12%\n" +
 	"\vdescription\x18\x02 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x19\n" +
-	"\btutor_id\x18\x03 \x01(\x03R\atutorIdB\x0e\n" +
-	"\f_description\"l\n" +
+	"\btutor_id\x18\x03 \x01(\x03R\atutorId\x12\"\n" +
+	"\n" +
+	"subject_id\x18\x04 \x01(\x03H\x01R\tsubjectId\x88\x01\x01B\x0e\n" +
+	"\f_descriptionB\r\n" +
+	"\v_subject_id\"l\n" +
 	"\x1eCreatePracticeTemplateResponse\x12J\n" +
 	"\x11practice_template\x18\x01 \x01(\v2\x1d.practice.OnePracticeTemplateR\x10practiceTemplate\"m\n" +
 	"\x1eGetPracticeTemplateByIdRequest\x120\n" +
 	"\x14practice_template_id\x18\x01 \x01(\x03R\x12practiceTemplateId\x12\x19\n" +
 	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"m\n" +
 	"\x1fGetPracticeTemplateByIdResponse\x12J\n" +
-	"\x11practice_template\x18\x01 \x01(\v2\x1d.practice.OnePracticeTemplateR\x10practiceTemplate\"8\n" +
+	"\x11practice_template\x18\x01 \x01(\v2\x1d.practice.OnePracticeTemplateR\x10practiceTemplate\"\xad\x01\n" +
 	"\x1bGetPracticeTemplatesRequest\x12\x19\n" +
-	"\btutor_id\x18\x01 \x01(\x03R\atutorId\"l\n" +
+	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12\x16\n" +
+	"\x06search\x18\x02 \x01(\tR\x06search\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x03R\x04page\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x03R\x05limit\x12\"\n" +
+	"\n" +
+	"subject_id\x18\x05 \x01(\x03H\x00R\tsubjectId\x88\x01\x01B\r\n" +
+	"\v_subject_id\"\x82\x01\n" +
 	"\x1cGetPracticeTemplatesResponse\x12L\n" +
-	"\x12practice_templates\x18\x01 \x03(\v2\x1d.practice.OnePracticeTemplateR\x11practiceTemplates\"\xc8\x01\n" +
+	"\x12practice_templates\x18\x01 \x03(\v2\x1d.practice.OnePracticeTemplateR\x11practiceTemplates\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xcd\x02\n" +
 	"\x1dUpdatePracticeTemplateRequest\x120\n" +
 	"\x14practice_template_id\x18\x01 \x01(\x03R\x12practiceTemplateId\x12\x19\n" +
 	"\btutor_id\x18\x02 \x01(\x03R\atutorId\x12\x19\n" +
 	"\x05title\x18\x03 \x01(\tH\x00R\x05title\x88\x01\x01\x12%\n" +
-	"\vdescription\x18\x04 \x01(\tH\x01R\vdescription\x88\x01\x01B\b\n" +
+	"\vdescription\x18\x04 \x01(\tH\x01R\vdescription\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"subject_id\x18\x05 \x01(\x03H\x02R\tsubjectId\x88\x01\x01\x12#\n" +
+	"\rclear_subject\x18\x06 \x01(\bR\fclearSubject\x12+\n" +
+	"\x11clear_description\x18\a \x01(\bR\x10clearDescriptionB\b\n" +
 	"\x06_titleB\x0e\n" +
-	"\f_description\" \n" +
+	"\f_descriptionB\r\n" +
+	"\v_subject_id\" \n" +
 	"\x1eUpdatePracticeTemplateResponse\"o\n" +
 	" DeleteOnePracticeTemplateRequest\x120\n" +
 	"\x14practice_template_id\x18\x01 \x01(\x03R\x12practiceTemplateId\x12\x19\n" +
@@ -7028,13 +7448,19 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\btutor_id\x18\x02 \x01(\x03R\atutorId\x12\x1f\n" +
 	"\vstudent_ids\x18\x03 \x03(\x03R\n" +
 	"studentIds\"\x1d\n" +
-	"\x1bGrantPracticeAccessResponse\"X\n" +
+	"\x1bGrantPracticeAccessResponse\"\xbb\x01\n" +
 	"\x1aGetPracticeStudentsRequest\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
 	"practiceId\x12\x19\n" +
-	"\btutor_id\x18\x02 \x01(\x03R\atutorId\"W\n" +
+	"\btutor_id\x18\x02 \x01(\x03R\atutorId\x12\x16\n" +
+	"\x06search\x18\x03 \x01(\tR\x06search\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x03R\x04page\x12\x14\n" +
+	"\x05limit\x18\x05 \x01(\x03R\x05limit\x12\x1f\n" +
+	"\vstudent_ids\x18\x06 \x03(\x03R\n" +
+	"studentIds\"m\n" +
 	"\x1bGetPracticeStudentsResponse\x128\n" +
-	"\bstudents\x18\x01 \x03(\v2\x1c.practice.OnePracticeStudentR\bstudents\"z\n" +
+	"\bstudents\x18\x01 \x03(\v2\x1c.practice.OnePracticeStudentR\bstudents\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"z\n" +
 	"\x1bRevokePracticeAccessRequest\x12\x1f\n" +
 	"\vpractice_id\x18\x01 \x01(\x03R\n" +
 	"practiceId\x12\x19\n" +
@@ -7108,17 +7534,31 @@ const file_practice_practice_proto_rawDesc = "" +
 	"\x13practice_attempt_id\x18\x03 \x01(\x03R\x11practiceAttemptId\"\x91\x01\n" +
 	"$GetPracticeAttemptResultByIdResponse\x121\n" +
 	"\bpractice\x18\x01 \x01(\v2\x15.practice.OnePracticeR\bpractice\x126\n" +
-	"\aattempt\x18\x02 \x01(\v2\x1c.practice.OnePracticeAttemptR\aattempt\">\n" +
+	"\aattempt\x18\x02 \x01(\v2\x1c.practice.OnePracticeAttemptR\aattempt\"\xcd\x01\n" +
 	"!GetPendingPracticeAttemptsRequest\x12\x19\n" +
-	"\btutor_id\x18\x01 \x01(\x03R\atutorId\"b\n" +
+	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12\x16\n" +
+	"\x06search\x18\x02 \x01(\tR\x06search\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x03R\x04page\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x03R\x05limit\x12\x1f\n" +
+	"\vstudent_ids\x18\x05 \x03(\x03R\n" +
+	"studentIds\x12*\n" +
+	"\x11group_student_ids\x18\x06 \x03(\x03R\x0fgroupStudentIds\"x\n" +
 	"\"GetPendingPracticeAttemptsResponse\x12<\n" +
-	"\battempts\x18\x01 \x03(\v2 .practice.PendingPracticeAttemptR\battempts\"X\n" +
+	"\battempts\x18\x01 \x03(\v2 .practice.PendingPracticeAttemptR\battempts\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xf4\x01\n" +
 	"\x1aGetPracticeAttemptsRequest\x12\x19\n" +
 	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12\x1f\n" +
 	"\vpractice_id\x18\x02 \x01(\x03R\n" +
-	"practiceId\"W\n" +
+	"practiceId\x12\x16\n" +
+	"\x06search\x18\x03 \x01(\tR\x06search\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x03R\x04page\x12\x14\n" +
+	"\x05limit\x18\x05 \x01(\x03R\x05limit\x12\x1f\n" +
+	"\vstudent_ids\x18\x06 \x03(\x03R\n" +
+	"studentIds\x127\n" +
+	"\x06status\x18\a \x01(\x0e2\x1f.practice.PracticeAttemptStatusR\x06status\"m\n" +
 	"\x1bGetPracticeAttemptsResponse\x128\n" +
-	"\battempts\x18\x01 \x03(\v2\x1c.practice.OnePracticeAttemptR\battempts\"\x8b\x01\n" +
+	"\battempts\x18\x01 \x03(\v2\x1c.practice.OnePracticeAttemptR\battempts\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\x8b\x01\n" +
 	"\x1dGetPracticeAttemptByIdRequest\x12\x19\n" +
 	"\btutor_id\x18\x01 \x01(\x03R\atutorId\x12\x1f\n" +
 	"\vpractice_id\x18\x02 \x01(\x03R\n" +
@@ -7537,135 +7977,136 @@ var file_practice_practice_proto_depIdxs = []int32{
 	3,   // 54: practice.GetPracticeAttemptResultByIdResponse.practice:type_name -> practice.OnePractice
 	11,  // 55: practice.GetPracticeAttemptResultByIdResponse.attempt:type_name -> practice.OnePracticeAttempt
 	17,  // 56: practice.GetPendingPracticeAttemptsResponse.attempts:type_name -> practice.PendingPracticeAttempt
-	11,  // 57: practice.GetPracticeAttemptsResponse.attempts:type_name -> practice.OnePracticeAttempt
-	11,  // 58: practice.GetPracticeAttemptByIdResponse.attempt:type_name -> practice.OnePracticeAttempt
-	15,  // 59: practice.ReviewPracticeAnswersRequest.answer_reviews:type_name -> practice.OnePracticeReview
-	15,  // 60: practice.UpdatePracticeReviewRequest.answer_reviews:type_name -> practice.OnePracticeReview
-	0,   // 61: practice.CreatePracticeItemRequest.type:type_name -> practice.PracticeItemType
-	2,   // 62: practice.CreatePracticeItemRequest.grading_type:type_name -> practice.GradingType
-	122, // 63: practice.CreatePracticeItemRequest.content:type_name -> google.protobuf.Struct
-	5,   // 64: practice.CreatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
-	0,   // 65: practice.UpdatePracticeItemRequest.type:type_name -> practice.PracticeItemType
-	2,   // 66: practice.UpdatePracticeItemRequest.grading_type:type_name -> practice.GradingType
-	122, // 67: practice.UpdatePracticeItemRequest.content:type_name -> google.protobuf.Struct
-	5,   // 68: practice.UpdatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
-	5,   // 69: practice.DuplicatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
-	0,   // 70: practice.CreatePracticeTemplateItemRequest.type:type_name -> practice.PracticeItemType
-	2,   // 71: practice.CreatePracticeTemplateItemRequest.grading_type:type_name -> practice.GradingType
-	122, // 72: practice.CreatePracticeTemplateItemRequest.content:type_name -> google.protobuf.Struct
-	8,   // 73: practice.CreatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
-	0,   // 74: practice.UpdatePracticeTemplateItemRequest.type:type_name -> practice.PracticeItemType
-	2,   // 75: practice.UpdatePracticeTemplateItemRequest.grading_type:type_name -> practice.GradingType
-	122, // 76: practice.UpdatePracticeTemplateItemRequest.content:type_name -> google.protobuf.Struct
-	8,   // 77: practice.UpdatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
-	8,   // 78: practice.DuplicatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
-	19,  // 79: practice.Practice.CreatePractice:input_type -> practice.CreatePracticeRequest
-	21,  // 80: practice.Practice.GetPracticeById:input_type -> practice.GetPracticeByIdRequest
-	23,  // 81: practice.Practice.GetPracticesByTutorId:input_type -> practice.GetPracticesByTutorIdRequest
-	25,  // 82: practice.Practice.GetPracticesByStudentId:input_type -> practice.GetPracticesByStudentIdRequest
-	27,  // 83: practice.Practice.UpdatePractice:input_type -> practice.UpdatePracticeRequest
-	29,  // 84: practice.Practice.UpdatePracticeTime:input_type -> practice.UpdatePracticeTimeRequest
-	31,  // 85: practice.Practice.UpdatePracticeSettings:input_type -> practice.UpdatePracticeSettingsRequest
-	33,  // 86: practice.Practice.DeleteOnePractice:input_type -> practice.DeleteOnePracticeRequest
-	35,  // 87: practice.Practice.DeletePractices:input_type -> practice.DeletePracticesRequest
-	37,  // 88: practice.Practice.DuplicatePractice:input_type -> practice.DuplicatePracticeRequest
-	93,  // 89: practice.Practice.CreatePracticeItem:input_type -> practice.CreatePracticeItemRequest
-	95,  // 90: practice.Practice.UpdatePracticeItem:input_type -> practice.UpdatePracticeItemRequest
-	97,  // 91: practice.Practice.DeletePracticeItem:input_type -> practice.DeletePracticeItemRequest
-	99,  // 92: practice.Practice.ReorderPracticeItems:input_type -> practice.ReorderPracticeItemsRequest
-	101, // 93: practice.Practice.DuplicatePracticeItem:input_type -> practice.DuplicatePracticeItemRequest
-	39,  // 94: practice.Practice.CreatePracticeTemplate:input_type -> practice.CreatePracticeTemplateRequest
-	41,  // 95: practice.Practice.GetPracticeTemplateById:input_type -> practice.GetPracticeTemplateByIdRequest
-	43,  // 96: practice.Practice.GetPracticeTemplates:input_type -> practice.GetPracticeTemplatesRequest
-	45,  // 97: practice.Practice.UpdatePracticeTemplate:input_type -> practice.UpdatePracticeTemplateRequest
-	47,  // 98: practice.Practice.DeleteOnePracticeTemplate:input_type -> practice.DeleteOnePracticeTemplateRequest
-	49,  // 99: practice.Practice.DeletePracticeTemplates:input_type -> practice.DeletePracticeTemplatesRequest
-	51,  // 100: practice.Practice.DuplicatePracticeTemplate:input_type -> practice.DuplicatePracticeTemplateRequest
-	103, // 101: practice.Practice.CreatePracticeTemplateItem:input_type -> practice.CreatePracticeTemplateItemRequest
-	105, // 102: practice.Practice.UpdatePracticeTemplateItem:input_type -> practice.UpdatePracticeTemplateItemRequest
-	107, // 103: practice.Practice.DeletePracticeTemplateItem:input_type -> practice.DeletePracticeTemplateItemRequest
-	109, // 104: practice.Practice.ReorderPracticeTemplateItems:input_type -> practice.ReorderPracticeTemplateItemsRequest
-	111, // 105: practice.Practice.DuplicatePracticeTemplateItem:input_type -> practice.DuplicatePracticeTemplateItemRequest
-	53,  // 106: practice.Practice.CreatePracticeFromTemplate:input_type -> practice.CreatePracticeFromTemplateRequest
-	55,  // 107: practice.Practice.SavePracticeAsTemplate:input_type -> practice.SavePracticeAsTemplateRequest
-	57,  // 108: practice.Practice.GrantPracticeAccess:input_type -> practice.GrantPracticeAccessRequest
-	59,  // 109: practice.Practice.GetPracticeStudents:input_type -> practice.GetPracticeStudentsRequest
-	61,  // 110: practice.Practice.RevokePracticeAccess:input_type -> practice.RevokePracticeAccessRequest
-	63,  // 111: practice.Practice.UpdatePracticeUserDeadline:input_type -> practice.UpdatePracticeUserDeadlineRequest
-	65,  // 112: practice.Practice.GrantAdditionalAttempts:input_type -> practice.GrantAdditionalAttemptsRequest
-	67,  // 113: practice.Practice.StartPracticeAttempt:input_type -> practice.StartPracticeAttemptRequest
-	69,  // 114: practice.Practice.GetCurrentPracticeAttempt:input_type -> practice.GetCurrentPracticeAttemptRequest
-	71,  // 115: practice.Practice.SavePracticeAnswers:input_type -> practice.SavePracticeAnswersRequest
-	73,  // 116: practice.Practice.SubmitPracticeAttempt:input_type -> practice.SubmitPracticeAttemptRequest
-	75,  // 117: practice.Practice.GetMyPracticeAttempts:input_type -> practice.GetMyPracticeAttemptsRequest
-	77,  // 118: practice.Practice.GetPracticeAttemptResultById:input_type -> practice.GetPracticeAttemptResultByIdRequest
-	79,  // 119: practice.Practice.GetPendingPracticeAttempts:input_type -> practice.GetPendingPracticeAttemptsRequest
-	81,  // 120: practice.Practice.GetPracticeAttempts:input_type -> practice.GetPracticeAttemptsRequest
-	83,  // 121: practice.Practice.GetPracticeAttemptById:input_type -> practice.GetPracticeAttemptByIdRequest
-	85,  // 122: practice.Practice.ReviewPracticeAnswers:input_type -> practice.ReviewPracticeAnswersRequest
-	87,  // 123: practice.Practice.CompletePracticeReview:input_type -> practice.CompletePracticeReviewRequest
-	89,  // 124: practice.Practice.ReturnPracticeAttempt:input_type -> practice.ReturnPracticeAttemptRequest
-	91,  // 125: practice.Practice.UpdatePracticeReview:input_type -> practice.UpdatePracticeReviewRequest
-	113, // 126: practice.Practice.GetPracticeStatistics:input_type -> practice.GetPracticeStatisticsRequest
-	115, // 127: practice.Practice.GetPracticeItemStatistics:input_type -> practice.GetPracticeItemStatisticsRequest
-	117, // 128: practice.Practice.GetStudentPracticeStatistics:input_type -> practice.GetStudentPracticeStatisticsRequest
-	119, // 129: practice.Practice.GetMyPracticeStatistics:input_type -> practice.GetMyPracticeStatisticsRequest
-	20,  // 130: practice.Practice.CreatePractice:output_type -> practice.CreatePracticeResponse
-	22,  // 131: practice.Practice.GetPracticeById:output_type -> practice.GetPracticeByIdResponse
-	24,  // 132: practice.Practice.GetPracticesByTutorId:output_type -> practice.GetPracticesByTutorIdResponse
-	26,  // 133: practice.Practice.GetPracticesByStudentId:output_type -> practice.GetPracticesByStudentIdResponse
-	28,  // 134: practice.Practice.UpdatePractice:output_type -> practice.UpdatePracticeResponse
-	30,  // 135: practice.Practice.UpdatePracticeTime:output_type -> practice.UpdatePracticeTimeResponse
-	32,  // 136: practice.Practice.UpdatePracticeSettings:output_type -> practice.UpdatePracticeSettingsResponse
-	34,  // 137: practice.Practice.DeleteOnePractice:output_type -> practice.DeleteOnePracticeResponse
-	36,  // 138: practice.Practice.DeletePractices:output_type -> practice.DeletePracticesResponse
-	38,  // 139: practice.Practice.DuplicatePractice:output_type -> practice.DuplicatePracticeResponse
-	94,  // 140: practice.Practice.CreatePracticeItem:output_type -> practice.CreatePracticeItemResponse
-	96,  // 141: practice.Practice.UpdatePracticeItem:output_type -> practice.UpdatePracticeItemResponse
-	98,  // 142: practice.Practice.DeletePracticeItem:output_type -> practice.DeletePracticeItemResponse
-	100, // 143: practice.Practice.ReorderPracticeItems:output_type -> practice.ReorderPracticeItemsResponse
-	102, // 144: practice.Practice.DuplicatePracticeItem:output_type -> practice.DuplicatePracticeItemResponse
-	40,  // 145: practice.Practice.CreatePracticeTemplate:output_type -> practice.CreatePracticeTemplateResponse
-	42,  // 146: practice.Practice.GetPracticeTemplateById:output_type -> practice.GetPracticeTemplateByIdResponse
-	44,  // 147: practice.Practice.GetPracticeTemplates:output_type -> practice.GetPracticeTemplatesResponse
-	46,  // 148: practice.Practice.UpdatePracticeTemplate:output_type -> practice.UpdatePracticeTemplateResponse
-	48,  // 149: practice.Practice.DeleteOnePracticeTemplate:output_type -> practice.DeleteOnePracticeTemplateResponse
-	50,  // 150: practice.Practice.DeletePracticeTemplates:output_type -> practice.DeletePracticeTemplatesResponse
-	52,  // 151: practice.Practice.DuplicatePracticeTemplate:output_type -> practice.DuplicatePracticeTemplateResponse
-	104, // 152: practice.Practice.CreatePracticeTemplateItem:output_type -> practice.CreatePracticeTemplateItemResponse
-	106, // 153: practice.Practice.UpdatePracticeTemplateItem:output_type -> practice.UpdatePracticeTemplateItemResponse
-	108, // 154: practice.Practice.DeletePracticeTemplateItem:output_type -> practice.DeletePracticeTemplateItemResponse
-	110, // 155: practice.Practice.ReorderPracticeTemplateItems:output_type -> practice.ReorderPracticeTemplateItemsResponse
-	112, // 156: practice.Practice.DuplicatePracticeTemplateItem:output_type -> practice.DuplicatePracticeTemplateItemResponse
-	54,  // 157: practice.Practice.CreatePracticeFromTemplate:output_type -> practice.CreatePracticeFromTemplateResponse
-	56,  // 158: practice.Practice.SavePracticeAsTemplate:output_type -> practice.SavePracticeAsTemplateResponse
-	58,  // 159: practice.Practice.GrantPracticeAccess:output_type -> practice.GrantPracticeAccessResponse
-	60,  // 160: practice.Practice.GetPracticeStudents:output_type -> practice.GetPracticeStudentsResponse
-	62,  // 161: practice.Practice.RevokePracticeAccess:output_type -> practice.RevokePracticeAccessResponse
-	64,  // 162: practice.Practice.UpdatePracticeUserDeadline:output_type -> practice.UpdatePracticeUserDeadlineResponse
-	66,  // 163: practice.Practice.GrantAdditionalAttempts:output_type -> practice.GrantAdditionalAttemptsResponse
-	68,  // 164: practice.Practice.StartPracticeAttempt:output_type -> practice.StartPracticeAttemptResponse
-	70,  // 165: practice.Practice.GetCurrentPracticeAttempt:output_type -> practice.GetCurrentPracticeAttemptResponse
-	72,  // 166: practice.Practice.SavePracticeAnswers:output_type -> practice.SavePracticeAnswersResponse
-	74,  // 167: practice.Practice.SubmitPracticeAttempt:output_type -> practice.SubmitPracticeAttemptResponse
-	76,  // 168: practice.Practice.GetMyPracticeAttempts:output_type -> practice.GetMyPracticeAttemptsResponse
-	78,  // 169: practice.Practice.GetPracticeAttemptResultById:output_type -> practice.GetPracticeAttemptResultByIdResponse
-	80,  // 170: practice.Practice.GetPendingPracticeAttempts:output_type -> practice.GetPendingPracticeAttemptsResponse
-	82,  // 171: practice.Practice.GetPracticeAttempts:output_type -> practice.GetPracticeAttemptsResponse
-	84,  // 172: practice.Practice.GetPracticeAttemptById:output_type -> practice.GetPracticeAttemptByIdResponse
-	86,  // 173: practice.Practice.ReviewPracticeAnswers:output_type -> practice.ReviewPracticeAnswersResponse
-	88,  // 174: practice.Practice.CompletePracticeReview:output_type -> practice.CompletePracticeReviewResponse
-	90,  // 175: practice.Practice.ReturnPracticeAttempt:output_type -> practice.ReturnPracticeAttemptResponse
-	92,  // 176: practice.Practice.UpdatePracticeReview:output_type -> practice.UpdatePracticeReviewResponse
-	114, // 177: practice.Practice.GetPracticeStatistics:output_type -> practice.GetPracticeStatisticsResponse
-	116, // 178: practice.Practice.GetPracticeItemStatistics:output_type -> practice.GetPracticeItemStatisticsResponse
-	118, // 179: practice.Practice.GetStudentPracticeStatistics:output_type -> practice.GetStudentPracticeStatisticsResponse
-	120, // 180: practice.Practice.GetMyPracticeStatistics:output_type -> practice.GetMyPracticeStatisticsResponse
-	130, // [130:181] is the sub-list for method output_type
-	79,  // [79:130] is the sub-list for method input_type
-	79,  // [79:79] is the sub-list for extension type_name
-	79,  // [79:79] is the sub-list for extension extendee
-	0,   // [0:79] is the sub-list for field type_name
+	1,   // 57: practice.GetPracticeAttemptsRequest.status:type_name -> practice.PracticeAttemptStatus
+	11,  // 58: practice.GetPracticeAttemptsResponse.attempts:type_name -> practice.OnePracticeAttempt
+	11,  // 59: practice.GetPracticeAttemptByIdResponse.attempt:type_name -> practice.OnePracticeAttempt
+	15,  // 60: practice.ReviewPracticeAnswersRequest.answer_reviews:type_name -> practice.OnePracticeReview
+	15,  // 61: practice.UpdatePracticeReviewRequest.answer_reviews:type_name -> practice.OnePracticeReview
+	0,   // 62: practice.CreatePracticeItemRequest.type:type_name -> practice.PracticeItemType
+	2,   // 63: practice.CreatePracticeItemRequest.grading_type:type_name -> practice.GradingType
+	122, // 64: practice.CreatePracticeItemRequest.content:type_name -> google.protobuf.Struct
+	5,   // 65: practice.CreatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
+	0,   // 66: practice.UpdatePracticeItemRequest.type:type_name -> practice.PracticeItemType
+	2,   // 67: practice.UpdatePracticeItemRequest.grading_type:type_name -> practice.GradingType
+	122, // 68: practice.UpdatePracticeItemRequest.content:type_name -> google.protobuf.Struct
+	5,   // 69: practice.UpdatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
+	5,   // 70: practice.DuplicatePracticeItemResponse.practice_item:type_name -> practice.OnePracticeItem
+	0,   // 71: practice.CreatePracticeTemplateItemRequest.type:type_name -> practice.PracticeItemType
+	2,   // 72: practice.CreatePracticeTemplateItemRequest.grading_type:type_name -> practice.GradingType
+	122, // 73: practice.CreatePracticeTemplateItemRequest.content:type_name -> google.protobuf.Struct
+	8,   // 74: practice.CreatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
+	0,   // 75: practice.UpdatePracticeTemplateItemRequest.type:type_name -> practice.PracticeItemType
+	2,   // 76: practice.UpdatePracticeTemplateItemRequest.grading_type:type_name -> practice.GradingType
+	122, // 77: practice.UpdatePracticeTemplateItemRequest.content:type_name -> google.protobuf.Struct
+	8,   // 78: practice.UpdatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
+	8,   // 79: practice.DuplicatePracticeTemplateItemResponse.practice_template_item:type_name -> practice.OnePracticeTemplateItem
+	19,  // 80: practice.Practice.CreatePractice:input_type -> practice.CreatePracticeRequest
+	21,  // 81: practice.Practice.GetPracticeById:input_type -> practice.GetPracticeByIdRequest
+	23,  // 82: practice.Practice.GetPracticesByTutorId:input_type -> practice.GetPracticesByTutorIdRequest
+	25,  // 83: practice.Practice.GetPracticesByStudentId:input_type -> practice.GetPracticesByStudentIdRequest
+	27,  // 84: practice.Practice.UpdatePractice:input_type -> practice.UpdatePracticeRequest
+	29,  // 85: practice.Practice.UpdatePracticeTime:input_type -> practice.UpdatePracticeTimeRequest
+	31,  // 86: practice.Practice.UpdatePracticeSettings:input_type -> practice.UpdatePracticeSettingsRequest
+	33,  // 87: practice.Practice.DeleteOnePractice:input_type -> practice.DeleteOnePracticeRequest
+	35,  // 88: practice.Practice.DeletePractices:input_type -> practice.DeletePracticesRequest
+	37,  // 89: practice.Practice.DuplicatePractice:input_type -> practice.DuplicatePracticeRequest
+	93,  // 90: practice.Practice.CreatePracticeItem:input_type -> practice.CreatePracticeItemRequest
+	95,  // 91: practice.Practice.UpdatePracticeItem:input_type -> practice.UpdatePracticeItemRequest
+	97,  // 92: practice.Practice.DeletePracticeItem:input_type -> practice.DeletePracticeItemRequest
+	99,  // 93: practice.Practice.ReorderPracticeItems:input_type -> practice.ReorderPracticeItemsRequest
+	101, // 94: practice.Practice.DuplicatePracticeItem:input_type -> practice.DuplicatePracticeItemRequest
+	39,  // 95: practice.Practice.CreatePracticeTemplate:input_type -> practice.CreatePracticeTemplateRequest
+	41,  // 96: practice.Practice.GetPracticeTemplateById:input_type -> practice.GetPracticeTemplateByIdRequest
+	43,  // 97: practice.Practice.GetPracticeTemplates:input_type -> practice.GetPracticeTemplatesRequest
+	45,  // 98: practice.Practice.UpdatePracticeTemplate:input_type -> practice.UpdatePracticeTemplateRequest
+	47,  // 99: practice.Practice.DeleteOnePracticeTemplate:input_type -> practice.DeleteOnePracticeTemplateRequest
+	49,  // 100: practice.Practice.DeletePracticeTemplates:input_type -> practice.DeletePracticeTemplatesRequest
+	51,  // 101: practice.Practice.DuplicatePracticeTemplate:input_type -> practice.DuplicatePracticeTemplateRequest
+	103, // 102: practice.Practice.CreatePracticeTemplateItem:input_type -> practice.CreatePracticeTemplateItemRequest
+	105, // 103: practice.Practice.UpdatePracticeTemplateItem:input_type -> practice.UpdatePracticeTemplateItemRequest
+	107, // 104: practice.Practice.DeletePracticeTemplateItem:input_type -> practice.DeletePracticeTemplateItemRequest
+	109, // 105: practice.Practice.ReorderPracticeTemplateItems:input_type -> practice.ReorderPracticeTemplateItemsRequest
+	111, // 106: practice.Practice.DuplicatePracticeTemplateItem:input_type -> practice.DuplicatePracticeTemplateItemRequest
+	53,  // 107: practice.Practice.CreatePracticeFromTemplate:input_type -> practice.CreatePracticeFromTemplateRequest
+	55,  // 108: practice.Practice.SavePracticeAsTemplate:input_type -> practice.SavePracticeAsTemplateRequest
+	57,  // 109: practice.Practice.GrantPracticeAccess:input_type -> practice.GrantPracticeAccessRequest
+	59,  // 110: practice.Practice.GetPracticeStudents:input_type -> practice.GetPracticeStudentsRequest
+	61,  // 111: practice.Practice.RevokePracticeAccess:input_type -> practice.RevokePracticeAccessRequest
+	63,  // 112: practice.Practice.UpdatePracticeUserDeadline:input_type -> practice.UpdatePracticeUserDeadlineRequest
+	65,  // 113: practice.Practice.GrantAdditionalAttempts:input_type -> practice.GrantAdditionalAttemptsRequest
+	67,  // 114: practice.Practice.StartPracticeAttempt:input_type -> practice.StartPracticeAttemptRequest
+	69,  // 115: practice.Practice.GetCurrentPracticeAttempt:input_type -> practice.GetCurrentPracticeAttemptRequest
+	71,  // 116: practice.Practice.SavePracticeAnswers:input_type -> practice.SavePracticeAnswersRequest
+	73,  // 117: practice.Practice.SubmitPracticeAttempt:input_type -> practice.SubmitPracticeAttemptRequest
+	75,  // 118: practice.Practice.GetMyPracticeAttempts:input_type -> practice.GetMyPracticeAttemptsRequest
+	77,  // 119: practice.Practice.GetPracticeAttemptResultById:input_type -> practice.GetPracticeAttemptResultByIdRequest
+	79,  // 120: practice.Practice.GetPendingPracticeAttempts:input_type -> practice.GetPendingPracticeAttemptsRequest
+	81,  // 121: practice.Practice.GetPracticeAttempts:input_type -> practice.GetPracticeAttemptsRequest
+	83,  // 122: practice.Practice.GetPracticeAttemptById:input_type -> practice.GetPracticeAttemptByIdRequest
+	85,  // 123: practice.Practice.ReviewPracticeAnswers:input_type -> practice.ReviewPracticeAnswersRequest
+	87,  // 124: practice.Practice.CompletePracticeReview:input_type -> practice.CompletePracticeReviewRequest
+	89,  // 125: practice.Practice.ReturnPracticeAttempt:input_type -> practice.ReturnPracticeAttemptRequest
+	91,  // 126: practice.Practice.UpdatePracticeReview:input_type -> practice.UpdatePracticeReviewRequest
+	113, // 127: practice.Practice.GetPracticeStatistics:input_type -> practice.GetPracticeStatisticsRequest
+	115, // 128: practice.Practice.GetPracticeItemStatistics:input_type -> practice.GetPracticeItemStatisticsRequest
+	117, // 129: practice.Practice.GetStudentPracticeStatistics:input_type -> practice.GetStudentPracticeStatisticsRequest
+	119, // 130: practice.Practice.GetMyPracticeStatistics:input_type -> practice.GetMyPracticeStatisticsRequest
+	20,  // 131: practice.Practice.CreatePractice:output_type -> practice.CreatePracticeResponse
+	22,  // 132: practice.Practice.GetPracticeById:output_type -> practice.GetPracticeByIdResponse
+	24,  // 133: practice.Practice.GetPracticesByTutorId:output_type -> practice.GetPracticesByTutorIdResponse
+	26,  // 134: practice.Practice.GetPracticesByStudentId:output_type -> practice.GetPracticesByStudentIdResponse
+	28,  // 135: practice.Practice.UpdatePractice:output_type -> practice.UpdatePracticeResponse
+	30,  // 136: practice.Practice.UpdatePracticeTime:output_type -> practice.UpdatePracticeTimeResponse
+	32,  // 137: practice.Practice.UpdatePracticeSettings:output_type -> practice.UpdatePracticeSettingsResponse
+	34,  // 138: practice.Practice.DeleteOnePractice:output_type -> practice.DeleteOnePracticeResponse
+	36,  // 139: practice.Practice.DeletePractices:output_type -> practice.DeletePracticesResponse
+	38,  // 140: practice.Practice.DuplicatePractice:output_type -> practice.DuplicatePracticeResponse
+	94,  // 141: practice.Practice.CreatePracticeItem:output_type -> practice.CreatePracticeItemResponse
+	96,  // 142: practice.Practice.UpdatePracticeItem:output_type -> practice.UpdatePracticeItemResponse
+	98,  // 143: practice.Practice.DeletePracticeItem:output_type -> practice.DeletePracticeItemResponse
+	100, // 144: practice.Practice.ReorderPracticeItems:output_type -> practice.ReorderPracticeItemsResponse
+	102, // 145: practice.Practice.DuplicatePracticeItem:output_type -> practice.DuplicatePracticeItemResponse
+	40,  // 146: practice.Practice.CreatePracticeTemplate:output_type -> practice.CreatePracticeTemplateResponse
+	42,  // 147: practice.Practice.GetPracticeTemplateById:output_type -> practice.GetPracticeTemplateByIdResponse
+	44,  // 148: practice.Practice.GetPracticeTemplates:output_type -> practice.GetPracticeTemplatesResponse
+	46,  // 149: practice.Practice.UpdatePracticeTemplate:output_type -> practice.UpdatePracticeTemplateResponse
+	48,  // 150: practice.Practice.DeleteOnePracticeTemplate:output_type -> practice.DeleteOnePracticeTemplateResponse
+	50,  // 151: practice.Practice.DeletePracticeTemplates:output_type -> practice.DeletePracticeTemplatesResponse
+	52,  // 152: practice.Practice.DuplicatePracticeTemplate:output_type -> practice.DuplicatePracticeTemplateResponse
+	104, // 153: practice.Practice.CreatePracticeTemplateItem:output_type -> practice.CreatePracticeTemplateItemResponse
+	106, // 154: practice.Practice.UpdatePracticeTemplateItem:output_type -> practice.UpdatePracticeTemplateItemResponse
+	108, // 155: practice.Practice.DeletePracticeTemplateItem:output_type -> practice.DeletePracticeTemplateItemResponse
+	110, // 156: practice.Practice.ReorderPracticeTemplateItems:output_type -> practice.ReorderPracticeTemplateItemsResponse
+	112, // 157: practice.Practice.DuplicatePracticeTemplateItem:output_type -> practice.DuplicatePracticeTemplateItemResponse
+	54,  // 158: practice.Practice.CreatePracticeFromTemplate:output_type -> practice.CreatePracticeFromTemplateResponse
+	56,  // 159: practice.Practice.SavePracticeAsTemplate:output_type -> practice.SavePracticeAsTemplateResponse
+	58,  // 160: practice.Practice.GrantPracticeAccess:output_type -> practice.GrantPracticeAccessResponse
+	60,  // 161: practice.Practice.GetPracticeStudents:output_type -> practice.GetPracticeStudentsResponse
+	62,  // 162: practice.Practice.RevokePracticeAccess:output_type -> practice.RevokePracticeAccessResponse
+	64,  // 163: practice.Practice.UpdatePracticeUserDeadline:output_type -> practice.UpdatePracticeUserDeadlineResponse
+	66,  // 164: practice.Practice.GrantAdditionalAttempts:output_type -> practice.GrantAdditionalAttemptsResponse
+	68,  // 165: practice.Practice.StartPracticeAttempt:output_type -> practice.StartPracticeAttemptResponse
+	70,  // 166: practice.Practice.GetCurrentPracticeAttempt:output_type -> practice.GetCurrentPracticeAttemptResponse
+	72,  // 167: practice.Practice.SavePracticeAnswers:output_type -> practice.SavePracticeAnswersResponse
+	74,  // 168: practice.Practice.SubmitPracticeAttempt:output_type -> practice.SubmitPracticeAttemptResponse
+	76,  // 169: practice.Practice.GetMyPracticeAttempts:output_type -> practice.GetMyPracticeAttemptsResponse
+	78,  // 170: practice.Practice.GetPracticeAttemptResultById:output_type -> practice.GetPracticeAttemptResultByIdResponse
+	80,  // 171: practice.Practice.GetPendingPracticeAttempts:output_type -> practice.GetPendingPracticeAttemptsResponse
+	82,  // 172: practice.Practice.GetPracticeAttempts:output_type -> practice.GetPracticeAttemptsResponse
+	84,  // 173: practice.Practice.GetPracticeAttemptById:output_type -> practice.GetPracticeAttemptByIdResponse
+	86,  // 174: practice.Practice.ReviewPracticeAnswers:output_type -> practice.ReviewPracticeAnswersResponse
+	88,  // 175: practice.Practice.CompletePracticeReview:output_type -> practice.CompletePracticeReviewResponse
+	90,  // 176: practice.Practice.ReturnPracticeAttempt:output_type -> practice.ReturnPracticeAttemptResponse
+	92,  // 177: practice.Practice.UpdatePracticeReview:output_type -> practice.UpdatePracticeReviewResponse
+	114, // 178: practice.Practice.GetPracticeStatistics:output_type -> practice.GetPracticeStatisticsResponse
+	116, // 179: practice.Practice.GetPracticeItemStatistics:output_type -> practice.GetPracticeItemStatisticsResponse
+	118, // 180: practice.Practice.GetStudentPracticeStatistics:output_type -> practice.GetStudentPracticeStatisticsResponse
+	120, // 181: practice.Practice.GetMyPracticeStatistics:output_type -> practice.GetMyPracticeStatisticsResponse
+	131, // [131:182] is the sub-list for method output_type
+	80,  // [80:131] is the sub-list for method input_type
+	80,  // [80:80] is the sub-list for extension type_name
+	80,  // [80:80] is the sub-list for extension extendee
+	0,   // [0:80] is the sub-list for field type_name
 }
 
 func init() { file_practice_practice_proto_init() }
@@ -7680,10 +8121,14 @@ func file_practice_practice_proto_init() {
 	file_practice_practice_proto_msgTypes[5].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[8].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[9].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[14].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[15].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[16].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[20].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[22].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[24].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[36].OneofWrappers = []any{}
+	file_practice_practice_proto_msgTypes[40].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[42].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[84].OneofWrappers = []any{}
 	file_practice_practice_proto_msgTypes[86].OneofWrappers = []any{}

@@ -19,6 +19,7 @@ service User {
   rpc GetUsersShortInfo (GetUsersShortInfoRequest) returns (GetUsersShortInfoResponse);
   rpc UpdateUserTgUsername (UpdateUserTgUsernameRequest) returns (UpdateUserTgUsernameResponse);
   rpc GetUsersWithPagination (GetUsersWithPaginationRequest) returns (GetUsersWithPaginationResponse);
+  rpc SearchStudentIds (SearchStudentIdsRequest) returns (SearchStudentIdsResponse);
 }
 
 enum UserRole {
@@ -217,4 +218,12 @@ message GetUsersWithPaginationRequest {
 message GetUsersWithPaginationResponse {
   repeated UserShortInfo users = 1;
   int64 count = 2;
+}
+
+message SearchStudentIdsRequest {
+  string search = 1;
+}
+
+message SearchStudentIdsResponse {
+  repeated int64 student_ids = 1;
 }

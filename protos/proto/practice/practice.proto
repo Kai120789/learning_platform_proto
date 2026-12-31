@@ -13,7 +13,7 @@ service Practice {
   rpc GetPracticeById (GetPracticeByIdRequest) returns (GetPracticeByIdResponse); // получение практики по id - ученик и препод с проверкой доступа
   rpc GetPracticesByTutorId (GetPracticesByTutorIdRequest) returns (GetPracticesByTutorIdResponse); // получение всех практик созданных репетитором по его id
   rpc GetPracticesByStudentId (GetPracticesByStudentIdRequest) returns (GetPracticesByStudentIdResponse); // получение всех практик, к которым у ученика есть доступ
-  rpc UpdatePractice (UpdatePracticeRequest) returns (UpdatePracticeResponse); // обновление практик (patch title, description) - препод и проверка что он создал
+  rpc UpdatePractice (UpdatePracticeRequest) returns (UpdatePracticeResponse); // обновление практик (patch title, description, subject_id) - препод и проверка что он создал
   rpc UpdatePracticeTime (UpdatePracticeTimeRequest) returns (UpdatePracticeTimeResponse); // обновление сроков практики (patch start_time, end_time) - препод и проверка что он создал
   rpc UpdatePracticeSettings (UpdatePracticeSettingsRequest) returns (UpdatePracticeSettingsResponse); // обновление настроек практики (put) - препод и проверка что он создал
   rpc DeleteOnePractice (DeleteOnePracticeRequest) returns (DeleteOnePracticeResponse); // удаление практики - препод и проверка что он создал
@@ -119,6 +119,8 @@ message OnePractice {
   repeated OnePracticeItem practice_items = 7;
   google.protobuf.Timestamp start_time = 8;
   google.protobuf.Timestamp end_time = 9;
+  optional int64 subject_id = 10;
+  bool has_attempts = 11;
 }
 
 message PracticeSettings {
@@ -153,6 +155,7 @@ message OnePracticeTemplate {
   optional string description = 3;
   int64 tutor_id = 4;
   repeated OnePracticeTemplateItem practice_template_items = 5;
+  optional int64 subject_id = 6;
 }
 
 message OnePracticeTemplateItem {
@@ -240,6 +243,7 @@ message PendingPracticeAttempt {
   int64 student_id = 4;
   int64 attempt_number = 5;
   google.protobuf.Timestamp submitted_at = 6;
+  optional int64 subject_id = 7;
 }
 
 message StudentPracticePreview {
@@ -257,6 +261,7 @@ message StudentPracticePreview {
   optional int64 score = 12;
   optional int64 attempt_duration_min = 13;
   int64 items_count = 14;
+  optional int64 subject_id = 15;
 }
 
 message CreatePracticeRequest {
@@ -268,6 +273,7 @@ message CreatePracticeRequest {
   bool shuffle_questions = 6;
   bool show_result = 7;
   bool show_answers = 8;
+  optional int64 subject_id = 9;
 }
 
 message CreatePracticeResponse {
@@ -285,18 +291,29 @@ message GetPracticeByIdResponse {
 
 message GetPracticesByTutorIdRequest {
   int64 tutor_id = 1;
+  string search = 2;
+  int64 page = 3;
+  int64 limit = 4;
+  optional int64 subject_id = 5;
 }
 
 message GetPracticesByTutorIdResponse {
   repeated OnePractice practices = 1;
+  int64 count = 2;
 }
 
 message GetPracticesByStudentIdRequest {
   int64 student_id = 1;
+  string search = 2;
+  int64 page = 3;
+  int64 limit = 4;
+  optional int64 subject_id = 5;
+  string status = 6; // all, todo, sent
 }
 
 message GetPracticesByStudentIdResponse {
   repeated StudentPracticePreview practices = 1;
+  int64 count = 2;
 }
 
 message UpdatePracticeRequest {
@@ -304,6 +321,9 @@ message UpdatePracticeRequest {
   int64 tutor_id = 2;
   optional string title = 3;
   optional string description = 4;
+  optional int64 subject_id = 5;
+  bool clear_subject = 6;
+  bool clear_description = 7;
 }
 
 message UpdatePracticeResponse {
@@ -361,6 +381,7 @@ message CreatePracticeTemplateRequest {
   string title = 1;
   optional string description = 2;
   int64 tutor_id = 3;
+  optional int64 subject_id = 4;
 }
 
 message CreatePracticeTemplateResponse {
@@ -378,10 +399,15 @@ message GetPracticeTemplateByIdResponse {
 
 message GetPracticeTemplatesRequest {
   int64 tutor_id = 1;
+  string search = 2;
+  int64 page = 3;
+  int64 limit = 4;
+  optional int64 subject_id = 5;
 }
 
 message GetPracticeTemplatesResponse {
   repeated OnePracticeTemplate practice_templates = 1;
+  int64 count = 2;
 }
 
 message UpdatePracticeTemplateRequest {
@@ -389,6 +415,9 @@ message UpdatePracticeTemplateRequest {
   int64 tutor_id = 2;
   optional string title = 3;
   optional string description = 4;
+  optional int64 subject_id = 5;
+  bool clear_subject = 6;
+  bool clear_description = 7;
 }
 
 message UpdatePracticeTemplateResponse {
@@ -453,10 +482,15 @@ message GrantPracticeAccessResponse {
 message GetPracticeStudentsRequest {
   int64 practice_id = 1;
   int64 tutor_id = 2;
+  string search = 3;
+  int64 page = 4;
+  int64 limit = 5;
+  repeated int64 student_ids = 6;
 }
 
 message GetPracticeStudentsResponse {
   repeated OnePracticeStudent students = 1;
+  int64 count = 2;
 }
 
 message RevokePracticeAccessRequest {
@@ -556,19 +590,31 @@ message GetPracticeAttemptResultByIdResponse {
 
 message GetPendingPracticeAttemptsRequest {
   int64 tutor_id = 1;
+  string search = 2;
+  int64 page = 3;
+  int64 limit = 4;
+  repeated int64 student_ids = 5;
+  repeated int64 group_student_ids = 6;
 }
 
 message GetPendingPracticeAttemptsResponse {
   repeated PendingPracticeAttempt attempts = 1;
+  int64 count = 2;
 }
 
 message GetPracticeAttemptsRequest {
   int64 tutor_id = 1;
   int64 practice_id = 2;
+  string search = 3;
+  int64 page = 4;
+  int64 limit = 5;
+  repeated int64 student_ids = 6;
+  PracticeAttemptStatus status = 7;
 }
 
 message GetPracticeAttemptsResponse {
   repeated OnePracticeAttempt attempts = 1;
+  int64 count = 2;
 }
 
 message GetPracticeAttemptByIdRequest {

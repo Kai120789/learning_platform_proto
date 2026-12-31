@@ -2003,6 +2003,94 @@ func (x *GetUsersWithPaginationResponse) GetCount() int64 {
 	return 0
 }
 
+type SearchStudentIdsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Search        string                 `protobuf:"bytes,1,opt,name=search,proto3" json:"search,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchStudentIdsRequest) Reset() {
+	*x = SearchStudentIdsRequest{}
+	mi := &file_user_user_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchStudentIdsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchStudentIdsRequest) ProtoMessage() {}
+
+func (x *SearchStudentIdsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_user_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchStudentIdsRequest.ProtoReflect.Descriptor instead.
+func (*SearchStudentIdsRequest) Descriptor() ([]byte, []int) {
+	return file_user_user_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *SearchStudentIdsRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
+type SearchStudentIdsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StudentIds    []int64                `protobuf:"varint,1,rep,packed,name=student_ids,json=studentIds,proto3" json:"student_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchStudentIdsResponse) Reset() {
+	*x = SearchStudentIdsResponse{}
+	mi := &file_user_user_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchStudentIdsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchStudentIdsResponse) ProtoMessage() {}
+
+func (x *SearchStudentIdsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_user_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchStudentIdsResponse.ProtoReflect.Descriptor instead.
+func (*SearchStudentIdsResponse) Descriptor() ([]byte, []int) {
+	return file_user_user_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *SearchStudentIdsResponse) GetStudentIds() []int64 {
+	if x != nil {
+		return x.StudentIds
+	}
+	return nil
+}
+
 var File_user_user_proto protoreflect.FileDescriptor
 
 const file_user_user_proto_rawDesc = "" +
@@ -2150,7 +2238,12 @@ const file_user_user_proto_rawDesc = "" +
 	"\x04role\x18\x04 \x01(\x0e2\x0e.user.UserRoleR\x04role\"a\n" +
 	"\x1eGetUsersWithPaginationResponse\x12)\n" +
 	"\x05users\x18\x01 \x03(\v2\x13.user.UserShortInfoR\x05users\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count*H\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"1\n" +
+	"\x17SearchStudentIdsRequest\x12\x16\n" +
+	"\x06search\x18\x01 \x01(\tR\x06search\";\n" +
+	"\x18SearchStudentIdsResponse\x12\x1f\n" +
+	"\vstudent_ids\x18\x01 \x03(\x03R\n" +
+	"studentIds*H\n" +
 	"\bUserRole\x12\x19\n" +
 	"\x15USER_ROLE_UNSPECIFIED\x10\x00\x12\t\n" +
 	"\x05TUTOR\x10\x01\x12\v\n" +
@@ -2178,7 +2271,7 @@ const file_user_user_proto_rawDesc = "" +
 	"\fUserLanguage\x12\x1d\n" +
 	"\x19ENUM_LANGUAGE_UNSPECIFIED\x10\x00\x12\x06\n" +
 	"\x02RU\x10\x01\x12\x06\n" +
-	"\x02EN\x10\x022\xec\b\n" +
+	"\x02EN\x10\x022\xbf\t\n" +
 	"\x04User\x12?\n" +
 	"\n" +
 	"CreateUser\x12\x17.user.CreateUserRequest\x1a\x18.user.CreateUserResponse\x12B\n" +
@@ -2194,7 +2287,8 @@ const file_user_user_proto_rawDesc = "" +
 	"\x10UpdateUserAvatar\x12\x1d.user.UpdateUserAvatarRequest\x1a\x1e.user.UpdateUserAvatarResponse\x12T\n" +
 	"\x11GetUsersShortInfo\x12\x1e.user.GetUsersShortInfoRequest\x1a\x1f.user.GetUsersShortInfoResponse\x12]\n" +
 	"\x14UpdateUserTgUsername\x12!.user.UpdateUserTgUsernameRequest\x1a\".user.UpdateUserTgUsernameResponse\x12c\n" +
-	"\x16GetUsersWithPagination\x12#.user.GetUsersWithPaginationRequest\x1a$.user.GetUsersWithPaginationResponseBSZQgithub.com/Kai120789/learning_platform/learning_platform_proto/protos/gen/go/userb\x06proto3"
+	"\x16GetUsersWithPagination\x12#.user.GetUsersWithPaginationRequest\x1a$.user.GetUsersWithPaginationResponse\x12Q\n" +
+	"\x10SearchStudentIds\x12\x1d.user.SearchStudentIdsRequest\x1a\x1e.user.SearchStudentIdsResponseBSZQgithub.com/Kai120789/learning_platform/learning_platform_proto/protos/gen/go/userb\x06proto3"
 
 var (
 	file_user_user_proto_rawDescOnce sync.Once
@@ -2209,7 +2303,7 @@ func file_user_user_proto_rawDescGZIP() []byte {
 }
 
 var file_user_user_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_user_user_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
+var file_user_user_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_user_user_proto_goTypes = []any{
 	(UserRole)(0),                          // 0: user.UserRole
 	(UserStatus)(0),                        // 1: user.UserStatus
@@ -2246,6 +2340,8 @@ var file_user_user_proto_goTypes = []any{
 	(*UpdateUserTgUsernameResponse)(nil),   // 32: user.UpdateUserTgUsernameResponse
 	(*GetUsersWithPaginationRequest)(nil),  // 33: user.GetUsersWithPaginationRequest
 	(*GetUsersWithPaginationResponse)(nil), // 34: user.GetUsersWithPaginationResponse
+	(*SearchStudentIdsRequest)(nil),        // 35: user.SearchStudentIdsRequest
+	(*SearchStudentIdsResponse)(nil),       // 36: user.SearchStudentIdsResponse
 }
 var file_user_user_proto_depIdxs = []int32{
 	0,  // 0: user.CreateUserRequest.role:type_name -> user.UserRole
@@ -2286,22 +2382,24 @@ var file_user_user_proto_depIdxs = []int32{
 	29, // 35: user.User.GetUsersShortInfo:input_type -> user.GetUsersShortInfoRequest
 	31, // 36: user.User.UpdateUserTgUsername:input_type -> user.UpdateUserTgUsernameRequest
 	33, // 37: user.User.GetUsersWithPagination:input_type -> user.GetUsersWithPaginationRequest
-	8,  // 38: user.User.CreateUser:output_type -> user.CreateUserResponse
-	10, // 39: user.User.GetUserById:output_type -> user.GetUserByIdResponse
-	22, // 40: user.User.GetUserByEmail:output_type -> user.GetUserByEmailResponse
-	24, // 41: user.User.GetAllUsersWithData:output_type -> user.GetAllUsersWithDataResponse
-	12, // 42: user.User.GetUserData:output_type -> user.GetUserDataResponse
-	14, // 43: user.User.ChangePassword:output_type -> user.ChangePasswordResponse
-	16, // 44: user.User.ChangeEmail:output_type -> user.ChangeEmailResponse
-	18, // 45: user.User.UpdateUserInfo:output_type -> user.UpdateUserInfoResponse
-	20, // 46: user.User.UpdateUserSettings:output_type -> user.UpdateUserSettingsResponse
-	26, // 47: user.User.UpdateUserTheme:output_type -> user.UpdateUserThemeResponse
-	28, // 48: user.User.UpdateUserAvatar:output_type -> user.UpdateUserAvatarResponse
-	30, // 49: user.User.GetUsersShortInfo:output_type -> user.GetUsersShortInfoResponse
-	32, // 50: user.User.UpdateUserTgUsername:output_type -> user.UpdateUserTgUsernameResponse
-	34, // 51: user.User.GetUsersWithPagination:output_type -> user.GetUsersWithPaginationResponse
-	38, // [38:52] is the sub-list for method output_type
-	24, // [24:38] is the sub-list for method input_type
+	35, // 38: user.User.SearchStudentIds:input_type -> user.SearchStudentIdsRequest
+	8,  // 39: user.User.CreateUser:output_type -> user.CreateUserResponse
+	10, // 40: user.User.GetUserById:output_type -> user.GetUserByIdResponse
+	22, // 41: user.User.GetUserByEmail:output_type -> user.GetUserByEmailResponse
+	24, // 42: user.User.GetAllUsersWithData:output_type -> user.GetAllUsersWithDataResponse
+	12, // 43: user.User.GetUserData:output_type -> user.GetUserDataResponse
+	14, // 44: user.User.ChangePassword:output_type -> user.ChangePasswordResponse
+	16, // 45: user.User.ChangeEmail:output_type -> user.ChangeEmailResponse
+	18, // 46: user.User.UpdateUserInfo:output_type -> user.UpdateUserInfoResponse
+	20, // 47: user.User.UpdateUserSettings:output_type -> user.UpdateUserSettingsResponse
+	26, // 48: user.User.UpdateUserTheme:output_type -> user.UpdateUserThemeResponse
+	28, // 49: user.User.UpdateUserAvatar:output_type -> user.UpdateUserAvatarResponse
+	30, // 50: user.User.GetUsersShortInfo:output_type -> user.GetUsersShortInfoResponse
+	32, // 51: user.User.UpdateUserTgUsername:output_type -> user.UpdateUserTgUsernameResponse
+	34, // 52: user.User.GetUsersWithPagination:output_type -> user.GetUsersWithPaginationResponse
+	36, // 53: user.User.SearchStudentIds:output_type -> user.SearchStudentIdsResponse
+	39, // [39:54] is the sub-list for method output_type
+	24, // [24:39] is the sub-list for method input_type
 	24, // [24:24] is the sub-list for extension type_name
 	24, // [24:24] is the sub-list for extension extendee
 	0,  // [0:24] is the sub-list for field type_name
@@ -2322,7 +2420,7 @@ func file_user_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_user_proto_rawDesc), len(file_user_user_proto_rawDesc)),
 			NumEnums:      5,
-			NumMessages:   30,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -33,6 +33,7 @@ const (
 	User_GetUsersShortInfo_FullMethodName      = "/user.User/GetUsersShortInfo"
 	User_UpdateUserTgUsername_FullMethodName   = "/user.User/UpdateUserTgUsername"
 	User_GetUsersWithPagination_FullMethodName = "/user.User/GetUsersWithPagination"
+	User_SearchStudentIds_FullMethodName       = "/user.User/SearchStudentIds"
 )
 
 // UserClient is the client API for User service.
@@ -53,6 +54,7 @@ type UserClient interface {
 	GetUsersShortInfo(ctx context.Context, in *GetUsersShortInfoRequest, opts ...grpc.CallOption) (*GetUsersShortInfoResponse, error)
 	UpdateUserTgUsername(ctx context.Context, in *UpdateUserTgUsernameRequest, opts ...grpc.CallOption) (*UpdateUserTgUsernameResponse, error)
 	GetUsersWithPagination(ctx context.Context, in *GetUsersWithPaginationRequest, opts ...grpc.CallOption) (*GetUsersWithPaginationResponse, error)
+	SearchStudentIds(ctx context.Context, in *SearchStudentIdsRequest, opts ...grpc.CallOption) (*SearchStudentIdsResponse, error)
 }
 
 type userClient struct {
@@ -203,6 +205,16 @@ func (c *userClient) GetUsersWithPagination(ctx context.Context, in *GetUsersWit
 	return out, nil
 }
 
+func (c *userClient) SearchStudentIds(ctx context.Context, in *SearchStudentIdsRequest, opts ...grpc.CallOption) (*SearchStudentIdsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SearchStudentIdsResponse)
+	err := c.cc.Invoke(ctx, User_SearchStudentIds_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServer is the server API for User service.
 // All implementations must embed UnimplementedUserServer
 // for forward compatibility.
@@ -221,6 +233,7 @@ type UserServer interface {
 	GetUsersShortInfo(context.Context, *GetUsersShortInfoRequest) (*GetUsersShortInfoResponse, error)
 	UpdateUserTgUsername(context.Context, *UpdateUserTgUsernameRequest) (*UpdateUserTgUsernameResponse, error)
 	GetUsersWithPagination(context.Context, *GetUsersWithPaginationRequest) (*GetUsersWithPaginationResponse, error)
+	SearchStudentIds(context.Context, *SearchStudentIdsRequest) (*SearchStudentIdsResponse, error)
 	mustEmbedUnimplementedUserServer()
 }
 
@@ -272,6 +285,9 @@ func (UnimplementedUserServer) UpdateUserTgUsername(context.Context, *UpdateUser
 }
 func (UnimplementedUserServer) GetUsersWithPagination(context.Context, *GetUsersWithPaginationRequest) (*GetUsersWithPaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUsersWithPagination not implemented")
+}
+func (UnimplementedUserServer) SearchStudentIds(context.Context, *SearchStudentIdsRequest) (*SearchStudentIdsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SearchStudentIds not implemented")
 }
 func (UnimplementedUserServer) mustEmbedUnimplementedUserServer() {}
 func (UnimplementedUserServer) testEmbeddedByValue()              {}
@@ -546,6 +562,24 @@ func _User_GetUsersWithPagination_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _User_SearchStudentIds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SearchStudentIdsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServer).SearchStudentIds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: User_SearchStudentIds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServer).SearchStudentIds(ctx, req.(*SearchStudentIdsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // User_ServiceDesc is the grpc.ServiceDesc for User service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -608,6 +642,10 @@ var User_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetUsersWithPagination",
 			Handler:    _User_GetUsersWithPagination_Handler,
+		},
+		{
+			MethodName: "SearchStudentIds",
+			Handler:    _User_SearchStudentIds_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

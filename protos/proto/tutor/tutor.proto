@@ -96,6 +96,8 @@ message GetTutorStudentsRequest {
   optional int64 interacted_within_days = 2;
   int64 page = 3;
   int64 limit = 4;
+  string search = 5;
+  repeated int64 student_ids = 6;
 }
 
 message GetTutorStudentsResponse {
